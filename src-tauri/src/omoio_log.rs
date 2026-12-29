@@ -147,8 +147,8 @@ fn draw(text: &str) {
     }
 }
 
-/// `%APPDATA%\Omoio\logs` on Windows, `$XDG_DATA_HOME/Omoio/logs` on Linux,
-/// where Tauri's `$DATA` is.
+/// `%APPDATA%\Omoio\logs` on Windows, `$XDG_DATA_HOME/Omoio/logs` on Linux
+/// and `~/Library/Application Support/Omoio/logs` on a Mac, where Tauri's `$DATA` is.
 #[cfg(not(test))]
 fn folder() -> Option<PathBuf> {
     Some(data_home()?.join("Omoio").join("logs"))
@@ -160,7 +160,13 @@ fn data_home() -> Option<PathBuf> {
     Some(PathBuf::from(std::env::var_os("APPDATA")?))
 }
 
-#[cfg(unix)]
+#[cfg(target_os = "macos")]
+#[cfg_attr(test, allow(dead_code))]
+fn data_home() -> Option<PathBuf> {
+    Some(PathBuf::from(std::env::var_os("HOME")?).join("Library").join("Application Support"))
+}
+
+#[cfg(target_os = "linux")]
 #[cfg_attr(test, allow(dead_code))]
 fn data_home() -> Option<PathBuf> {
     let set = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|path| path.is_absolute());

@@ -324,7 +324,7 @@ pub fn open_in_explorer(folder: &Path) -> Result<(), String> {
 /// set for folders.
 #[cfg(unix)]
 fn show_folder(folder: &Path) -> Result<(), String> {
-    let opened = crate::spawn::command("xdg-open").arg(folder).status().is_ok_and(|ended| ended.success());
+    let opened = crate::spawn::command(if cfg!(target_os = "macos") { "open" } else { "xdg-open" }).arg(folder).status().is_ok_and(|ended| ended.success());
     let shown = opened || {
         let address = format!("['{}']", folder_address(folder));
         crate::spawn::command("gdbus")
