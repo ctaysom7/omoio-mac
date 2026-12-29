@@ -225,7 +225,7 @@ tauri = { version = "2", features = ["macos-private-api"] }
 # emulators' windows. All of these are in the build already. See x11_mac.rs.
 core-foundation = "0.10"
 objc2 = "0.6"
-objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSRunningApplication", "NSWorkspace", "libc"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSPasteboard", "NSRunningApplication", "NSWorkspace", "libc"] }
 
 # The tests of the short codes run the key exchange thousands of times, which
 # takes minutes when its sums aren't optimised.
