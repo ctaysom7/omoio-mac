@@ -316,7 +316,8 @@ mod tests {
         assert!(found.is_file(), "{found:?}");
         assert_eq!(any_case(&dir, "PS3_GAME/nothing"), any_case(&dir, "PS3_GAME").join("nothing"));
         assert_eq!(any_case(&dir, "missing/a"), dir.join("missing").join("a"));
-        #[cfg(unix)]
+        // A Mac's drive takes both spellings for the one folder.
+        #[cfg(target_os = "linux")]
         {
             std::fs::create_dir(dir.join("PS3_GAME")).unwrap();
             assert_eq!(any_case(&dir, "PS3_GAME"), dir.join("PS3_GAME"), "the one spelled as asked");

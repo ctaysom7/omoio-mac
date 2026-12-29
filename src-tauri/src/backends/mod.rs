@@ -2062,7 +2062,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("omoio-left-running-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let exe = dir.join("Cemu");
-        std::fs::copy("/usr/bin/sleep", &exe).unwrap();
+        std::fs::copy(if cfg!(target_os = "macos") { "/bin/sleep" } else { "/usr/bin/sleep" }, &exe).unwrap();
         // A program just copied can be busy while a process another test
         // forked meanwhile still holds it open.
         let mut left = loop {

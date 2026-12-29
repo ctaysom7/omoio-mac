@@ -522,7 +522,9 @@ mod linux_tests {
         assert_eq!(vk(27, '+'), Some(0xBB));
         assert_eq!(vk(39, '\u{f8}'), Some(0xBA), "by place for a letter beyond ASCII");
         assert_eq!(vk(16, '\u{439}'), Some(u16::from(b'Q')), "a Cyrillic letter");
+        #[cfg(target_os = "linux")]
         assert_eq!(linux::typed(0xfe52), Some('^'), "a dead key");
+        #[cfg(target_os = "linux")]
         assert_eq!(linux::typed(0x06ca), Some('\u{439}'), "an old style Cyrillic keysym");
         assert_eq!(linux::typed(0xff0d), None, "Return types nothing");
     }

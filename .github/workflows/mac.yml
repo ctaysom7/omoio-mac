@@ -55,6 +55,11 @@ jobs:
           name: seen
           path: ${{ runner.temp }}/seen
           if-no-files-found: ignore
+      - name: See that the emulators start
+        if: always()
+        run: packaging/mac/emulators.sh "$RUNNER_TEMP/emulators"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   # On an Intel Mac, which GitHub has free more often. Omoio itself is only
   # made for Apple Silicon, but nothing tried here depends on that.

@@ -51,6 +51,21 @@ look Dolphin https://dl.dolphin-emu.org/releases/2612/dolphin-2612-universal.dmg
 # of it runs on Apple Silicon alone.
 if [ "$(uname -m)" = arm64 ]; then
   "$(find "$work/RPCS3" -maxdepth 2 -name '*.app' | head -1)/Contents/MacOS/rpcs3" --version || status=1
+  # And each has to be up a while after it is started, with a home of its own.
+  for one in RPCS3:rpcs3 Azahar:azahar Cemu:Cemu Dolphin:Dolphin; do
+    name=${one%%:*} program=${one##*:}
+    mkdir -p "$work/home-$name/Library/Application Support" "$work/home-$name/Library/Caches"
+    exe="$(find "$work/$name" -maxdepth 2 -name '*.app' | head -1)/Contents/MacOS/$program"
+    HOME="$work/home-$name" "$exe" >"$work/$name.txt" 2>&1 &
+    pid=$!
+    sleep 12
+    if kill -0 "$pid" 2>/dev/null; then
+      echo "$name started"
+    else
+      echo "$name ended by itself"; tail -20 "$work/$name.txt"; status=1
+    fi
+    kill "$pid" 2>/dev/null; sleep 1; kill -9 "$pid" 2>/dev/null
+  done
 fi
 curl -sS 'https://update.rpcs3.net/?api=v3&c=00000000&os_type=macos&os_arch=arm64&os_version=15.0.0' | head -c 1500; echo
 exit "$status"

@@ -1644,7 +1644,7 @@ mod tests {
     }
 
     /// Run under Xvfb, whose keyboard is a US one.
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     #[test]
     fn the_x_server_gives_the_keyvals_cemu_keeps() {
         assert_eq!(layout_vk(0x39), 0x20, "Space");

@@ -334,7 +334,8 @@ mod tests {
         }
         assert_eq!(on_faster(Some(FASTER.version())), Some(true), "whoever has it is shown the way back");
         let (build, release) = Build::Faster.to_install();
-        assert_eq!(build, if out { Build::Faster } else { Build::Omoio });
+        let usual = if cfg!(target_os = "macos") { Build::Official } else { Build::Omoio };
+        assert_eq!(build, if out { Build::Faster } else { usual });
         assert_eq!(release.tag, if out { FASTER.tag } else { OMOIO.tag });
     }
 
@@ -377,6 +378,28 @@ mod tests {
         assert!(!chosen_official(true, None), "gone");
     }
 
+    /// Omoio's own isn't built for it yet.
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn a_mac_gets_the_official_cemu_whatever_is_chosen() {
+        for build in [Build::Omoio, Build::Official, Build::Faster] {
+            let (build, release) = build.to_install();
+            assert_eq!((build, release.tag), (Build::Official, "v2.6"));
+        }
+        assert!(release_is_whole(&OFFICIAL));
+        assert_eq!(version(), "2.6");
+        assert!(is_newer_release(version(), "2.5") && !is_newer_release(version(), "2.6"));
+        assert!(!is_newer_release(version(), "2.7"), "a newer Cemu is never taken back");
+        assert!(lacks_toys(Some(version())), "it has no way to fill the Toy Pad");
+    }
+
+    #[cfg(target_os = "macos")]
+    fn release_is_whole(release: &Release) -> bool {
+        release.download.ends_with(&format!("/releases/download/{}/{}", release.tag, release.file))
+            && release.sha256.len() == 64
+    }
+
+    #[cfg(not(target_os = "macos"))]
     #[test]
     fn an_older_cemu_is_updated_to_the_checked_release_and_no_further() {
         // What the update check does with `newest_version`, which is this
@@ -394,12 +417,14 @@ mod tests {
     fn omoios_builds_are_told_from_cemus_own() {
         assert_eq!(omoios_build("2.6-2"), Some(2));
         assert_eq!(omoios_build("v2.6-10"), Some(10));
+        #[cfg(not(target_os = "macos"))]
         assert_eq!(omoios_build(version()), Some(4), "what everyone gets is one of them");
         for other in ["2.6", "2.7", "2.6.1", "2.0-94", "2.6-", "2.6-3-dirty", ""] {
             assert_eq!(omoios_build(other), None, "{other}");
         }
     }
 
+    #[cfg(not(target_os = "macos"))]
     #[test]
     fn the_figures_are_read_again_only_from_a_cemu_that_lists_others() {
         assert_eq!(figures_as_of("2.6-3"), figures_as_of(version()));
@@ -413,6 +438,7 @@ mod tests {
     fn only_a_cemu_known_to_lack_the_toys_is_told_so() {
         assert!(lacks_toys(Some(OFFICIAL.version())));
         assert!(lacks_toys(Some("2.6-1")) && lacks_toys(Some("2.6-2")));
+        #[cfg(not(target_os = "macos"))]
         assert!(!lacks_toys(Some(version())), "what everyone gets has them");
         assert!(!lacks_toys(Some("2.6-4")) && !lacks_toys(Some(FASTER.version())));
         assert!(!lacks_toys(None), "not known, so not said");

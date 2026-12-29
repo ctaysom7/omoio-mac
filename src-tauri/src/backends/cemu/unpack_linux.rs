@@ -163,6 +163,7 @@ mod tests {
         archive
     }
 
+    #[cfg(target_os = "linux")]
     #[test]
     fn omoios_cemu_is_unpacked_again_and_portable_stays() {
         let dir = scratch("again");

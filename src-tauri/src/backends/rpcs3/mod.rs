@@ -1257,22 +1257,33 @@ mod tests {
         "size":36659823,"checksum":"86704603AD1889DA591BED5CFA05B57631681E931DB2B3482F176E7BE6FDE79D"}}}"#;
 
     /// As they answered on 27 December 2026, less what isn't read.
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     const GITHUB: &str = r#"{"name":"0.0.44-20783","assets":[
         {"name":"rpcs3-v0.0.44-20783-127867be_linux64.AppImage","digest":"sha256:4f06dfa1f02b917ae09d19a48ac579365557a4ceb43eb1918f6bb71f6b9d8f89","browser_download_url":"https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-127867be7ace3eb40b2bdc0ac0b2e75bfedce18b/rpcs3-v0.0.44-20783-127867be_linux64.AppImage"}]}"#;
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     const RPCS3: &str = r#"{"return_code":-1,"latest_build":{"pr":20252,"version":"0.0.44-20783","linux":{
         "download":"https:\/\/github.com\/RPCS3\/rpcs3-binaries-linux\/releases\/download\/build-127867be7ace3eb40b2bdc0ac0b2e75bfedce18b\/rpcs3-v0.0.44-20783-127867be_linux64.AppImage",
         "size":84066152,"checksum":"4F06DFA1F02B917AE09D19A48AC579365557A4CEB43EB1918F6BB71F6B9D8F89"}}}"#;
+    /// As they answered on 29 December 2026, less what isn't read.
+    #[cfg(target_os = "macos")]
+    const GITHUB: &str = r#"{"name":"0.0.44-20798","assets":[
+        {"name":"rpcs3-v0.0.44-20798-468c065c_macos_aarch64.7z","digest":"sha256:886cbbe291f6d3765059e7867cc9de1414e0f53256f69fb9616110bedb4f8234","browser_download_url":"https://github.com/RPCS3/rpcs3-binaries-mac-arm64/releases/download/build-468c065c06a31bc2e82b697b73368b2b606c7510/rpcs3-v0.0.44-20798-468c065c_macos_aarch64.7z"}]}"#;
+    #[cfg(target_os = "macos")]
+    const RPCS3: &str = r#"{"return_code":-1,"latest_build":{"pr":20276,"version":"0.0.44-20798","mac":{
+        "download":"https:\/\/github.com\/RPCS3\/rpcs3-binaries-mac-arm64\/releases\/download\/build-468c065c06a31bc2e82b697b73368b2b606c7510\/rpcs3-v0.0.44-20798-468c065c_macos_aarch64.7z",
+        "size":35668116,"checksum":"886CBBE291F6D3765059E7867CC9DE1414E0F53256F69FB9616110BEDB4F8234"}}}"#;
+    #[cfg(target_os = "macos")]
+    const SUM: &str = "886cbbe291f6d3765059e7867cc9de1414e0f53256f69fb9616110bedb4f8234";
+    const NAMED: &str = if cfg!(target_os = "macos") { "0.0.44-20798-468c065c" } else { "0.0.44-20783-127867be" };
     #[cfg(windows)]
     const SUM: &str = "86704603ad1889da591bed5cfa05b57631681e931db2b3482f176e7be6fde79d";
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     const SUM: &str = "4f06dfa1f02b917ae09d19a48ac579365557a4ceb43eb1918f6bb71f6b9d8f89";
 
     #[test]
     fn both_places_name_the_same_build() {
         let build = Build::from_github(GITHUB).unwrap();
-        assert_eq!(version_from_archive(&build.archive), Some("0.0.44-20783-127867be"));
+        assert_eq!(version_from_archive(&build.archive), Some(NAMED));
         assert_eq!(build.sha256, SUM);
         assert_eq!(Build::from_rpcs3(RPCS3), Some(build));
     }
@@ -1324,7 +1335,7 @@ mod tests {
         ]);
     }
 
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     #[test]
     fn a_linux_builds_version_is_read_from_its_appimages_name() {
         let name = "rpcs3-v0.0.42-19985-6ba56a52_linux64.AppImage";

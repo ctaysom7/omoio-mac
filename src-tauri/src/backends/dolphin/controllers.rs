@@ -2127,7 +2127,7 @@ mod tests {
         assert_eq!(linux_device(&crate::pads::xinput_slot(0), &ids, &|_, _| true), None);
     }
 
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     #[test]
     fn a_linux_keyboard_player_is_xinput2s() {
         assert_eq!(x_name(0x61).as_deref(), Some("A"));

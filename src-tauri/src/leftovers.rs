@@ -55,7 +55,8 @@ mod tests {
         let (note, there) = (dir.join("note.txt"), dir.join("there"));
         std::fs::create_dir_all(&there).unwrap();
         // Nothing is mounted under this name.
-        let away = PathBuf::from(format!("/media/omoio-test-{}/stick/copy", std::process::id()));
+        let away = PathBuf::from(if cfg!(target_os = "macos") { "/Volumes" } else { "/media" })
+            .join(format!("omoio-test-{}/stick/copy", std::process::id()));
         add(&note, &there);
         add(&note, &away);
         for place in noted(&note) {

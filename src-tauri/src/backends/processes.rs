@@ -167,7 +167,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("{folder}-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("real")).unwrap();
         let exe = dir.join("real").join(name);
-        std::fs::copy("/usr/bin/sleep", &exe).unwrap();
+        std::fs::copy(if cfg!(target_os = "macos") { "/bin/sleep" } else { "/usr/bin/sleep" }, &exe).unwrap();
         (dir, exe)
     }
 
