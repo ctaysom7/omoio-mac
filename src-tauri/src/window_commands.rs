@@ -12,7 +12,9 @@ struct Windows(tauri::Context);
 
 impl Windows {
     fn new() -> Windows {
-        Windows(tauri::generate_context!())
+        // As a test: otherwise a Mac's build holds the app's Info.plist twice,
+        // from here and from lib.rs, and isn't made.
+        Windows(tauri::generate_context!(test = true))
     }
 
     fn reaches(&mut self, window: &str, command: &str) -> bool {
