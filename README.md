@@ -1,7 +1,7 @@
 <p align="center"><img src="Images/Icon/omoio-icon.svg" width="88" alt="Omoio logo"></p>
 <h1 align="center">Omoio</h1>
 <p align="center">Your PS3, Wii U, Wii, GameCube and 3DS games in one library.<br>Press Play and Omoio sets up the emulator for you.</p>
-<p align="center"><b><a href="https://omoio.app">Download for Windows</a></b> · <a href="#linux">Linux (community port)</a> · <a href="https://youtu.be/hGOlxon-QVM">Setup guide</a> · <a href="https://discord.gg/ghnAm5CbdP">Discord</a> · <a href="https://ko-fi.com/omoio">Ko-fi</a></p>
+<p align="center"><b><a href="https://omoio.app">Download for Windows</a></b> · <a href="#linux">Linux (community port)</a> · <a href="https://youtu.be/8O8rlqqo-eg">Setup guide</a> · <a href="https://discord.gg/ghnAm5CbdP">Discord</a> · <a href="https://ko-fi.com/omoio">Ko-fi</a></p>
 
 ![Omoio's library, with Skylanders Giants ready to carry on playing](design/screenshots/readme/library.webp)
 
@@ -18,15 +18,15 @@ the portal for you, so you don't need the toys or the portal.
 
 Downloaded more than 20,000 times by 27 December 2026, updates included.
 
-| [![Watch the Omoio trailer on YouTube](design/screenshots/readme/trailer.webp)](https://youtu.be/UqSZeP9NxYU) | [![Watch the setup guide on YouTube](design/screenshots/readme/guide.webp)](https://youtu.be/hGOlxon-QVM) |
+| [![Watch the Omoio trailer on YouTube](design/screenshots/readme/trailer.webp)](https://youtu.be/RJhVOgFhqJk) | [![Watch the setup guide on YouTube](design/screenshots/readme/guide.webp)](https://youtu.be/8O8rlqqo-eg) |
 |---|---|
-| **[The trailer](https://youtu.be/UqSZeP9NxYU)**<br>What Omoio does, in a minute. | **[The setup guide](https://youtu.be/hGOlxon-QVM)**<br>Every step from download to Play, in 4 minutes. |
+| **[The trailer](https://youtu.be/RJhVOgFhqJk)**<br>What Omoio does, in a minute. | **[The setup guide](https://youtu.be/8O8rlqqo-eg)**<br>Every step from download to Play, in 3 minutes. |
 
 **On this page:** [What you get](#what-you-get) · [Consoles](#consoles) · [Install](#install) · [Linux](#linux) · [Play with a friend](#play-with-a-friend-beta) · [Skylanders](#skylanders) · [Disney Infinity and LEGO Dimensions](#disney-infinity-and-lego-dimensions) · [Q&A](#qa) · [The plan](#the-plan) · [Build](#build)
 
 ## What you get
 
-| ![The portal menu over SWAP Force, with Blast Zone and Boom Jet on the portal](design/screenshots/readme/portal.webp) | ![The Skylanders page, with Horn Blast Whirlwind's level, gold and time played](design/screenshots/readme/figures.webp) |
+| ![The portal menu in SWAP Force, with Fire Kraken's top and Boom Jet's bottom on the portal](design/screenshots/readme/portal.webp) | ![The Skylanders page, with Horn Blast Whirlwind's level, gold and time played](design/screenshots/readme/figures.webp) |
 |---|---|
 | **A portal menu for Skylanders**<br>Pick any figure with your controller and it goes on the portal. You can mix swappers, too. | **How far each Skylander has come**<br>Level, gold, time played and upgrades, read from the file your game wrote. |
 
