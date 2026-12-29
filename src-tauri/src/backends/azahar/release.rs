@@ -20,27 +20,37 @@ pub const DOWNLOAD: &str =
 
 /// Azahar's one Linux build, an AppImage, whose SHA-256 was checked against
 /// the file on 27 December 2026.
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 pub const DOWNLOAD: &str = "https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azahar.AppImage";
+
+/// The build for Apple Silicon, whose SHA-256 was checked against the file on
+/// 29 December 2026.
+#[cfg(target_os = "macos")]
+pub const DOWNLOAD: &str =
+    "https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azahar-macos-arm64-2127.1.1.zip";
 
 /// The file's name, which is what it is saved as while it downloads.
 #[cfg(windows)]
 pub const FILE: &str = "azahar-windows-mxe-2127.1.1.zip";
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 pub const FILE: &str = "azahar.AppImage";
+#[cfg(target_os = "macos")]
+pub const FILE: &str = "azahar-macos-arm64-2127.1.1.zip";
 
 /// SHA-256 of `DOWNLOAD`, as hex. 94,281,880 bytes.
 #[cfg(windows)]
 pub const SHA256: &str = "1801ed086a66bc7150b372eda2586ad70c111349f71a84ab1e1ef0e8ed1b3294";
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 pub const SHA256: &str = "0338235f2391744ec4ce11b624e5d4b1ff59b344175f91d5e7d7c2c65fd59641";
+#[cfg(target_os = "macos")]
+pub const SHA256: &str = "d5f8642611be4c6cdff71b77f865ed2bbfca0fff4334df710db90e613edeb67c";
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::core::versions::is_newer_release;
 
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     #[test]
     fn the_linux_download_is_the_release() {
         assert!(DOWNLOAD.ends_with(&format!("/releases/download/{VERSION}/{FILE}")));

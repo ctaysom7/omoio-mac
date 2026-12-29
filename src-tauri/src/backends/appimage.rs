@@ -9,8 +9,12 @@
 //! The new program is made ready beside the old one and swapped in whole, so an
 //! install that stops part way, on a full disk or a power cut, leaves the old
 //! one or the new one, never half of each.
+//!
+//! On a Mac the download is an archive with an app bundle in it, which is put
+//! into `app` the same way.
 
 use std::io;
+#[cfg(target_os = "linux")]
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
@@ -50,7 +54,74 @@ pub fn install(appimage: &Path, folder: &Path, finish: impl FnOnce(&Path) -> io:
     swap_in(folder, &unpacked)
 }
 
+/// The bundle in the archive at `archive`, in a folder of its own under
+/// `folder`, not yet in use. The Mac's own `tar` reads zip and 7z, and keeps
+/// the links and the marks for programs that a bundle doesn't start without.
+/// It refuses names that climb out of the folder.
+#[cfg(target_os = "macos")]
+fn extract(archive: &Path, folder: &Path) -> io::Result<PathBuf> {
+    let part = folder.join(UNPACKING);
+    std::fs::create_dir_all(&part)?;
+    let said = std::process::Command::new("/usr/bin/tar")
+        .arg("-xf")
+        .arg(std::path::absolute(archive)?)
+        .arg("-C")
+        .arg(&part)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::piped())
+        .output()?;
+    if !said.status.success() {
+        let why: String = String::from_utf8_lossy(&said.stderr).chars().take(300).collect();
+        crate::omoio_log::line(&format!("{} wouldn't unpack ({}): {why}", archive.display(), said.status));
+        if crate::core::files::free_space(folder).is_some_and(|free| free < 64 * 1024 * 1024) {
+            return Err(io::ErrorKind::StorageFull.into());
+        }
+        return Err(io::Error::other("the archive wouldn't unpack"));
+    }
+    let bundle = bundle_in(&part)?.ok_or_else(|| io::Error::other("the archive held no app"))?;
+    let new = folder.join(NEW);
+    std::fs::create_dir_all(&new)?;
+    let name = bundle.file_name().ok_or_else(|| io::Error::other("the app has no name"))?;
+    std::fs::rename(&bundle, new.join(name))?;
+    remove(&part)?;
+    Ok(new)
+}
+
+/// The app bundle in `folder`, or in the one folder an archive keeps it in.
+#[cfg(target_os = "macos")]
+fn bundle_in(folder: &Path) -> io::Result<Option<PathBuf>> {
+    let folders = |of: &Path| -> io::Result<Vec<PathBuf>> {
+        let mut found = Vec::new();
+        for entry in std::fs::read_dir(of)? {
+            let entry = entry?;
+            if entry.file_type()?.is_dir() {
+                found.push(entry.path());
+            }
+        }
+        Ok(found)
+    };
+    let is_bundle = |path: &PathBuf| path.extension().is_some_and(|end| end == "app");
+    let here = folders(folder)?;
+    if let Some(bundle) = here.iter().find(|path| is_bundle(path)) {
+        return Ok(Some(bundle.clone()));
+    }
+    for inner in here {
+        if let Some(bundle) = folders(&inner)?.into_iter().find(is_bundle) {
+            return Ok(Some(bundle));
+        }
+    }
+    Ok(None)
+}
+
+/// Where the program of the bundle `name` is, in an emulator's own folder.
+#[cfg(target_os = "macos")]
+pub fn in_bundle(folder: &Path, name: &str, program: &str) -> PathBuf {
+    folder.join(APP).join(name).join("Contents").join("MacOS").join(program)
+}
+
 /// `appimage` unpacked into a folder of its own under `folder`, not yet in use.
+#[cfg(target_os = "linux")]
 fn extract(appimage: &Path, folder: &Path) -> io::Result<PathBuf> {
     let part = folder.join(UNPACKING);
     std::fs::create_dir_all(&part)?;
@@ -81,6 +152,7 @@ fn extract(appimage: &Path, folder: &Path) -> io::Result<PathBuf> {
 
 /// A program just written can be "busy" for a moment, while a process another
 /// thread started meanwhile still holds it open.
+#[cfg(target_os = "linux")]
 fn run_extract(appimage: &Path, into: &Path) -> io::Result<std::process::Output> {
     let mut tries = 0;
     loop {
@@ -140,6 +212,7 @@ fn exchange(one: &Path, other: &Path) -> io::Result<()> {
 /// What to start to run the program at `exe`: the `AppRun` above it when that
 /// script hands over to this very program, so the process is the program's
 /// own and finds its libraries, and else `exe` itself.
+#[cfg(target_os = "linux")]
 pub fn launcher(exe: &Path) -> PathBuf {
     let run = exe
         .ancestors()
@@ -155,7 +228,7 @@ pub fn launcher(exe: &Path) -> PathBuf {
     run.map_or_else(|| exe.to_path_buf(), |dir| dir.join("AppRun"))
 }
 
-#[cfg(test)]
+#[cfg(all(test, target_os = "linux"))]
 mod tests {
     use super::*;
 

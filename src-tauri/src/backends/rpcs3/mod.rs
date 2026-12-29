@@ -45,7 +45,9 @@ use tokio::io::AsyncWriteExt;
 
 #[cfg(windows)]
 const RELEASES_API: &str = "https://api.github.com/repos/RPCS3/rpcs3-binaries-win/releases/latest";
-#[cfg(unix)]
+#[cfg(target_os = "macos")]
+const RELEASES_API: &str = "https://api.github.com/repos/RPCS3/rpcs3-binaries-mac-arm64/releases/latest";
+#[cfg(target_os = "linux")]
 const RELEASES_API: &str = "https://api.github.com/repos/RPCS3/rpcs3-binaries-linux/releases/latest";
 /// What RPCS3 itself asks for a newer build (rpcs3qt/update_manager.cpp,
 /// line 116, RPCS3/rpcs3 master, read 24 December 2026), from a build of no
@@ -54,18 +56,25 @@ const RELEASES_API: &str = "https://api.github.com/repos/RPCS3/rpcs3-binaries-li
 #[cfg(windows)]
 const UPDATE_API: &str =
     "https://update.rpcs3.net/?api=v3&c=00000000&os_type=windows&os_arch=x64&os_version=10.0.0";
-#[cfg(unix)]
+#[cfg(target_os = "macos")]
+const UPDATE_API: &str =
+    "https://update.rpcs3.net/?api=v3&c=00000000&os_type=macos&os_arch=arm64&os_version=15.0.0";
+#[cfg(target_os = "linux")]
 const UPDATE_API: &str =
     "https://update.rpcs3.net/?api=v3&c=00000000&os_type=linux&os_arch=x64&os_version=10.0.0";
 
 /// What this system's build ends in, and where RPCS3's answer names it.
 #[cfg(windows)]
 const BUILD_ENDS: &str = "_win64_msvc.7z";
-#[cfg(unix)]
+#[cfg(target_os = "macos")]
+const BUILD_ENDS: &str = "_macos_aarch64.7z";
+#[cfg(target_os = "linux")]
 const BUILD_ENDS: &str = "_linux64.AppImage";
 #[cfg(windows)]
 const ANSWERS_BUILD: &str = "/latest_build/windows";
-#[cfg(unix)]
+#[cfg(target_os = "macos")]
+const ANSWERS_BUILD: &str = "/latest_build/mac";
+#[cfg(target_os = "linux")]
 const ANSWERS_BUILD: &str = "/latest_build/linux";
 const USER_AGENT: &str = "Omoio";
 
@@ -176,6 +185,9 @@ fn exe_path(app: &AppHandle) -> Result<PathBuf, String> {
 
 /// Where the program of the RPCS3 in `root` is.
 fn program(root: &Path) -> PathBuf {
+    #[cfg(target_os = "macos")]
+    return super::appimage::in_bundle(root, "RPCS3.app", "rpcs3");
+    #[cfg(not(target_os = "macos"))]
     if cfg!(windows) {
         root.join("rpcs3.exe")
     } else {
@@ -347,7 +359,30 @@ fn folder_address(folder: &Path) -> String {
 fn command(exe: &Path) -> std::process::Command {
     // On Linux, Omoio's folder for RPCS3 is the one that holds `app`.
     let root = exe.ancestors().find(|dir| dir.file_name().is_some_and(|name| name == "app")).and_then(Path::parent);
+    #[cfg(target_os = "macos")]
+    if let Some(root) = root {
+        if let Err(why) = lead_home(root) {
+            crate::omoio_log::line(&format!("RPCS3: couldn't lead it to Omoio's folder: {why}"));
+        }
+    }
     crate::spawn::emulator(exe, root)
+}
+
+/// RPCS3 keeps its files in `Library/Application Support/rpcs3` and
+/// `Library/Caches/rpcs3` of the home it is given on a Mac (`get_config_dir`
+/// and `get_cache_dir`, Utilities/File.cpp). In Omoio's folder for it both
+/// lead back to that folder, so everything lies in its `rpcs3`, as on Linux.
+#[cfg(target_os = "macos")]
+fn lead_home(root: &Path) -> std::io::Result<()> {
+    let library = root.join("Library");
+    std::fs::create_dir_all(&library)?;
+    for name in ["Application Support", "Caches"] {
+        let link = library.join(name);
+        if link.symlink_metadata().is_err() {
+            std::os::unix::fs::symlink("..", &link)?;
+        }
+    }
+    Ok(())
 }
 
 // Asking the binary itself rather than trusting whatever we last installed:

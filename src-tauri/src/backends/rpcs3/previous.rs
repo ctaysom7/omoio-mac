@@ -29,7 +29,7 @@ const KEPT: usize = 2;
 #[cfg(windows)]
 pub const PROGRAM: &str = "rpcs3.exe";
 #[cfg(unix)]
-pub const PROGRAM: &str = "rpcs3.AppImage";
+pub const PROGRAM: &str = if cfg!(target_os = "macos") { "rpcs3.7z" } else { "rpcs3.AppImage" };
 
 fn folder(install: &Path) -> PathBuf {
     install.join("previous-builds")

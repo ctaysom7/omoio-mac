@@ -28,6 +28,9 @@ pub fn exe_path(app: &AppHandle) -> Result<PathBuf, String> {
 
 /// Where the program of the Azahar in `dir` is.
 pub(crate) fn program(dir: &Path) -> PathBuf {
+    #[cfg(target_os = "macos")]
+    return crate::backends::appimage::in_bundle(dir, "Azahar.app", "azahar");
+    #[cfg(not(target_os = "macos"))]
     if cfg!(windows) {
         dir.join("azahar.exe")
     } else {
