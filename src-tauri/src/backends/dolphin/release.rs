@@ -25,7 +25,8 @@ pub const VERSION: &str = "2612";
 #[cfg(windows)]
 pub const DOWNLOAD: &str = "https://dl.dolphin-emu.org/releases/2609a/dolphin-2609a-x64.7z";
 /// SHA-256 checked on 27 December 2026, downloaded twice.
-/// One build for Apple Silicon and Intel.
+/// One build for Apple Silicon and Intel, whose SHA-256 was checked against
+/// the file on 29 December 2026.
 #[cfg(target_os = "macos")]
 pub const DOWNLOAD: &str = "https://dl.dolphin-emu.org/releases/2612/dolphin-2612-universal.dmg";
 #[cfg(target_os = "linux")]
@@ -43,7 +44,7 @@ pub const FILE: &str = "dolphin-2612-x64.AppImage";
 #[cfg(windows)]
 pub const SHA256: &str = "bbfd13bf9e6d2a4164a15c392b1f32a9b18150e5136746b388704608fbb60f76";
 #[cfg(target_os = "macos")]
-pub const SHA256: &str = "";
+pub const SHA256: &str = "04b2c9711ac2ff41a9b2043075d267fa6db603050966b93a3ff740df28de54f0";
 #[cfg(target_os = "linux")]
 pub const SHA256: &str = "ed4559203f9212cd9a265dd5cdec08219b8918f5b7fea75f9a32a67ac688bd01";
 

@@ -626,6 +626,10 @@ impl super::EmulatorBackend for Dolphin {
         cancel: &AtomicBool,
     ) -> Result<PathBuf, String> {
         let tool = install::tool_path(app)?;
+        // Dolphin's Mac release comes without its tool.
+        if cfg!(target_os = "macos") && !tool.is_file() {
+            return Err("Omoio can't read the figures' pictures from a Wii disc image on a Mac yet.".to_string());
+        }
         if !tool.is_file() {
             return Err("Install Dolphin first, in Settings, under Emulators.".to_string());
         }
