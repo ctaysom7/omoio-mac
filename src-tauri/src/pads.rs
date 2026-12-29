@@ -1851,7 +1851,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     #[test]
     fn a_joystick_the_kernel_has_is_counted_even_unread() {
         let dir = std::env::temp_dir().join(format!("omoio-joysticks-{}", std::process::id()));

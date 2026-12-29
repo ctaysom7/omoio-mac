@@ -79,7 +79,7 @@ pub const OFFICIAL: Release = Release {
 /// What everyone gets. On Linux it comes inside Omoio's package instead of
 /// being downloaded: `file` is its name among Omoio's resources, and its
 /// SHA-256 lies beside it there (unpack_linux.rs).
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 pub const OMOIO: Release = Release {
     tag: "v2.6-4",
     download: "",
@@ -89,13 +89,26 @@ pub const OMOIO: Release = Release {
 
 /// The official Cemu, which a player can switch to on the Emulators screen,
 /// as its AppImage (SHA-256 checked on 27 December 2026).
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 pub const OFFICIAL: Release = Release {
     tag: "v2.6",
     download: "https://github.com/cemu-project/Cemu/releases/download/v2.6/Cemu-2.6-x86_64.AppImage",
     file: "Cemu-2.6-x86_64.AppImage",
     sha256: "0c20c4aeb800bb13d9bab9474ef45a6f8fcde6402cad9b32ac2a1bbd03186313",
 };
+
+/// The official Cemu, built for Intel Macs, which Apple Silicon runs through
+/// Rosetta (SHA-256 checked on 29 December 2026). Omoio's own additions aren't
+/// built for the Mac yet, so this is what everyone gets there.
+#[cfg(target_os = "macos")]
+pub const OFFICIAL: Release = Release {
+    tag: "v2.6",
+    download: "https://github.com/cemu-project/Cemu/releases/download/v2.6/cemu-2.6-macos-12-x64.dmg",
+    file: "cemu-2.6-macos-12-x64.dmg",
+    sha256: "698c4b298f94983e4d6c30e9687ba8ff05094dd3930837c5104cddc0b0a49e4e",
+};
+#[cfg(target_os = "macos")]
+pub const OMOIO: Release = OFFICIAL;
 
 /// The faster Cemu, which a player can switch to on the Emulators screen.
 /// Without a `download` and a `sha256` no screen offers it.
@@ -107,7 +120,7 @@ pub const FASTER: Release = Release {
     sha256: "dd718e6f7ff7704d7a0641319749ce7c6ab013b34514c74eea3a2fa4755d2c7b",
 };
 
-/// No faster build is made for Linux yet, so no screen offers one.
+/// No faster build is made for Linux or the Mac yet, so no screen offers one.
 #[cfg(unix)]
 pub const FASTER: Release = Release { tag: "v2.6-6", download: "", file: "", sha256: "" };
 
@@ -144,6 +157,7 @@ impl Build {
     /// gives Omoio's usual one, which is then the one chosen.
     pub fn to_install(self) -> (Build, &'static Release) {
         match (self, faster()) {
+            _ if cfg!(target_os = "macos") => (Build::Official, &OFFICIAL),
             (Build::Official, _) => (self, &OFFICIAL),
             (Build::Faster, Some(faster)) => (self, faster),
             _ => (Build::Omoio, &OMOIO),
@@ -274,7 +288,7 @@ mod tests {
     use super::*;
     use crate::core::versions::is_newer_release;
 
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     #[test]
     fn the_linux_downloads_are_the_tagged_releases() {
         assert_eq!(version(), "2.6-4");

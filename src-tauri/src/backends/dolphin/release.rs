@@ -25,19 +25,26 @@ pub const VERSION: &str = "2612";
 #[cfg(windows)]
 pub const DOWNLOAD: &str = "https://dl.dolphin-emu.org/releases/2609a/dolphin-2609a-x64.7z";
 /// SHA-256 checked on 27 December 2026, downloaded twice.
-#[cfg(unix)]
+/// One build for Apple Silicon and Intel.
+#[cfg(target_os = "macos")]
+pub const DOWNLOAD: &str = "https://dl.dolphin-emu.org/releases/2612/dolphin-2612-universal.dmg";
+#[cfg(target_os = "linux")]
 pub const DOWNLOAD: &str = "https://dl.dolphin-emu.org/releases/2612/dolphin-2612-x64.AppImage";
 
 /// The file's name, which is what it is saved as while it downloads.
 #[cfg(windows)]
 pub const FILE: &str = "dolphin-2609a-x64.7z";
-#[cfg(unix)]
+#[cfg(target_os = "macos")]
+pub const FILE: &str = "dolphin-2612-universal.dmg";
+#[cfg(target_os = "linux")]
 pub const FILE: &str = "dolphin-2612-x64.AppImage";
 
 /// SHA-256 of `DOWNLOAD`, as hex. 20,037,671 bytes.
 #[cfg(windows)]
 pub const SHA256: &str = "bbfd13bf9e6d2a4164a15c392b1f32a9b18150e5136746b388704608fbb60f76";
-#[cfg(unix)]
+#[cfg(target_os = "macos")]
+pub const SHA256: &str = "";
+#[cfg(target_os = "linux")]
 pub const SHA256: &str = "ed4559203f9212cd9a265dd5cdec08219b8918f5b7fea75f9a32a67ac688bd01";
 
 /// The one folder the archive holds everything in.
@@ -49,7 +56,7 @@ mod tests {
     use super::*;
     use crate::core::versions::is_newer_release;
 
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     #[test]
     fn the_linux_download_is_the_release() {
         assert!(DOWNLOAD.ends_with(&format!("/releases/{VERSION}/{FILE}")));

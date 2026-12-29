@@ -529,6 +529,7 @@ mod linux_tests {
 
     /// Against the X server the tests run on. `OMOIO_LAYOUT=de` after a
     /// `setxkbmap de` looks for the German letters.
+    #[cfg(target_os = "linux")]
     #[test]
     fn the_layout_in_use_is_read_by_place() {
         if !crate::x11::available() {

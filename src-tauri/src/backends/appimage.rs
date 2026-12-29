@@ -62,22 +62,11 @@ pub fn install(appimage: &Path, folder: &Path, finish: impl FnOnce(&Path) -> io:
 fn extract(archive: &Path, folder: &Path) -> io::Result<PathBuf> {
     let part = folder.join(UNPACKING);
     std::fs::create_dir_all(&part)?;
-    let said = std::process::Command::new("/usr/bin/tar")
-        .arg("-xf")
-        .arg(std::path::absolute(archive)?)
-        .arg("-C")
-        .arg(&part)
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::piped())
-        .output()?;
-    if !said.status.success() {
-        let why: String = String::from_utf8_lossy(&said.stderr).chars().take(300).collect();
-        crate::omoio_log::line(&format!("{} wouldn't unpack ({}): {why}", archive.display(), said.status));
-        if crate::core::files::free_space(folder).is_some_and(|free| free < 64 * 1024 * 1024) {
-            return Err(io::ErrorKind::StorageFull.into());
-        }
-        return Err(io::Error::other("the archive wouldn't unpack"));
+    if archive.extension().is_some_and(|end| end == "dmg") {
+        from_disk_image(archive, &part)?;
+    } else {
+        run(std::process::Command::new("/usr/bin/tar").arg("-xf").arg(std::path::absolute(archive)?).arg("-C").arg(&part))
+            .map_err(|why| if short_of_room(folder) { io::ErrorKind::StorageFull.into() } else { why })?;
     }
     let bundle = bundle_in(&part)?.ok_or_else(|| io::Error::other("the archive held no app"))?;
     let new = folder.join(NEW);
@@ -86,6 +75,46 @@ fn extract(archive: &Path, folder: &Path) -> io::Result<PathBuf> {
     std::fs::rename(&bundle, new.join(name))?;
     remove(&part)?;
     Ok(new)
+}
+
+/// Copies the app out of a disk image, which is there only meanwhile.
+#[cfg(target_os = "macos")]
+fn from_disk_image(image: &Path, into: &Path) -> io::Result<()> {
+    let disk = std::env::temp_dir().join(format!("omoio-disk-{}", std::process::id()));
+    std::fs::create_dir_all(&disk)?;
+    let hdiutil = || std::process::Command::new("/usr/bin/hdiutil");
+    run(hdiutil().args(["attach", "-nobrowse", "-readonly", "-noautoopen", "-mountpoint"]).arg(&disk).arg(image))?;
+    let copied = bundle_in(&disk).and_then(|bundle| {
+        let bundle = bundle.ok_or_else(|| io::Error::other("the disk image held no app"))?;
+        let name = bundle.file_name().ok_or_else(|| io::Error::other("the app has no name"))?;
+        run(std::process::Command::new("/usr/bin/ditto").arg(&bundle).arg(into.join(name)))
+            .map_err(|why| if short_of_room(into) { io::ErrorKind::StorageFull.into() } else { why })
+    });
+    if run(hdiutil().arg("detach").arg(&disk)).is_err() {
+        let _ = run(hdiutil().args(["detach", "-force"]).arg(&disk));
+    }
+    let _ = std::fs::remove_dir(&disk);
+    copied
+}
+
+/// Runs one of the Mac's own tools to its end, and logs what it said if it
+/// didn't do it.
+#[cfg(target_os = "macos")]
+fn run(tool: &mut std::process::Command) -> io::Result<()> {
+    let said = tool.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::piped()).output()?;
+    if said.status.success() {
+        return Ok(());
+    }
+    let why: String = String::from_utf8_lossy(&said.stderr).chars().take(300).collect();
+    let name = tool.get_program().to_string_lossy().into_owned();
+    crate::omoio_log::line(&format!("{name} failed ({}): {why}", said.status));
+    Err(io::Error::other(format!("{name} failed")))
+}
+
+/// A full drive is told apart from a damaged download.
+#[cfg(target_os = "macos")]
+fn short_of_room(folder: &Path) -> bool {
+    crate::core::files::free_space(folder).is_some_and(|free| free < 64 * 1024 * 1024)
 }
 
 /// The app bundle in `folder`, or in the one folder an archive keeps it in.
@@ -295,5 +324,84 @@ mod tests {
         assert_eq!(std::fs::read_to_string(dir.join(APP).join("prog")).unwrap(), "old");
         assert!(!dir.join(NEW).exists() && !dir.join(OLD).exists());
         let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[cfg(all(test, target_os = "macos"))]
+mod mac_tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+
+    fn folder(name: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("omoio-bundle-{}-{name}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    /// `Fake.app`, with a program that says `says` and a link to it.
+    fn bundle(at: &Path, says: &str) {
+        let programs = at.join("Fake.app").join("Contents").join("MacOS");
+        std::fs::create_dir_all(&programs).unwrap();
+        let program = programs.join("fake");
+        std::fs::write(&program, format!("#!/bin/sh\necho {says}\n")).unwrap();
+        std::fs::set_permissions(&program, std::fs::Permissions::from_mode(0o755)).unwrap();
+        std::os::unix::fs::symlink("fake", programs.join("link")).unwrap();
+    }
+
+    fn said(folder: &Path) -> String {
+        let out = std::process::Command::new(in_bundle(folder, "Fake.app", "link")).output().unwrap();
+        String::from_utf8(out.stdout).unwrap().trim().to_string()
+    }
+
+    #[test]
+    fn an_app_is_put_in_from_a_zip_and_replaced_from_a_disk_image() {
+        let dir = folder("both");
+        let inside = dir.join("made").join("fake-1.0");
+        bundle(&inside, "one");
+        let zip = dir.join("fake.zip");
+        run(std::process::Command::new("/usr/bin/ditto").args(["-c", "-k", "--keepParent"]).arg(&inside).arg(&zip)).unwrap();
+        install(&zip, &dir, |new| std::fs::write(new.join("version"), "1")).unwrap();
+        assert_eq!(said(&dir), "one");
+        std::fs::create_dir_all(dir.join("saves")).unwrap();
+
+        let next = dir.join("next");
+        bundle(&next, "two");
+        let image = dir.join("fake.dmg");
+        run(std::process::Command::new("/usr/bin/hdiutil").args(["create", "-srcfolder"]).arg(&next).arg(&image)).unwrap();
+        install(&image, &dir, |_| Ok(())).unwrap();
+        assert_eq!(said(&dir), "two");
+        assert!(!dir.join(APP).join("version").exists(), "nothing of the old one is left");
+        assert!(dir.join("saves").is_dir());
+        assert!([UNPACKING, NEW, OLD].iter().all(|left| !dir.join(left).exists()));
+
+        std::fs::write(dir.join("bad.zip"), "not a zip").unwrap();
+        assert!(install(&dir.join("bad.zip"), &dir, |_| Ok(())).is_err());
+        assert_eq!(said(&dir), "two", "the old one stays");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The downloads themselves, which packaging/mac/emulators.sh leaves in
+    /// the folder named in OMOIO_MAC_DOWNLOADS.
+    #[test]
+    #[ignore = "needs the emulators' downloads"]
+    fn the_real_downloads_are_put_in() {
+        let downloads = PathBuf::from(std::env::var_os("OMOIO_MAC_DOWNLOADS").unwrap());
+        let file = |end: &str| {
+            let all = std::fs::read_dir(&downloads).unwrap().flatten().map(|entry| entry.path());
+            all.into_iter().find(|path| path.to_string_lossy().ends_with(end)).unwrap_or_else(|| panic!("no {end}"))
+        };
+        for (end, name, program) in [
+            ("_macos_aarch64.7z", "RPCS3.app", "rpcs3"),
+            (crate::backends::azahar::release::FILE, "Azahar.app", "azahar"),
+            (crate::backends::cemu::release::OFFICIAL.file, "Cemu.app", "Cemu"),
+            (crate::backends::dolphin::release::FILE, "Dolphin.app", "Dolphin"),
+        ] {
+            let dir = folder(name);
+            install(&file(end), &dir, |_| Ok(())).unwrap_or_else(|why| panic!("{name}: {why}"));
+            let program = in_bundle(&dir, name, program);
+            assert!(program.metadata().unwrap().permissions().mode() & 0o111 != 0, "{name} can be started");
+            let _ = std::fs::remove_dir_all(&dir);
+        }
     }
 }

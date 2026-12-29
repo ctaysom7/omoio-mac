@@ -35,6 +35,9 @@ pub fn tool_path(app: &AppHandle) -> Result<PathBuf, String> {
 
 /// Where the program of the Dolphin in `dir` is.
 pub(crate) fn program(dir: &Path) -> PathBuf {
+    #[cfg(target_os = "macos")]
+    return crate::backends::appimage::in_bundle(dir, "Dolphin.app", "Dolphin");
+    #[cfg(not(target_os = "macos"))]
     if cfg!(windows) {
         dir.join("Dolphin.exe")
     } else {
@@ -44,6 +47,9 @@ pub(crate) fn program(dir: &Path) -> PathBuf {
 
 /// Where its DolphinTool is. The Linux AppImage carries it beside Dolphin.
 pub(crate) fn tool(dir: &Path) -> PathBuf {
+    #[cfg(target_os = "macos")]
+    return crate::backends::appimage::in_bundle(dir, "Dolphin.app", "dolphin-tool");
+    #[cfg(not(target_os = "macos"))]
     if cfg!(windows) {
         dir.join("DolphinTool.exe")
     } else {
@@ -53,6 +59,9 @@ pub(crate) fn tool(dir: &Path) -> PathBuf {
 
 /// The `Sys` folder Dolphin comes with, beside its program.
 pub(crate) fn sys_dir(dir: &Path) -> PathBuf {
+    if cfg!(target_os = "macos") {
+        return dir.join("app").join("Dolphin.app").join("Contents").join("Resources").join("Sys");
+    }
     program(dir).parent().map_or_else(|| dir.join("Sys"), |beside| beside.join("Sys"))
 }
 

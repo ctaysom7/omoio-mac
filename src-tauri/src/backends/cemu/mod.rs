@@ -228,6 +228,10 @@ pub async fn install(app: AppHandle, build: Option<release::Build>, cancel: Arc<
     let not_written = |why: std::io::Error| not_written("Cemu", &why);
     std::fs::create_dir_all(&dir).map_err(not_written)?;
     // Omoio's own Cemu is in its package on Linux, so nothing is fetched.
+    #[cfg(target_os = "macos")]
+    if unpack_linux::needs_rosetta() {
+        return Err("Cemu needs Apple's Rosetta, which isn't on this Mac yet. Open Terminal, run \"softwareupdate --install-rosetta\", then install Cemu again.".to_string());
+    }
     #[cfg(unix)]
     let official = build == release::Build::Official;
     #[cfg(unix)]

@@ -56,6 +56,14 @@ pub(super) fn check(archive: &Path) -> Result<(), String> {
 /// Where the program of the Cemu in `dir` is: Omoio's build lies in `app`
 /// itself, and the official AppImage keeps its one in `app/usr/bin`.
 pub(super) fn program(dir: &Path) -> PathBuf {
+    #[cfg(target_os = "macos")]
+    return appimage::in_bundle(dir, "Cemu.app", "Cemu");
+    #[cfg(target_os = "linux")]
+    in_app(dir)
+}
+
+#[cfg(target_os = "linux")]
+fn in_app(dir: &Path) -> PathBuf {
     let own = dir.join(appimage::APP).join("Cemu");
     if own.is_file() {
         own
@@ -66,6 +74,9 @@ pub(super) fn program(dir: &Path) -> PathBuf {
 
 /// The game profiles the installed Cemu comes with.
 pub(super) fn shipped_profiles(dir: &Path) -> PathBuf {
+    if cfg!(target_os = "macos") {
+        return dir.join(appimage::APP).join("Cemu.app").join("Contents").join("SharedSupport").join("gameProfiles");
+    }
     let own = dir.join(appimage::APP).join("gameProfiles");
     if own.is_dir() {
         own
@@ -97,7 +108,26 @@ pub(super) fn unpack_packaged(archive: &Path, dir: &Path, version: &str) -> io::
     std::fs::remove_dir_all(&part)
 }
 
+/// Whether this Mac runs Intel programs: Apple's Rosetta isn't on every one
+/// until a program first needs it, and it is the player's to accept.
+#[cfg(target_os = "macos")]
+pub(super) fn needs_rosetta() -> bool {
+    let runs = std::process::Command::new("/usr/bin/arch").args(["-x86_64", "/usr/bin/true"]).output();
+    !runs.is_ok_and(|ran| ran.status.success())
+}
+
+/// Copies the official Cemu out of its disk image into `app` of `dir`. On a
+/// Mac it takes a `portable` folder beside its bundle.
+#[cfg(target_os = "macos")]
+pub(super) fn unpack_official(image: &Path, dir: &Path, version: &str) -> io::Result<()> {
+    appimage::install(image, dir, |new| {
+        link("../portable", &new.join("portable"))?;
+        std::fs::write(new.join(super::VERSION_FILE), version)
+    })
+}
+
 /// Unpacks the official Cemu's AppImage into `app` of `dir`.
+#[cfg(target_os = "linux")]
 pub(super) fn unpack_official(appimage_file: &Path, dir: &Path, version: &str) -> io::Result<()> {
     appimage::install(appimage_file, dir, |new| {
         let beside = new.join("usr").join("bin");

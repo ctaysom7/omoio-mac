@@ -40,4 +40,11 @@ kill "$pid" 2>/dev/null || true
 cp -R "$HOME/Library/Application Support/Omoio/logs" "$seen/logs" 2>/dev/null || true
 cp "$HOME/Library/Logs/DiagnosticReports/"omoio* "$seen/" 2>/dev/null || true
 cat "$seen/output.txt"
+find "$seen/logs" -type f -exec tail -n 40 {} + 2>/dev/null || true
+# A small picture in the log too, for who can read that and not the files.
+if sips -s format jpeg -s formatOptions 45 -Z 900 "$seen/screen.png" --out "$seen/small.jpg" >/dev/null 2>&1; then
+  echo "--- small.jpg"
+  base64 -i "$seen/small.jpg" | fold -w 200
+  echo "--- end"
+fi
 exit "$status"
