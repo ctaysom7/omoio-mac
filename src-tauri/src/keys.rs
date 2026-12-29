@@ -8,10 +8,10 @@
 #[cfg(windows)]
 pub use windows::Win32::UI::Input::KeyboardAndMouse::*;
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub use linux::*;
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[allow(dead_code)]
 mod linux {
     #[allow(non_camel_case_types)]
@@ -158,6 +158,61 @@ mod linux {
         TABLE.iter().find(|row| row.0 == key.0 && row.2 != 0).map(|row| row.2)
     }
 
+    /// The kernel's code for the key with a scan code as core/keys.rs keeps it.
+    #[cfg(target_os = "macos")]
+    pub fn evdev_of_scan(scan: u16) -> Option<u16> {
+        const EXTENDED: [(u16, u16); 17] = [
+            (0xE01C, 96), (0xE01D, 97), (0xE035, 98), (0xE037, 99), (0xE038, 100), (0xE047, 102), (0xE048, 103),
+            (0xE049, 104), (0xE04B, 105), (0xE04D, 106), (0xE04F, 107), (0xE050, 108), (0xE051, 109), (0xE052, 110),
+            (0xE053, 111), (0xE05B, 125), (0xE05C, 126),
+        ];
+        match EXTENDED.iter().find(|(own, _)| *own == scan) {
+            Some(&(_, evdev)) => Some(evdev),
+            None => (1..=0x58).contains(&scan).then_some(scan),
+        }
+    }
+
+    /// Each place's evdev code and the Mac's own key code for it
+    /// (`kVK_...`, HIToolbox/Events.h). Insert is Help there.
+    #[cfg(target_os = "macos")]
+    const MAC: &[(u16, u16)] = &[
+        (1, 53), (2, 18), (3, 19), (4, 20), (5, 21), (6, 23), (7, 22), (8, 26), (9, 28), (10, 25), (11, 29), (12, 27),
+        (13, 24), (14, 51), (15, 48), (16, 12), (17, 13), (18, 14), (19, 15), (20, 17), (21, 16), (22, 32), (23, 34),
+        (24, 31), (25, 35), (26, 33), (27, 30), (28, 36), (29, 59), (30, 0), (31, 1), (32, 2), (33, 3), (34, 5),
+        (35, 4), (36, 38), (37, 40), (38, 37), (39, 41), (40, 39), (41, 50), (42, 56), (43, 42), (44, 6), (45, 7),
+        (46, 8), (47, 9), (48, 11), (49, 45), (50, 46), (51, 43), (52, 47), (53, 44), (54, 60), (55, 67), (56, 58),
+        (57, 49), (58, 57), (59, 122), (60, 120), (61, 99), (62, 118), (63, 96), (64, 97), (65, 98), (66, 100),
+        (67, 101), (68, 109), (71, 89), (72, 91), (73, 92), (74, 78), (75, 86), (76, 87), (77, 88), (78, 69), (79, 83),
+        (80, 84), (81, 85), (82, 82), (83, 65), (86, 10), (87, 103), (88, 111), (96, 76), (97, 62), (98, 75), (100, 61),
+        (102, 115), (103, 126), (104, 116), (105, 123), (106, 124), (107, 119), (108, 125), (109, 121), (110, 114),
+        (111, 117), (125, 55), (126, 54), (183, 105), (184, 107), (185, 113), (186, 106), (187, 64), (188, 79),
+        (189, 80), (190, 90),
+    ];
+
+    #[cfg(target_os = "macos")]
+    pub fn mac_of_evdev(code: u16) -> Option<u16> {
+        MAC.iter().find(|(evdev, _)| *evdev == code).map(|&(_, mac)| mac)
+    }
+
+    #[cfg(target_os = "macos")]
+    pub fn mac_of_keysym(keysym: u32) -> Option<u16> {
+        TABLE.iter().find(|row| row.1 == keysym && row.2 != 0).and_then(|row| mac_of_evdev(row.2))
+    }
+
+    /// The keysym of the key at an evdev code on a US keyboard.
+    #[cfg(target_os = "macos")]
+    pub fn keysym_of_evdev(code: u16) -> Option<u32> {
+        keysym(from_evdev(code)?)
+    }
+
+    /// The character a keysym types: Latin-1's are their own number, and the
+    /// numpad's are at 0xFF80 above theirs.
+    #[cfg(target_os = "macos")]
+    pub fn typed(keysym: u32) -> Option<char> {
+        let code = if (0xFFAA..=0xFFB9).contains(&keysym) { keysym - 0xFF80 } else { keysym };
+        (0x20..0x100).contains(&code).then(|| char::from_u32(code)).flatten().filter(|typed| !typed.is_control())
+    }
+
     /// The key an evdev code stands for. A code two names share, as the left
     /// Shift's, gives the first of them.
     pub fn from_evdev(code: u16) -> Option<VIRTUAL_KEY> {
@@ -165,7 +220,7 @@ mod linux {
     }
 }
 
-#[cfg(all(test, target_os = "linux"))]
+#[cfg(all(test, unix))]
 mod tests {
     use super::*;
 

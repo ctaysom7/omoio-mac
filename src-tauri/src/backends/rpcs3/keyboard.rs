@@ -203,7 +203,7 @@ pub fn layout_now() -> impl Fn(u16) -> Option<(u16, char)> {
 /// The same on Linux: what X's keyboard mapping types at each key's place in
 /// the layout in use now, and the virtual key Windows would give it, which is
 /// what `typed_name` asks about.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn layout_now() -> impl Fn(u16) -> Option<(u16, char)> {
     let map = linux::Mapping::read();
     move |scan| {
@@ -213,12 +213,37 @@ pub fn layout_now() -> impl Fn(u16) -> Option<(u16, char)> {
     }
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
+#[cfg_attr(target_os = "macos", allow(dead_code))]
 mod linux {
+    #[cfg(target_os = "macos")]
+    pub use mac::{typed, Mapping};
+
+    /// A US keyboard for now: the layout in use is only given to the thread
+    /// that draws (Carbon's Text Input Sources).
+    #[cfg(target_os = "macos")]
+    mod mac {
+        pub struct Mapping;
+
+        impl Mapping {
+            pub fn read() -> Option<Mapping> {
+                Some(Mapping)
+            }
+            pub fn keysym(&self, evdev: u16) -> Option<u32> {
+                crate::keys::keysym_of_evdev(evdev)
+            }
+        }
+
+        pub use crate::keys::typed;
+    }
+
+    #[cfg(target_os = "linux")]
     use x11rb::connection::Connection;
+    #[cfg(target_os = "linux")]
     use x11rb::protocol::xproto::ConnectionExt as _;
 
     /// X's keysym for each keycode, and which of its layouts is in use.
+    #[cfg(target_os = "linux")]
     pub struct Mapping {
         first: u8,
         per: usize,
@@ -226,6 +251,7 @@ mod linux {
         group: usize,
     }
 
+    #[cfg(target_os = "linux")]
     impl Mapping {
         pub fn read() -> Option<Mapping> {
             let (conn, screen) = x11rb::connect(None).ok()?;
@@ -252,6 +278,7 @@ mod linux {
 
     /// The character a keysym types. A dead key gives its own character, as
     /// Qt reads it.
+    #[cfg(target_os = "linux")]
     pub fn typed(keysym: u32) -> Option<char> {
         let dead = match keysym {
             0xfe50 => Some('`'),
@@ -483,7 +510,7 @@ mod tests {
     }
 }
 
-#[cfg(all(test, target_os = "linux"))]
+#[cfg(all(test, unix))]
 mod linux_tests {
     use super::*;
 

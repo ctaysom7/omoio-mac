@@ -89,7 +89,7 @@ pub fn shut(emulator: &str, folders: &[PathBuf]) -> Option<String> {
 
 /// An emulator of the player's own isn't looked for on Linux yet, so none is
 /// offered to bring over (bring_over.rs).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn programs(_app: &AppHandle, _exe: &str, _name: &str, _emudeck: &str) -> Vec<PathBuf> {
     Vec::new()
 }

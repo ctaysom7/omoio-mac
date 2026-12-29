@@ -6,7 +6,7 @@
 pub mod added_packs;
 pub mod compat;
 pub mod controllers;
-#[cfg_attr(target_os = "linux", path = "convert_linux.rs")]
+#[cfg_attr(unix, path = "convert_linux.rs")]
 pub mod convert;
 pub mod extras;
 pub mod game_profile;
@@ -15,13 +15,13 @@ pub mod keys;
 pub(crate) mod old;
 pub mod pack_folders;
 pub mod packs;
-#[cfg_attr(target_os = "linux", path = "portal_linux.rs")]
+#[cfg_attr(unix, path = "portal_linux.rs")]
 pub mod portal;
 pub mod release;
 pub mod sdl;
 pub mod start_errors;
 pub mod toypad;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 mod unpack_linux;
 pub mod wua;
 
@@ -65,7 +65,7 @@ fn exe_path(app: &AppHandle) -> Result<PathBuf, String> {
 fn program(dir: &Path) -> PathBuf {
     #[cfg(windows)]
     return dir.join("Cemu.exe");
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     return unpack_linux::program(dir);
 }
 
@@ -73,7 +73,7 @@ fn program(dir: &Path) -> PathBuf {
 fn shipped_profiles(dir: &Path) -> PathBuf {
     #[cfg(windows)]
     return dir.join("gameProfiles");
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     return unpack_linux::shipped_profiles(dir);
 }
 
@@ -228,16 +228,16 @@ pub async fn install(app: AppHandle, build: Option<release::Build>, cancel: Arc<
     let not_written = |why: std::io::Error| not_written("Cemu", &why);
     std::fs::create_dir_all(&dir).map_err(not_written)?;
     // Omoio's own Cemu is in its package on Linux, so nothing is fetched.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let official = build == release::Build::Official;
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let packaged = if official { None } else { Some(unpack_linux::packaged(&app)?) };
     #[cfg(windows)]
     let packaged: Option<PathBuf> = None;
     let zip_path = packaged.clone().unwrap_or_else(|| dir.join(release.file));
     let _zip_path = packaged.is_none().then(|| Temporary(zip_path.clone()));
     if packaged.is_some() {
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         unpack_linux::check(&zip_path)?;
     } else {
         let request = client.get(release.download).header("User-Agent", USER_AGENT);
@@ -278,7 +278,7 @@ pub async fn install(app: AppHandle, build: Option<release::Build>, cancel: Arc<
     let (from, into) = (zip_path.clone(), dir.clone());
     #[cfg(windows)]
     let unpacking = move || unpack(&from, &into);
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let unpacking = move || {
         let unpacked = if official {
             unpack_linux::unpack_official(&from, &into, release.tag)
@@ -305,7 +305,7 @@ pub async fn install(app: AppHandle, build: Option<release::Build>, cancel: Arc<
     emit(&app, "done", 1, 1);
     #[cfg(windows)]
     const GONE: &str = "Cemu unpacked, but Cemu.exe isn't where it should be.";
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     const GONE: &str = "Cemu unpacked, but its program isn't where it should be.";
     detect_version(&app).ok_or_else(|| GONE.to_string())
 }
@@ -1342,7 +1342,7 @@ fn tune_settings(settings: &Path, toy: Option<Toy>, port: u16, omoio: &mut Setti
     }
     // Cemu's sound on Linux is Cubeb, number 3 (`IAudioAPI::AudioAPI`,
     // audio/IAudioAPI.h, Cemu v2.6); DirectSound, 0, is Windows' own.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if matches!(setting(&text, &["Audio"], "api").as_deref().map(str::trim), None | Some("0")) {
         text = set_setting(&text, &["Audio"], "api", "3");
         if setting(&text, &["Audio"], "TVDevice").is_none_or(|device| device.trim().is_empty()) {
@@ -1702,7 +1702,7 @@ impl super::EmulatorBackend for Cemu {
     }
 
     fn old_copy(&self, app: &AppHandle, picked: &Path) -> Option<Result<super::OldCopy, String>> {
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         {
             let _ = app;
             old::picked_here(picked)
@@ -1844,7 +1844,7 @@ impl super::EmulatorBackend for Cemu {
             return Ok(());
         }
         let portable = dir.join("portable");
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         convert::restore_interrupted(&portable.join("settings.xml"))?;
         let _ = write_first_settings(&portable);
         let toy = plugged_in(app, game);

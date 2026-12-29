@@ -27,7 +27,7 @@ fn path(app: &AppHandle) -> Result<PathBuf, String> {
 fn load(app: &AppHandle) -> Result<Layouts, String> {
     let kept = Layouts::load(&path(app)?).map_err(|_| COULDNT_SAVE.to_string())?;
     let layouts = kept.unwrap_or_else(|| from_emulators(app));
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     return Ok(with_automatic_pads(layouts));
     #[cfg(windows)]
     Ok(layouts)
@@ -35,7 +35,7 @@ fn load(app: &AppHandle) -> Result<Layouts, String> {
 
 /// Old Linux layouts saved Windows slots even when no controller was in
 /// them. Keep their button assignments and make those places automatic.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn with_automatic_pads(mut layouts: Layouts) -> Layouts {
     for players in std::iter::once(&mut layouts.every_game).chain(layouts.games.values_mut()) {
         for player in players.iter_mut().filter(|player| player.pad.handler == "XInput") {
@@ -336,7 +336,7 @@ fn for_this_start(players: &[Player], friend: Option<(Way, Pad)>, apart: Option<
 /// The pad an emulator hears the friend on: the one plugged in for them
 /// where there is one (`pads::keep_apart`), and one Omoio serves otherwise.
 fn friends_pad(way: Way) -> Pad {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if let Some(pad) = crate::coop::xbox_pad::friend() {
         return pad;
     }
@@ -349,7 +349,7 @@ fn friends_pad(way: Way) -> Pad {
 /// Linux has no XInput slot for player 2 to wait on. An empty place 2 of a
 /// PS3 game waits for the friend's controller by its name instead, which
 /// RPCS3 takes when it is plugged in, so a friend can join a game that runs.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn keeping_a_place(given: Vec<Player>) -> Vec<Player> {
     let place = pad_layout::friends_place(Way::Two);
     let empty = given.get(place).is_none_or(|player| player.pad.is_none() || player.pad.is_automatic());
@@ -371,7 +371,7 @@ pub fn player_two_waits_on() -> Option<usize> {
 }
 
 fn waits_on(player: &Player) -> Option<usize> {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if player.pad == crate::coop::xbox_pad::waiting() {
         return player.buttons.is_empty().then_some(0);
     }
@@ -524,7 +524,7 @@ pub fn before_launch(app: &AppHandle, backend: &dyn EmulatorBackend, title_id: &
     }
     *seated = friend.is_some();
     let given = for_this_start(&players, friend, crate::pads::apart());
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let given = {
         let mut given = given;
         if matches!(backend.console(), Console::WiiU | Console::Wii | Console::GameCube)
@@ -536,7 +536,7 @@ pub fn before_launch(app: &AppHandle, backend: &dyn EmulatorBackend, title_id: &
         }
         given
     };
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let given = if backend.console() == Console::Ps3 && !*seated { keeping_a_place(given) } else { given };
     if *seated {
         let pads: Vec<&str> = given.iter().map(|player| player.pad.device.as_str()).collect();
@@ -567,7 +567,7 @@ mod tests {
         }
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_ps3_games_empty_place_waits_for_the_friends_controller() {
         let waiting = crate::coop::xbox_pad::waiting();
@@ -600,7 +600,7 @@ mod tests {
         }
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn players_on_old_xinput_slots_keep_their_buttons_and_wait_for_a_controller() {
         let buttons = [("South".to_string(), "East".to_string())].into_iter().collect();

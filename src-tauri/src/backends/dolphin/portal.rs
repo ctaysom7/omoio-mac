@@ -43,15 +43,15 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{
 };
 #[cfg(windows)]
 use windows::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, PostMessageW, SetForegroundWindow, WM_CLOSE};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::win_types::{HWND, LPARAM, WPARAM, GetForegroundWindow, PostMessageW, WM_CLOSE};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::backends::qt::{
     IUIAutomationElement, UIA_ButtonControlTypeId, UIA_CheckBoxControlTypeId, UIA_CustomControlTypeId,
     UIA_EditControlTypeId, UIA_GroupControlTypeId, UIA_ListControlTypeId, UIA_ListItemControlTypeId,
     UIA_RadioButtonControlTypeId,
 };
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::keys::{VK_ESCAPE, VK_HOME, VK_NEXT, VK_RETURN, VK_TAB};
 
 /// How many figures Dolphin's portal holds (`MAX_SKYLANDERS` in
@@ -66,7 +66,7 @@ pub const SLOTS: usize = 16;
 pub const QT_PLATFORM: &str = "windows:dialogs=none";
 /// Qt's X11 platform. Its file windows are Qt's own as long as no platform
 /// theme asks the desktop for one, which Omoio sees to as it starts (lib.rs).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub const QT_PLATFORM: &str = "xcb";
 
 /// Dolphin's windows, as `SkylanderPortalWindow.cpp` titles them.
@@ -209,7 +209,7 @@ pub fn give_back_to_game(pid: u32) {
     let Some(game) = game.filter(|&game| game != front) else {
         return;
     };
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     crate::x11::request_activation(game.id(), front.id());
     #[cfg(windows)]
     if unsafe { SetForegroundWindow(game) }.as_bool() {

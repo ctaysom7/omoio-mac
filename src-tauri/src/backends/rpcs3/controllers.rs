@@ -114,7 +114,7 @@ const SDL_NAMES: [(u16, u16, &str); 8] = [
 /// on another node. RPCS3's `SDL` handler updates the bound device in place and
 /// matches by name and serial across path changes, while SDL3's HIDAPI PS4/PS5
 /// drivers still provide rumble, LED and motion when hidraw is readable.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const LINUX_SONY_SDL_NAMES: [(u16, &str); 5] = [
     (0x05C4, "PS4 Controller"),
     (0x09CC, "PS4 Controller"),
@@ -124,7 +124,7 @@ const LINUX_SONY_SDL_NAMES: [(u16, &str); 5] = [
 ];
 
 fn sdl_name(pad: &Pad, ids: Option<(u16, u16)>) -> String {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if let Some((vendor, product)) = ids.filter(|(vendor, _)| *vendor == SONY) {
         if let Some((_, name)) = LINUX_SONY_SDL_NAMES.iter().find(|(id, _)| *id == product) {
             return (*name).to_string();
@@ -150,7 +150,7 @@ fn plugged() -> Vec<Plugged> {
             // On Linux RPCS3's handlers for Sony's pads, and SDL's own
             // drivers, need the pad's hidraw device. Without it the pad is
             // SDL's under the name gilrs has for it too.
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             let ids = ids.filter(|&(vendor, product)| crate::pads::hidraw_open(vendor, product));
             Plugged { pad, ids }
         })
@@ -167,7 +167,7 @@ fn rpcs3_names(plugged: &[Plugged]) -> Vec<(&'static str, String)> {
                 .ids
                 .filter(|(vendor, _)| *vendor == SONY)
                 .and_then(|(_, product)| SONY_PADS.iter().find(|(id, ..)| *id == product));
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             let sony: Option<&(u16, &str, &str)> = None;
             match sony {
                 Some((_, handler, prefix)) => (*handler, prefix.to_string()),
@@ -224,7 +224,7 @@ fn rpcs3_pad(pad: &Pad, plugged: &[Plugged]) -> (String, String) {
     }
     #[cfg(windows)]
     let away = sony_slot(pad).unwrap_or_else(|| (pad.handler.clone(), pad.device.clone()));
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let away = linux_away(pad);
     away
 }
@@ -233,7 +233,7 @@ fn rpcs3_pad(pad: &Pad, plugged: &[Plugged]) -> (String, String) {
 /// so an empty XInput slot is no pad. Any other is SDL's, which counts the
 /// pads of a name from 1 where Omoio counts from 0; one read back from
 /// RPCS3's file keeps the name it has there.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn linux_away(pad: &Pad) -> (String, String) {
     if pad.is_automatic() || pad.handler == "XInput" {
         return ("Null".to_string(), String::new());
@@ -282,7 +282,7 @@ pub fn missing_first_player(players: &[Player]) -> Option<String> {
                 .to_string(),
         );
     }
-    if cfg!(target_os = "linux") && (first.pad.is_automatic() || first.pad.handler == "XInput") {
+    if cfg!(unix) && (first.pad.is_automatic() || first.pad.handler == "XInput") {
         return Some(
             "Player 1 has no controller plugged in, so the game won't answer one plugged in after it starts. Plug in your controller first, or choose Keyboard and mouse for player 1 in Settings, under Controllers."
                 .to_string(),
@@ -795,7 +795,7 @@ fn usable(player: &Player) -> bool {
     let handler = pad.handler.as_str();
     pad.is_none()
         || pad.is_keyboard()
-        || (cfg!(target_os = "linux") && pad.is_automatic())
+        || (cfg!(unix) && pad.is_automatic())
         || (!pad.device.is_empty() && (handler == "XInput" || handler == "SDL" || is_sony(handler)))
 }
 
@@ -1069,7 +1069,7 @@ fn unbound_players(log: &str, profile: &str) -> Vec<(usize, Unbound)> {
             let (handler, device) = handler_and_device(section)?;
             // Linux's place 2 waits for a friend who may never come
             // (controllers.rs, `keeping_a_place`).
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             if crate::coop::xbox_pad::friend().is_none() && device == crate::coop::xbox_pad::waiting().device {
                 return None;
             }
@@ -1161,7 +1161,7 @@ mod tests {
         }
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn places_that_wait_for_a_pad_dont_keep_the_first_player_from_theirs() {
         let ps4 = Pad { device: "PS4 Controller 0".to_string(), handler: "SDL".to_string(), ..Pad::none() };
@@ -1212,14 +1212,14 @@ mod tests {
     fn a_player_1_with_no_controller_is_told_of() {
         let second = Player::on(crate::pads::xinput_slot(0));
         assert!(missing_first_player(&[Player::on(Pad::none()), second.clone()]).is_some());
-        if cfg!(target_os = "linux") {
+        if cfg!(unix) {
             assert!(missing_first_player(&[second, Player::on(Pad::none())]).is_some());
             let sdl = Player::on(Pad { device: "PS4 Controller 0".to_string(), handler: "SDL".to_string(), ..Pad::none() });
             assert_eq!(missing_first_player(&[sdl, Player::on(Pad::none())]), None);
         } else {
             assert_eq!(missing_first_player(&[second, Player::on(Pad::none())]), None);
         }
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         assert!(missing_first_player(&[Player::on(Pad::automatic(0))]).is_some());
         assert_eq!(missing_first_player(&[Player::on(Pad::keyboard())]), None);
     }
@@ -1620,7 +1620,7 @@ mod tests {
         );
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn sony_pads_use_sdl_on_linux_so_reconnect_survives_hidraw_changes() {
         let plugged = [
@@ -1844,7 +1844,7 @@ mod tests {
 
     /// RPCS3 on Linux has no XInput handler, and its SDL handler counts the
     /// pads of a name from 1.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_linux_profile_names_no_xinput_and_numbers_sdl_pads_from_one() {
         let pad = |handler: &str, device: &str, name: &str| Pad {

@@ -16,22 +16,22 @@ use windows::Win32::Foundation::{ERROR_CANCELLED, HANDLE, HWND, WAIT_OBJECT_0};
 
 /// Linux has no Authenticode and nothing of Omoio's to install this way, so
 /// no file is ever taken for its maker's there, and nothing is run.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn write_held(_: &Path, _: &[u8], _: &str) -> Result<std::fs::File, Refused> {
     Err(Refused::NotTheirs)
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub struct Running;
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 impl Running {
     pub fn ended(&self, _: Duration) -> Option<u32> {
         None
     }
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn run_elevated(_: &Path, _: &str, _: Option<isize>) -> Result<Running, NotStarted> {
     Err(NotStarted::Failed("nothing is installed this way on Linux".to_string()))
 }

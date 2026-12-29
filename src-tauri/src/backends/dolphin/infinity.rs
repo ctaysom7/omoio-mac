@@ -49,11 +49,11 @@ use windows::Win32::UI::Accessibility::{
 };
 #[cfg(windows)]
 use windows::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::win_types::{HWND};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::backends::qt::{IUIAutomationElement, UIA_ButtonControlTypeId, UIA_ComboBoxControlTypeId, UIA_EditControlTypeId};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::keys::{VK_ESCAPE};
 
 /// Dolphin's windows, as InfinityBaseWindow.cpp titles them (lines 41, 199,

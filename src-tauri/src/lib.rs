@@ -14,7 +14,7 @@ mod duel_loans;
 #[cfg(all(test, target_os = "linux"))]
 mod emulator_tryout;
 pub mod core;
-#[cfg_attr(target_os = "linux", path = "event_log_linux.rs")]
+#[cfg_attr(unix, path = "event_log_linux.rs")]
 mod event_log;
 mod figure_notes;
 mod hardware;
@@ -32,7 +32,7 @@ mod game_extras;
 mod net;
 mod system;
 mod pad_battery;
-#[cfg_attr(target_os = "linux", path = "pad_driver_linux.rs")]
+#[cfg_attr(unix, path = "pad_driver_linux.rs")]
 mod pad_driver;
 mod pads;
 mod page_watch;
@@ -40,9 +40,10 @@ mod figure_pictures;
 mod fps_counter;
 mod portal_lock;
 mod portal_menu;
-#[cfg_attr(target_os = "linux", path = "process_watch_linux.rs")]
+#[cfg_attr(unix, path = "process_watch_linux.rs")]
 mod process_watch;
 #[cfg_attr(target_os = "linux", path = "raw_input_linux.rs")]
+#[cfg_attr(target_os = "macos", path = "raw_input_mac.rs")]
 mod raw_input;
 mod real_portal;
 mod report;
@@ -56,7 +57,7 @@ mod sony_pad;
 mod spawn;
 mod start_game;
 mod switch_pro;
-#[cfg_attr(target_os = "linux", path = "tied_linux.rs")]
+#[cfg_attr(unix, path = "tied_linux.rs")]
 mod tied;
 mod toy_menu;
 mod upgrades;
@@ -64,7 +65,8 @@ mod vc_runtime;
 mod whats_new;
 mod win_types;
 mod window_place;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
+#[cfg_attr(target_os = "macos", path = "x11_mac.rs")]
 pub mod x11;
 #[cfg(test)]
 mod window_commands;
@@ -98,12 +100,16 @@ pub fn before_start() {
     }
 }
 
+/// Nothing has to be on a Mac.
+#[cfg(target_os = "macos")]
+pub fn before_start() {}
+
 /// Opens the browser for the page. On Linux Omoio's own, which leaves the
 /// AppImage's environment behind (spawn.rs).
 fn opener<R: tauri::Runtime>() -> impl tauri::plugin::Plugin<R> {
     #[cfg(target_os = "linux")]
     return spawn::opener();
-    #[cfg(windows)]
+    #[cfg(not(target_os = "linux"))]
     return tauri_plugin_opener::init();
 }
 
@@ -327,19 +333,19 @@ pub fn run() {
             coop::commands::visit_figures,
             coop::commands::visit_put,
             coop::commands::visit_off,
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             coop::commands::visit_native_start,
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             coop::commands::visit_native_open,
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             coop::commands::visit_native_say,
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             coop::commands::visit_native_pad,
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             coop::commands::visit_native_picture,
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             coop::commands::visit_native_sound,
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             coop::commands::visit_native_close,
             pad_driver::driver_state,
             pad_driver::driver_install,

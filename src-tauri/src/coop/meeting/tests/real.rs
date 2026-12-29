@@ -40,7 +40,7 @@ impl Real {
     fn with(options: serde_json::Value) -> Real {
         let mut node = Command::new("node");
         // A group of its own, so that workerd can be ended with it.
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         std::os::unix::process::CommandExt::process_group(&mut node, 0);
         let mut child = node
             .args(["test/local.mjs", &options.to_string()])
@@ -90,7 +90,7 @@ impl Real {
             assert!(done.status.success());
         }
         // SAFETY: only numbers; the group is this child's own.
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         assert_eq!(unsafe { libc::kill(-(self.child.id() as i32), libc::SIGKILL) }, 0);
         self.child.wait().unwrap();
         std::fs::remove_dir_all(self.authority.parent().unwrap()).unwrap();

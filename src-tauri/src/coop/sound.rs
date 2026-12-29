@@ -58,10 +58,11 @@ use windows::Win32::System::Threading::{
 #[cfg(windows)]
 use windows::Win32::System::Variant::VT_BLOB;
 use opus::{Application, Bitrate, Channels, Encoder};
-#[cfg(target_os = "linux")]
-#[path = "sound_linux.rs"]
+#[cfg(unix)]
+#[cfg_attr(target_os = "macos", path = "sound_mac.rs")]
+#[cfg_attr(not(target_os = "macos"), path = "sound_linux.rs")]
 mod system;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub use system::{sound, Outputs};
 
 const RATE: u32 = 48_000;

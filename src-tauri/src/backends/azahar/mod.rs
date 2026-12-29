@@ -14,7 +14,7 @@ pub(crate) mod old;
 pub mod release;
 pub mod saves;
 pub mod settings;
-#[cfg_attr(target_os = "linux", path = "window_linux.rs")]
+#[cfg_attr(unix, path = "window_linux.rs")]
 pub mod window;
 
 pub use install::install;
@@ -265,7 +265,7 @@ impl super::EmulatorBackend for Azahar {
     }
 
     fn old_copies(&self, app: &AppHandle) -> Vec<super::OldCopy> {
-        if cfg!(target_os = "linux") {
+        if cfg!(unix) {
             return Vec::new();
         }
         old::copies(app)
@@ -273,7 +273,7 @@ impl super::EmulatorBackend for Azahar {
 
     fn old_copy(&self, app: &AppHandle, picked: &Path) -> Option<Result<super::OldCopy, String>> {
         // Only Cemu's old folders are read on Linux so far (cemu/old.rs).
-        if cfg!(target_os = "linux") {
+        if cfg!(unix) {
             return None;
         }
         old::picked(picked, app.path().data_dir().ok().as_deref())

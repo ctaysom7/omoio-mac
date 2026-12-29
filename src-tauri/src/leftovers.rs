@@ -47,7 +47,7 @@ pub fn remove(note: &Path, place: &Path) {
 mod tests {
     use super::*;
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_folder_on_a_drive_that_is_out_stays_noted_until_the_drive_is_back() {
         let dir = std::env::temp_dir().join(format!("omoio-leftovers-{}", std::process::id()));

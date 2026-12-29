@@ -44,14 +44,15 @@ use windows::Win32::UI::WindowsAndMessaging::{
     PostMessageW, SendMessageTimeoutW, SetWindowLongPtrW, SetWindowPos, ShowWindow, GWL_EXSTYLE, GW_OWNER, SMTO_NORMAL,
     SWP_NOACTIVATE, SWP_NOSIZE, SWP_NOZORDER, SW_HIDE, WM_KEYDOWN, WM_KEYUP, WS_EX_APPWINDOW, WS_EX_TOOLWINDOW,
 };
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::keys::{VK_DOWN, VK_ESCAPE, VK_UP};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::win_types::HWND;
-#[cfg(target_os = "linux")]
-#[path = "qt_linux.rs"]
+#[cfg(unix)]
+#[cfg_attr(target_os = "macos", path = "qt_mac.rs")]
+#[cfg_attr(not(target_os = "macos"), path = "qt_linux.rs")]
 mod linux;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub use linux::*;
 
 /// How long a window or a widget may take to show.

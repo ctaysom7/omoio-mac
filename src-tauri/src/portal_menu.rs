@@ -29,9 +29,9 @@ use std::path::{Path, PathBuf};
 use std::sync::{Mutex, PoisonError};
 use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::keys::{VIRTUAL_KEY, VK_CONTROL, VK_INSERT, VK_LWIN, VK_MENU, VK_RWIN, VK_SHIFT, VK_TAB};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::win_types::{GetAsyncKeyState, HwndExt};
 #[cfg(windows)]
 use windows::Win32::UI::Input::KeyboardAndMouse::{
@@ -715,7 +715,7 @@ fn mark_older(found: &mut [VillainState], written: impl Fn(&str) -> Option<std::
 
 /// Largest figure file Omoio accepts for loading or backup on Linux (dumps
 /// are 1 KiB).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const MAX_FIGURE_BYTES: u64 = 64 * 1024;
 
 /// `figure` as a path, when it is a figure file inside `dir`. On Linux it has
@@ -725,7 +725,7 @@ fn saved_in<'a>(dir: &Path, figure: &'a str) -> Result<&'a Path, String> {
     let in_folder = path.parent().is_some_and(|parent| parent == dir);
     #[cfg(windows)]
     let regular = path.is_file();
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let regular = !figure.contains(['\r', '\n'])
         && std::fs::symlink_metadata(path)
             .is_ok_and(|meta| meta.file_type().is_file() && meta.len() <= MAX_FIGURE_BYTES);
@@ -810,7 +810,7 @@ pub(crate) fn to_recycle_bin(path: &Path) -> Result<(), String> {
 }
 
 /// Moves a file to the Trash.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub(crate) fn to_recycle_bin(path: &Path) -> Result<(), String> {
     let failed = trash::delete(path).err();
     if let Some(e) = &failed {
@@ -843,10 +843,10 @@ pub fn add(app: &AppHandle, paths: &[String]) -> Result<usize, String> {
 pub(crate) fn add_one(data: &Path, figure: &Path, other_levels: bool) -> Result<bool, String> {
     // One `saved_in` would turn away could be neither put on nor deleted once
     // it was in the folder.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let unusable = figure.file_name().is_some_and(|name| name.to_string_lossy().contains(['\r', '\n']))
         || std::fs::metadata(figure).is_ok_and(|meta| meta.len() > MAX_FIGURE_BYTES);
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if unusable {
         return Ok(false);
     }
@@ -1064,11 +1064,11 @@ fn restore_from(figure: &Path, copy: &Path, backups: &Path, taken: u64) -> Resul
         return Err("That isn't one of your saved figures.".to_string());
     };
     // Linux opens a file another program has open, so it is asked first.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if crate::core::files::open_elsewhere(figure).map_err(failed)? {
         return Err("That figure is on the portal. Take it off first, then put the copy back.".to_string());
     }
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let mut file = std::fs::OpenOptions::new().read(true).write(true).open(figure).map_err(failed)?;
     #[cfg(windows)]
     let mut file = std::fs::OpenOptions::new().read(true).write(true).share_mode(0).open(figure).map_err(|e| {
@@ -1454,7 +1454,7 @@ pub fn close_card(app: &AppHandle) {
 /// (`WindowBuilder`'s position, platform_impl/windows/window.rs, `init`, tao
 /// 0.35.3).
 fn cover_screen(app: &AppHandle, menu: &WebviewWindow) -> Result<(), String> {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if let Some((game, _)) = app.state::<Session>().shown().filter(|(game, _)| crate::x11::is_fullscreen(*game)) {
         if let Some(monitor) = crate::x11::monitor_of(game) {
             let area = monitor.area;
@@ -1476,11 +1476,11 @@ fn cover_screen(app: &AppHandle, menu: &WebviewWindow) -> Result<(), String> {
 
 /// Whether the menu was last shown and not closed since, for `watch`, which
 /// looks too often to ask the main thread each time (`showing`).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 static MENU_UP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 fn menu_up(up: bool) {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     MENU_UP.store(up, std::sync::atomic::Ordering::Relaxed);
     #[cfg(windows)]
     let _ = up;
@@ -1490,7 +1490,7 @@ fn menu_up(up: bool) {
 /// the menu is up it never keeps it: whatever left it there, a window of the
 /// emulator's that closed or a desktop that turned the menu's own request
 /// down, the menu is given the front at once.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn keep_front_from_game(app: &AppHandle, front: isize, told: &mut bool) {
     let session = app.state::<Session>();
     if !MENU_UP.load(std::sync::atomic::Ordering::Relaxed) || session.window() != Some(front) || !showing(app) {
@@ -1588,7 +1588,7 @@ fn show_page(app: &AppHandle, wanted: Page) -> Result<(), String> {
         .focused(true)
         .visible(false);
     // X11 draws nothing see-through without a compositing manager.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let builder = if crate::x11::composited() {
         builder
     } else {
@@ -1953,7 +1953,7 @@ pub fn watch(app: AppHandle, pid: u32) {
         // a second.
         let mut told = String::new();
         let mut told_waiting = false;
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         let mut told_front = false;
         // Windows keeps its note of a press until asked, so one from before
         // the game started is cleared rather than taken for a press now.
@@ -2025,7 +2025,7 @@ pub fn watch(app: AppHandle, pid: u32) {
             // over Omoio or the game, never over a program the player went
             // to. It closes the menu from anywhere.
             let window = overlay::front();
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             keep_front_from_game(&app, window, &mut told_front);
             let front = match overlay::process_of(window) {
                 _ if window == 0 => Front::Nobody,
@@ -2697,7 +2697,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn saved_in_refuses_outside_symlinks_oversized_and_newlines() {
         let root = scratch("saved-in");

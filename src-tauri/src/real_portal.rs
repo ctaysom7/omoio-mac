@@ -26,12 +26,12 @@
 //! Tried on 25 December 2026 with a stand-in for the portal on Windows Server
 //! 2025 and 2022, both ways, and not yet with a real one.
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[path = "real_portal_linux.rs"]
 mod linux;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub use linux::*;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use linux::{look, told};
 
 #[cfg(windows)]

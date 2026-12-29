@@ -174,13 +174,13 @@ pub async fn install(app: AppHandle, cancel: Arc<AtomicBool>) -> Result<String, 
     emit(&app, "done", 1, 1);
     #[cfg(windows)]
     const GONE: &str = "Dolphin unpacked, but Dolphin.exe isn't where it should be.";
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     const GONE: &str = "Dolphin unpacked, but its program isn't where it should be.";
     detect_version(&app).ok_or_else(|| GONE.to_string())
 }
 
 /// The release is an AppImage on Linux, unpacked into `app` (appimage.rs).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn unpack(archive: &Path, dest: &Path) -> Result<(), String> {
     crate::backends::appimage::install(archive, dest, |new| std::fs::write(new.join(VERSION_FILE), release::VERSION))
         .map_err(|why| crate::backends::not_unpacked("Dolphin", &why))
@@ -211,7 +211,7 @@ fn unpack(archive: &Path, dest: &Path) -> Result<(), String> {
 pub fn command(exe: &Path) -> std::process::Command {
     let home = exe.ancestors().find(|dir| dir.file_name().is_some_and(|name| name == "app")).and_then(Path::parent);
     let mut command = crate::spawn::emulator(exe, home);
-    if let Some(home) = home.filter(|_| cfg!(target_os = "linux")) {
+    if let Some(home) = home.filter(|_| cfg!(unix)) {
         // Its menus in English, whatever the player's language (settings.rs).
         command.env("LC_ALL", "C.UTF-8").env_remove("LANGUAGE");
         // For DolphinTool, which takes no `--user`. The slash ends the folder.
@@ -255,7 +255,7 @@ mod tests {
     /// `OMOIO_DOLPHIN_7Z=<dolphin-2609a-x64.7z> cargo test unpacks_the_release -- --ignored`
     /// Needs the AppImage on disk:
     /// `OMOIO_DOLPHIN_APPIMAGE=<dolphin-2612-x64.AppImage> cargo test unpacks_the_appimage -- --ignored`
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     #[ignore]
     fn unpacks_the_appimage() {

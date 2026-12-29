@@ -47,7 +47,7 @@ const NOT_MICROSOFTS: &str =
 /// Whether the runtime the emulators need is installed.
 pub fn present() -> bool {
     // Linux emulators carry their libraries with them, so nothing is needed.
-    if cfg!(target_os = "linux") {
+    if cfg!(unix) {
         return true;
     }
     match installed_version() {

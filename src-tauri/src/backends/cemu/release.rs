@@ -79,7 +79,7 @@ pub const OFFICIAL: Release = Release {
 /// What everyone gets. On Linux it comes inside Omoio's package instead of
 /// being downloaded: `file` is its name among Omoio's resources, and its
 /// SHA-256 lies beside it there (unpack_linux.rs).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub const OMOIO: Release = Release {
     tag: "v2.6-4",
     download: "",
@@ -89,7 +89,7 @@ pub const OMOIO: Release = Release {
 
 /// The official Cemu, which a player can switch to on the Emulators screen,
 /// as its AppImage (SHA-256 checked on 27 December 2026).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub const OFFICIAL: Release = Release {
     tag: "v2.6",
     download: "https://github.com/cemu-project/Cemu/releases/download/v2.6/Cemu-2.6-x86_64.AppImage",
@@ -108,7 +108,7 @@ pub const FASTER: Release = Release {
 };
 
 /// No faster build is made for Linux yet, so no screen offers one.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub const FASTER: Release = Release { tag: "v2.6-6", download: "", file: "", sha256: "" };
 
 /// The first of Omoio's builds made from Cemu's main branch rather than from
@@ -274,7 +274,7 @@ mod tests {
     use super::*;
     use crate::core::versions::is_newer_release;
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn the_linux_downloads_are_the_tagged_releases() {
         assert_eq!(version(), "2.6-4");

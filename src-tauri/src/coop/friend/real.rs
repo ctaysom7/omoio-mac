@@ -1,7 +1,7 @@
 //! What a session on the friend's PC really uses: the short codes' server,
 //! the network, the window with the picture, and this player's own pad.
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::win_types::HwndExt;
 use super::{Friend, Linked, Parts, Told};
 use crate::controllers;
@@ -157,7 +157,7 @@ async fn open(
             if invite.place == Place::Home { "own network" } else { "internet" },
             invite.at.iter().any(|at| matches!(at.ip(), std::net::IpAddr::V4(ip) if ip.is_private()))
         ));
-        let patience = if cfg!(target_os = "linux") && same && invite.place == Place::Elsewhere { GIVE_UP_AT_HOME } else { GIVE_UP };
+        let patience = if cfg!(unix) && same && invite.place == Place::Elsewhere { GIVE_UP_AT_HOME } else { GIVE_UP };
         let linked = Linked {
             patience,
             host: invite.key,
@@ -262,11 +262,12 @@ impl Parts for Real {
     }
 
     /// On GTK's own thread, where the window can be made real first.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     fn show_window(&mut self, console: Console, title_id: &str, title: &str) {
         let (app, title_id, title) = (self.app.clone(), title_id.to_owned(), title.to_owned());
         let _ = self.app.run_on_main_thread(move || {
             let Some(window) = app.get_webview_window(VISIT) else { return };
+            #[cfg(target_os = "linux")]
             if let Ok(widget) = window.gtk_window() {
                 use gtk::prelude::WidgetExt;
                 // The visit has been hidden since joining. GTK may only

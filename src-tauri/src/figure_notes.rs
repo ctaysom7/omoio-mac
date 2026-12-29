@@ -177,7 +177,7 @@ pub fn gone(data: &Path, file: &str) {
 /// Whether no other program has the file open. Every emulator keeps a
 /// figure's open for as long as it is on its portal
 /// (`portal_menu::restore_from`).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub(crate) fn is_free(figure: &Path) -> io::Result<bool> {
     crate::core::files::open_elsewhere(figure).map(|held| !held)
 }

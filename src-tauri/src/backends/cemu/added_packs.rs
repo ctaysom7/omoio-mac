@@ -31,7 +31,7 @@ const LINK: &str = "This pack has a link to another place in it, so Omoio won't 
 const LEADS_OUT: &str = "This has files in it that would land outside the pack's folder, so Omoio won't add it.";
 #[cfg(windows)]
 const BAD_NAME: &str = "This pack has a file in it with a name Windows can't use, so Omoio won't add it.";
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const BAD_NAME: &str = "This pack has a file in it with a name Omoio can't use, so Omoio won't add it.";
 const TOO_MANY: &str = "There is too much in this for a graphic pack. Choose the pack's own folder.";
 const UNREADABLE: &str =
@@ -687,7 +687,7 @@ mod tests {
             let made = std::process::Command::new("cmd").args(["/c", "mklink", "/J"]).arg(pack.join("content")).arg(&private).output().unwrap();
             assert!(made.status.success());
         }
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         std::os::unix::fs::symlink(&private, pack.join("content")).unwrap();
         assert_eq!(survey(&pack, &titles(), &AtomicBool::new(false)).unwrap_err(), LINK);
         assert!(is_ours(&pack, &dir));

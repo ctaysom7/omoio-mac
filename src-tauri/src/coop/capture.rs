@@ -62,15 +62,16 @@ use windows::Win32::UI::WindowsAndMessaging::{
     GetClientRect, GetWindowLongPtrW, GetWindowRect, GetWindowThreadProcessId, IsIconic, IsWindowVisible, SetWindowLongPtrW, GWL_EXSTYLE,
     WS_EX_APPWINDOW,
 };
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::win_types::RECT;
 
-#[cfg(target_os = "linux")]
-#[path = "capture_linux.rs"]
+#[cfg(unix)]
+#[cfg_attr(target_os = "macos", path = "capture_mac.rs")]
+#[cfg_attr(not(target_os = "macos"), path = "capture_linux.rs")]
 mod system;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub(super) use system::go_first;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use system::{away, belongs, failed, Grab, Shot};
 
 /// Pictures a second. Windows' own encoder, and openh264 on Linux, work on

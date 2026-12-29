@@ -708,7 +708,7 @@ impl super::EmulatorBackend for Dolphin {
     }
 
     fn old_copies(&self, app: &AppHandle) -> Vec<super::OldCopy> {
-        if cfg!(target_os = "linux") {
+        if cfg!(unix) {
             return Vec::new();
         }
         if self.console == Console::Wii { old::copies(app) } else { Vec::new() }
@@ -716,7 +716,7 @@ impl super::EmulatorBackend for Dolphin {
 
     fn old_copy(&self, app: &AppHandle, picked: &Path) -> Option<Result<super::OldCopy, String>> {
         // Only Cemu's old folders are read on Linux so far (cemu/old.rs).
-        if cfg!(target_os = "linux") {
+        if cfg!(unix) {
             return None;
         }
         if self.console == Console::Wii { old::picked(picked, &old::Pc::this(app)) } else { None }

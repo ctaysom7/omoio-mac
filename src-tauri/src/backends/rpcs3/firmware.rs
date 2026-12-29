@@ -176,7 +176,7 @@ const NO_ROOM: &str = "There isn't enough room for the firmware on the drive RPC
 #[cfg(windows)]
 const BLOCKED: &str = "RPCS3 couldn't unpack the firmware. Antivirus software may have stopped it: allow RPCS3 \
                        there, then try again.";
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const BLOCKED: &str = "RPCS3 couldn't unpack the firmware. Check that the drive it is on can be written to, then try again.";
 const DAMAGED: &str = "Couldn't install that firmware. The file may be damaged. Download it again.";
 

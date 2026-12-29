@@ -36,14 +36,14 @@ pub fn serve_pads(app: &AppHandle, title_id: &str, aim: Option<Aim>) -> Result<(
     if seating.is_none() && aim.is_none() {
         return Ok(());
     }
-    if cfg!(target_os = "linux") || seating.is_some() {
+    if cfg!(unix) || seating.is_some() {
         // As `before_launch` does, so the pad the host passes over is the one
         // they are about to be seated on.
         pads::rescan();
     }
     let players = controllers::about_to_play(app, title_id);
     let seats = dsu::seats(&players, seating.as_ref(), aim);
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let (seats, late) = {
         let mut seats = seats;
         let late = players.first().filter(|first| {
@@ -70,7 +70,7 @@ pub fn serve_pads(app: &AppHandle, title_id: &str, aim: Option<Aim>) -> Result<(
             crate::omoio_log::line(&format!("A friend's pad isn't served: {why}"));
             Err(NOT_SERVED.to_string())
         }
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         Err(why) if late => {
             crate::omoio_log::line(&format!("Player 1's controller isn't served: {why}"));
             Err("Omoio couldn't set up a controller for player 1. Plug one in, then try again.".to_string())

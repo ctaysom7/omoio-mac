@@ -145,13 +145,13 @@ pub async fn install(app: AppHandle, cancel: Arc<AtomicBool>) -> Result<String, 
     emit(&app, "done", 1, 1);
     #[cfg(windows)]
     const GONE: &str = "Azahar unpacked, but azahar.exe isn't where it should be.";
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     const GONE: &str = "Azahar unpacked, but its program isn't where it should be.";
     detect_version(&app).ok_or_else(|| GONE.to_string())
 }
 
 /// The release is an AppImage on Linux, unpacked into `app` (appimage.rs).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn unpack(archive: &Path, dest: &Path) -> Result<(), String> {
     crate::backends::appimage::install(archive, dest, |new| std::fs::write(new.join(VERSION_FILE), release::VERSION))
         .map_err(|why| not_unpacked("Azahar", &why))
@@ -207,7 +207,7 @@ mod tests {
 
     /// Unpacks the release at `AZAHAR_APPIMAGE` into `AZAHAR_INTO`, as an
     /// install does once it has it.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     #[ignore = "needs the release's AppImage"]
     fn the_real_appimage_is_the_file_expected_and_unpacks() {

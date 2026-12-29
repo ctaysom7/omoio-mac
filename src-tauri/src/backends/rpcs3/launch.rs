@@ -86,7 +86,7 @@ fn with_welcome_disabled(existing: &str) -> String {
 /// RPCS3 closing in order writes down how its game window was, and starts the
 /// next one that way: after a game stopped in fullscreen the next opened in
 /// fullscreen, whatever Omoio was set to. Omoio places the window itself.
-#[cfg(any(target_os = "linux", test))]
+#[cfg(any(unix, test))]
 fn with_window_forgotten(existing: &str) -> String {
     without_setting(&with_setting(existing, "[GSFrame]", "visibility", "Windowed"), "[GSFrame]", "geometry")
 }
@@ -289,7 +289,7 @@ pub fn lock_mouse(game: isize) -> bool {
 
 /// The same on Linux, pressed with XTEST for the window that has the
 /// keyboard: only the game's, and with no Shift, Ctrl, Alt or Super held.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn lock_mouse(game: isize) -> bool {
     use crate::keys::{keysym, VK_F9, VK_LCONTROL, VK_LMENU, VK_LSHIFT, VK_LWIN, VK_RCONTROL, VK_RMENU, VK_RSHIFT, VK_RWIN};
     let held = |key| keysym(key).is_some_and(crate::x11::key_down);
@@ -313,7 +313,7 @@ fn prepare_gui_settings(app: &AppHandle, keyboard: bool) -> Result<(), String> {
     let existing =
         crate::core::files::read_text(&file).map_err(|_| "Couldn't read RPCS3's window settings.".to_string())?;
     let updated = with_cursor_for(&with_english(&with_keys_freed(&with_exit_unasked(&with_welcome_disabled(&existing)))), keyboard);
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let updated = with_window_forgotten(&updated);
     if updated == existing {
         return Ok(());
@@ -353,7 +353,7 @@ fn leave_fullscreen_to_omoio(app: &AppHandle) {
 /// and 381 ms in that mode, 34 and 27 ms without the interpreter). Without it
 /// the new thing shows a moment late instead. Only the shipped value is
 /// changed, so a mode chosen for one game, or set by hand, stays.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn build_shaders_aside(app: &AppHandle) {
     let Ok(dir) = super::install_dir(app) else {
         return;
@@ -368,7 +368,7 @@ fn build_shaders_aside(app: &AppHandle) {
     }
 }
 
-#[cfg(any(target_os = "linux", test))]
+#[cfg(any(unix, test))]
 fn without_interpreter(config: &str) -> String {
     let shipped = "Shader Mode: Async Recompiler with Shader Interpreter";
     config.replace(shipped, "Shader Mode: Async Recompiler (multi-threaded)")
@@ -478,7 +478,7 @@ pub fn launch(app: &AppHandle, game: &Game) -> Result<Launched, String> {
     prepare_gui_settings(app, super::controllers::keyboard_plays(app, &game.title_id))?;
     keep_pad_to_the_game(app);
     leave_fullscreen_to_omoio(app);
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     build_shaders_aside(app);
     super::account::start_in_game_language(app);
     super::trophies::remember(app, game);
@@ -504,7 +504,7 @@ pub fn launch(app: &AppHandle, game: &Game) -> Result<Launched, String> {
     // The friend's pad plays only while this process has the front.
     #[cfg(windows)]
     let friend_pad = crate::pads::apart().is_some();
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let friend_pad = crate::coop::xbox_pad::friend().is_some();
     if friend_pad {
         crate::dsu::follow(child.id());

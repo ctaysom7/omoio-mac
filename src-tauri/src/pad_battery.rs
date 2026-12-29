@@ -70,7 +70,7 @@ fn read(slot: u32) -> Option<bool> {
 /// The batteries of the pads in `supplies`, /sys/class/power_supply: each
 /// one's entry, the pad's name, and whether it is low. A mouse or a headset
 /// has a battery there too, so only one whose device is a joystick counts.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn pad_supplies(supplies: &std::path::Path) -> Vec<(String, String, bool)> {
     let text = |path: std::path::PathBuf| std::fs::read_to_string(path).ok().map(|text| text.trim().to_string());
     let mut found: Vec<(String, String, bool)> = std::fs::read_dir(supplies)
@@ -104,7 +104,7 @@ fn pad_supplies(supplies: &std::path::Path) -> Vec<(String, String, bool)> {
     found
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[tauri::command]
 pub fn pad_batteries() -> Batteries {
     static PADS: Mutex<std::collections::BTreeMap<String, Slot>> = Mutex::new(std::collections::BTreeMap::new());
@@ -114,7 +114,7 @@ pub fn pad_batteries() -> Batteries {
 
 /// One look at the pads there are. One gone keeps what was said of it, so a
 /// pad that goes to sleep and comes back is told of once.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn told(kept: &mut std::collections::BTreeMap<String, Slot>, there: &[(String, String, bool)]) -> Batteries {
     for (supply, slot) in kept.iter_mut() {
         if !there.iter().any(|(at, ..)| at == supply) {
@@ -169,7 +169,7 @@ mod tests {
 
     /// Recorded from the shape hid-playstation and hid-nintendo give a
     /// battery in sysfs; no pad was on the machine these were written on.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_wireless_pads_battery_is_read_from_sysfs_and_a_mouses_is_not() {
         let dir = std::env::temp_dir().join(format!("omoio-battery-{}", std::process::id()));

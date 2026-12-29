@@ -22,6 +22,9 @@ pub type Result<T> = std::io::Result<T>;
 
 /// `$1` is the process id. The start time is the 22nd field of its stat
 /// line, the 20th after the name in brackets, which may itself hold spaces.
+#[cfg(target_os = "macos")]
+const WATCHER: &str = concat!("born() { ps -o lstart= -p \"$1\"; }\n", include_str!("tied_watcher.sh"));
+#[cfg(target_os = "linux")]
 const WATCHER: &str = r#"
 born() {
     line=

@@ -166,10 +166,10 @@ fn fingerprint(bytes: &[u8]) -> String {
     Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect()
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[path = "figure_pictures_linux.rs"]
 mod linux;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use linux::{named, reader, run, Reader};
 
 /// The reader on Windows is its own program.
@@ -530,7 +530,7 @@ fn read(app: &AppHandle, reader: &Reader, game: &Game, copy: &Path, folder: &Pat
         .args(READS_UPGRADES.then(|| upgrade_language(picked.as_deref())))
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     {
         use std::os::unix::process::CommandExt;
         cmd.process_group(0);
@@ -548,7 +548,7 @@ fn read(app: &AppHandle, reader: &Reader, game: &Game, copy: &Path, folder: &Pat
     {
         let mut running = RUNNING.lock().unwrap();
         if CANCEL.load(Ordering::Relaxed) {
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             unsafe {
                 let _ = libc::kill(-(child.id() as libc::pid_t), libc::SIGKILL);
             }
@@ -620,7 +620,7 @@ fn has_figures(folder: &Path) -> bool {
 pub fn stop() {
     CANCEL.store(true, Ordering::Relaxed);
     if let Some(mut child) = RUNNING.lock().unwrap().take() {
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         // SAFETY: sending SIGKILL to the process group we placed the child in
         // (or the child alone if it did not start its own group).
         unsafe {

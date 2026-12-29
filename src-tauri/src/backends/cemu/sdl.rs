@@ -137,12 +137,12 @@ pub struct HidPad {
     pub sdl: Sdl,
     /// Set for a pad SDL reads through evdev, `None` for one its HID driver
     /// takes.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     pub evdev: Option<Evdev>,
 }
 
 /// What the kernel says of a pad SDL reads through evdev.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[derive(Debug, Clone, PartialEq)]
 pub struct Evdev {
     pub bus: u16,
@@ -214,7 +214,7 @@ fn pick(ours: &[&HidPad], ordinal: usize) -> Option<Found> {
 /// Whether SDL's own HID driver reads the pad, which names a Switch pad's
 /// face buttons by their letters.
 fn by_hid_driver(pad: &HidPad) -> bool {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     return pad.evdev.is_none();
     #[cfg(windows)]
     {
@@ -240,7 +240,7 @@ fn kind(vendor: u16, product: u16) -> Option<Kind> {
 /// The GUID its SDL gives this pad in Cemu, or `None` for one its HID
 /// drivers do not take there.
 pub fn guid(pad: &HidPad) -> Option<[u8; 16]> {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if let Some(evdev) = &pad.evdev {
         return Some(evdev_guid(pad.vendor, pad.product, evdev));
     }
@@ -611,7 +611,7 @@ pub fn hid_pads(sdl: Sdl) -> Vec<HidPad> {
 /// `SDL_CreateJoystickGUID` as SDL's evdev driver calls it, with the two
 /// devices it changes the version of first (`FixupDeviceInfoForMapping`, but
 /// for the Elite pad's first firmware, told by a button of its own).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn evdev_guid(vendor: u16, product: u16, evdev: &Evdev) -> [u8; 16] {
     let version = if vendor == 0x3250 && (product == 0x1001 || product == 0x1002) { 0 } else { evdev.version };
     let mut guid = [0u8; 16];
@@ -632,6 +632,13 @@ fn evdev_guid(vendor: u16, product: u16, evdev: &Evdev) -> [u8; 16] {
 
 /// The pads plugged in, in the order SDL finds them, which is that of their
 /// event devices.
+/// Not read on a Mac yet, so there Cemu's own controller settings are left
+/// alone for such a pad.
+#[cfg(target_os = "macos")]
+pub fn hid_pads(_sdl: Sdl) -> Vec<HidPad> {
+    Vec::new()
+}
+
 #[cfg(target_os = "linux")]
 pub fn hid_pads(_sdl: Sdl) -> Vec<HidPad> {
     let number = |path: &std::path::Path| {
@@ -659,7 +666,7 @@ pub fn hid_pads(_sdl: Sdl) -> Vec<HidPad> {
 
 /// Whether this program may read and write the device node called `name`, as
 /// SDL's HID driver has to.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn may_open(name: &str) -> bool {
     std::fs::OpenOptions::new().read(true).write(true).open(std::path::Path::new("/dev").join(name)).is_ok()
 }
@@ -667,7 +674,7 @@ fn may_open(name: &str) -> bool {
 /// One pad, from the sysfs folder of the device its event device hangs from.
 /// SDL's HID driver takes it when it is one the driver knows and it has a
 /// hidraw device `may_open` allows.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn pad_at(system: &std::path::Path, vendor: u16, product: u16, evdev: Evdev, may_open: &dyn Fn(&str) -> bool) -> HidPad {
     let text = |path: std::path::PathBuf| std::fs::read_to_string(path).ok().map(|text| text.trim_end().to_string());
     let bluetooth = evdev.bus == 0x05;
@@ -720,7 +727,7 @@ mod tests {
             manufacturer: manufacturer.map(str::to_string),
             product_name: name.map(str::to_string),
             bluetooth: false,
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             evdev: None,
             sdl: Sdl::Two,
         }
@@ -940,7 +947,7 @@ mod tests {
 
     /// Device data as the kernel's drivers give it, recorded from their
     /// sources and SDL_GameControllerDB: this machine had no /dev/input.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_pad_sdl_reads_through_evdev_is_named_from_the_kernels_word() {
         let system = std::env::temp_dir().join(format!("omoio-sdl-{}", std::process::id()));

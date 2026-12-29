@@ -48,11 +48,11 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{
 };
 #[cfg(windows)]
 use windows::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, PostMessageW, SetForegroundWindow, WM_CLOSE};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::win_types::{HWND, LPARAM, WPARAM, GetForegroundWindow, PostMessageW, WM_CLOSE};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::backends::qt::{IUIAutomationElement};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::keys::{VK_ESCAPE, VK_RETURN};
 
 /// How many figures RPCS3's portal window holds (`UI_SKY_NUM`).
@@ -63,7 +63,7 @@ pub const SLOTS: usize = 8;
 pub const QT_PLATFORM: &str = "windows:dialogs=none";
 /// Qt's X11 platform. Its file windows are Qt's own as long as no platform
 /// theme asks the desktop for one, which Omoio sees to as it starts (lib.rs).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub const QT_PLATFORM: &str = "xcb";
 
 /// The start of RPCS3's main window title, which goes on with the version.
@@ -314,7 +314,7 @@ pub fn give_back_to_game(pid: u32) {
     let Some(game) = game.filter(|&game| game != front) else {
         return;
     };
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     crate::x11::request_activation(game.id(), front.id());
     #[cfg(windows)]
     if unsafe { SetForegroundWindow(game) }.as_bool() {

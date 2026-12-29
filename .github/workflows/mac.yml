@@ -1,0 +1,57 @@
+name: Mac
+
+# Builds Omoio for Apple Silicon and sees that it opens, beside the Windows and
+# Linux workflows. It publishes nothing: the app is kept with the run, for
+# whoever wants to try it. It is signed for no one, so a Mac asks before it
+# opens a downloaded copy.
+on:
+  push:
+    branches: ["mac-*"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    runs-on: macos-15
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      # Actions are pinned to full commit SHAs, as in the other workflows.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: npm ci
+      - run: npx tauri icon Images/Icon/omoio-icon-1024.png
+      - run: npx tauri build --bundles app --target aarch64-apple-darwin
+        env:
+          # Signed on the spot, with no name: Apple Silicon runs nothing unsigned.
+          APPLE_SIGNING_IDENTITY: "-"
+      - name: See that it opens
+        run: packaging/mac/opens.sh src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Omoio.app "$RUNNER_TEMP/seen"
+      - name: Pack
+        if: always()
+        # ditto keeps what a plain zip loses of an app.
+        run: ditto -c -k --keepParent src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Omoio.app "$RUNNER_TEMP/Omoio-mac.zip"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: omoio-mac
+          path: ${{ runner.temp }}/Omoio-mac.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: seen
+          path: ${{ runner.temp }}/seen
+          if-no-files-found: ignore

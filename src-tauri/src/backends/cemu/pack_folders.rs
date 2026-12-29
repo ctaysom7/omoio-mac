@@ -528,7 +528,7 @@ mod tests {
             let made = std::process::Command::new("cmd").args(["/c", "mklink", "/J"]).arg(&link).arg(&elsewhere).output().unwrap();
             assert!(made.status.success());
         }
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         std::os::unix::fs::symlink(&elsewhere, &link).unwrap();
         update(&data, "v2", &["Game/FPS/rules.txt"]).unwrap();
         assert!(std::fs::symlink_metadata(&link).unwrap().is_symlink());

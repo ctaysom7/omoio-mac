@@ -152,7 +152,7 @@ fn place(path: &Path) -> Option<PathBuf> {
     #[cfg(windows)]
     let whole: PathBuf = whole.to_string_lossy().to_lowercase().into();
     // Linux's `absolute` leaves ".." where it is; Windows' takes it out.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let whole = whole.components().fold(PathBuf::new(), |mut made, part| {
         match part {
             std::path::Component::ParentDir => drop(made.pop()),
@@ -165,7 +165,7 @@ fn place(path: &Path) -> Option<PathBuf> {
 
 /// Puts a shortcut to a game on the desktop and, on Linux, in the
 /// applications menu, with the game's picture where there is one.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn make_shortcut(desktop: &Path, applications: &Path, game: &Game, icon: Option<&Path>, language: &str) -> Result<(), String> {
     let this = std::env::current_exe().map_err(|e| e.to_string())?;
     let exe = shortcut::program(std::env::var_os("APPIMAGE"), this);
@@ -218,7 +218,7 @@ pub fn file_name(title: &str) -> String {
     allowed.split_whitespace().collect::<Vec<_>>().join(" ").trim_end_matches('.').to_string()
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[path = "start_game_linux.rs"]
 mod shortcut;
 
@@ -418,7 +418,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn on_linux_a_path_finds_its_game_case_and_all() {
         let dir = std::env::temp_dir().join(format!("omoio-start-{}", std::process::id()));
@@ -459,7 +459,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_shortcut_is_written_to_the_desktop_and_the_menu_and_never_replaces_another() {
         let dir = std::env::temp_dir().join(format!("omoio-shortcuts-{}", std::process::id()));

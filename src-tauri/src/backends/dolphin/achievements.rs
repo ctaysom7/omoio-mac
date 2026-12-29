@@ -103,7 +103,7 @@ fn open_in(exe: &Path, user: &Path, figures: &Path) -> Result<std::process::Chil
 #[cfg(test)]
 mod tests {
     use super::*;
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     use crate::backends::qt::UIA_ButtonControlTypeId;
     #[cfg(windows)]
     use windows::Win32::UI::Accessibility::UIA_ButtonControlTypeId;

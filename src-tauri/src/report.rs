@@ -189,7 +189,7 @@ fn mine(app: &AppHandle) -> Mine {
 
     let mut names: Vec<String> =
         ["USERNAME", "COMPUTERNAME", "USERDOMAIN", "USER", "LOGNAME"].iter().filter_map(|name| std::env::var(name).ok()).collect();
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     names.extend(std::fs::read_to_string("/etc/hostname").ok().map(|name| name.trim().to_string()));
     names.extend(app.path().home_dir().ok().and_then(|home| Some(home.file_name()?.to_string_lossy().into_owned())));
     names.push(crate::backends::rpcs3::account::read(app).username);
@@ -286,7 +286,7 @@ fn path_root(rest: &str, before: Option<char>) -> Option<usize> {
     if rest.starts_with("\\\\?\\UNC\\") {
         return Some(8);
     }
-    if cfg!(target_os = "linux") && linux_root(rest, before) {
+    if cfg!(unix) && linux_root(rest, before) {
         return Some(1);
     }
     let share = is_slash(first) && second == first && third.is_alphanumeric();
@@ -697,7 +697,7 @@ mod tests {
         assert_eq!(ends("short\n", 100), "short\n");
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_linux_path_is_taken_out_with_the_users_name_and_a_consoles_own_is_kept() {
         let mine = Mine {

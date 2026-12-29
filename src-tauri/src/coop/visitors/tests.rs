@@ -302,7 +302,7 @@ fn what_is_left_behind_goes_and_a_link_is_not_followed() {
     std::fs::write(folder.join("0a.sky"), "nobody says whose").unwrap();
     std::fs::write(folder.join("0b.json"), "a note alone").unwrap();
     std::fs::write(folder.join("deep").join("b"), "theirs").unwrap();
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let link = |at: &Path| std::os::unix::fs::symlink(&mine, at).unwrap();
     // A junction, which needs no rights to make.
     #[cfg(windows)]

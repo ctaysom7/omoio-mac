@@ -353,7 +353,7 @@ impl Path {
         // Linux: the addresses in the home go along, for a friend behind the
         // same router. Anyone else, Omoio on Windows too, may not send to
         // them (`allowed`).
-        if cfg!(target_os = "linux") && !at.is_empty() {
+        if cfg!(unix) && !at.is_empty() {
             let room = ADDRESSES - at.len();
             at.extend(beside(&now.networks, shared.wire.port()).into_iter().take(room));
         }
@@ -367,7 +367,7 @@ impl Path {
         now.signs = Some((side, key));
         now.reached_at = Instant::now();
         now.asked_at = None;
-        if cfg!(target_os = "linux") && self.shared.place == Place::Elsewhere {
+        if cfg!(unix) && self.shared.place == Place::Elsewhere {
             let mine: Vec<SocketAddr> = now.servers.iter().filter_map(|asked| asked.said).collect();
             now.home_too = address::same_outside(&mine, at);
         }
@@ -910,7 +910,7 @@ fn servers() -> Vec<SocketAddr> {
     servers
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[path = "path_linux.rs"]
 mod outside;
 
@@ -1172,7 +1172,7 @@ mod tests {
         let outside: Vec<_> = two.host.1.at.iter().filter(|at| !at.ip().to_string().starts_with("192.168.")).collect();
         assert!(outside.iter().all(|at| at.ip().to_string() == "81.10.20.30") && outside.len() == 1);
         // Linux adds the address in the home, after the outside one.
-        assert_eq!(two.host.1.at.len(), if cfg!(target_os = "linux") { 2 } else { 1 });
+        assert_eq!(two.host.1.at.len(), if cfg!(unix) { 2 } else { 1 });
         two.join();
         two.host.0.send(b"\x80sound");
         two.host.0.send_frame(vec![b"\x80one".to_vec(), b"\x80two".to_vec()], 10);
@@ -1185,7 +1185,7 @@ mod tests {
 
     /// An internet code between two PCs behind one router, which turns
     /// nothing round: the addresses in the home carry it.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn an_internet_code_behind_one_router_goes_over_the_home_network() {
         let world = World::new(LAN, 5);

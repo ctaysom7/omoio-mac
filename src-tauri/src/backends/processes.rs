@@ -162,7 +162,7 @@ mod tests {
 
     /// A folder with `sleep` copied under `name` in a folder inside it. A
     /// copy is running as soon as `spawn` returns.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     fn sleeper(folder: &str, name: &str) -> (std::path::PathBuf, std::path::PathBuf) {
         let dir = std::env::temp_dir().join(format!("{folder}-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("real")).unwrap();
@@ -173,7 +173,7 @@ mod tests {
 
     /// A program just copied can be busy for a moment, while a process another
     /// test forked meanwhile still holds it open.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     fn start(exe: &Path) -> std::process::Child {
         for _ in 0..100 {
             match std::process::Command::new(exe).arg("60").spawn() {
@@ -186,7 +186,7 @@ mod tests {
         panic!("{} stays busy", exe.display());
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_copy_left_open_is_told_from_the_known_one_and_ended_on_linux() {
         let (dir, exe) = sleeper("omoio-left-open", "omoio-left");
@@ -210,7 +210,7 @@ mod tests {
         assert!(ended);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_program_started_through_a_symlink_is_known_for_ours() {
         let (dir, real) = sleeper("omoio-copies", "omoio-sleep");

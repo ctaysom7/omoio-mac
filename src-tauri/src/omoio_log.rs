@@ -70,7 +70,7 @@ pub fn opened() {
 #[cfg(windows)]
 const NO_WINDOW_SAID: &str = "Omoio couldn't open its window. Omoio draws it with Microsoft Edge WebView2, which may be missing \
      or damaged: reinstalling Omoio sets it up again.";
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const NO_WINDOW_SAID: &str = "Omoio couldn't open its window. Omoio draws it with WebKitGTK, which may be missing \
      or damaged: installing your system's WebKitGTK 4.1 package again sets it up.";
 
@@ -104,15 +104,27 @@ pub fn couldnt_open() {
 
 /// The same as a GTK dialog. GTK draws on one thread only, so a failure on
 /// another one asks the desktop's own tool for the box.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn couldnt_open() {
-    use gtk::prelude::*;
     let Some(what) = failed_at(CAME_TO.load(Ordering::Relaxed)) else {
         return;
     };
     let language = folder().map_or("en", |logs| own_language::current(&logs.with_file_name("settings.json")));
     let text = format!("{}\n\n{}", own_language::say(language, what, &[]), own_language::say(language, IN_THE_LOG, &[]));
     eprintln!("{text}");
+    #[cfg(target_os = "macos")]
+    {
+        // The words are an argument, so nothing in them is read as script.
+        let script = "on run argv\ndisplay dialog (item 1 of argv) with title \"Omoio\" buttons {\"OK\"} default button 1 with icon stop\nend run";
+        let _ = std::process::Command::new("/usr/bin/osascript").args(["-e", script, &text]).status();
+    }
+    #[cfg(target_os = "linux")]
+    draw(&text);
+}
+
+#[cfg(target_os = "linux")]
+fn draw(text: &str) {
+    use gtk::prelude::*;
     let here = gtk::is_initialized_main_thread() || (!gtk::is_initialized() && gtk::init().is_ok());
     if here {
         let none: Option<&gtk::Window> = None;
@@ -121,7 +133,7 @@ pub fn couldnt_open() {
             gtk::DialogFlags::MODAL,
             gtk::MessageType::Error,
             gtk::ButtonsType::Ok,
-            &text,
+            text,
         );
         dialog.set_title("Omoio");
         dialog.run();
@@ -148,7 +160,7 @@ fn data_home() -> Option<PathBuf> {
     Some(PathBuf::from(std::env::var_os("APPDATA")?))
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[cfg_attr(test, allow(dead_code))]
 fn data_home() -> Option<PathBuf> {
     let set = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|path| path.is_absolute());

@@ -225,7 +225,7 @@ impl NoWay {
     pub fn words_to_friend(self, host: &str) -> String {
         match self {
             NoWay::Unknown => format!("Couldn't connect. Try with {host} joining you instead."),
-            NoWay::SameNetwork if cfg!(target_os = "linux") => {
+            NoWay::SameNetwork if cfg!(unix) => {
                 format!("You are on the same network. Ask {host} to choose Play over your own network, then type the new code.")
             }
             NoWay::SameNetwork => format!("You are on the same network. Ask {host} to choose Play over your own network."),

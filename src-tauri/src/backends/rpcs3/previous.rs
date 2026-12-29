@@ -28,7 +28,7 @@ const KEPT: usize = 2;
 /// which is all there is to keep and what going back unpacks.
 #[cfg(windows)]
 pub const PROGRAM: &str = "rpcs3.exe";
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub const PROGRAM: &str = "rpcs3.AppImage";
 
 fn folder(install: &Path) -> PathBuf {

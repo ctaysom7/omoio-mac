@@ -1421,7 +1421,7 @@ pub fn asked_game(app: AppHandle) -> Result<Option<String>, String> {
 #[tauri::command]
 pub async fn make_shortcut(app: AppHandle, title_id: String) -> Result<(), String> {
     let (_, game) = game_and_emulator(&app, &title_id)?;
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     {
         // What `xdg-user-dir DESKTOP` answers, from user-dirs.dirs. A system
         // without that file has the folder under the home folder.
@@ -1998,7 +1998,7 @@ pub fn set_game_fullscreen(app: AppHandle, fullscreen: bool) {
     session.set_fullscreen(fullscreen);
     // Asked for from the menu over the game too (src/menu/game.ts), so
     // Omoio's own page is told, and Omoio's window comes up to take the game.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     {
         if !fullscreen {
             crate::session::raise_omoio_for_game(&app);
@@ -4377,7 +4377,7 @@ mod tests {
         let made = std::process::Command::new("cmd").args(["/c", "mklink", "/J"]).arg(&link).arg(&beside).output().unwrap();
         #[cfg(windows)]
         assert!(made.status.success());
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         std::os::unix::fs::symlink(&beside, &link).unwrap();
         assert!(link.join("secret.log").is_file(), "the link is there to be refused");
 
@@ -4404,7 +4404,7 @@ mod tests {
         let made = std::process::Command::new("cmd").args(["/c", "mklink", "/J"]).arg(&through).arg(&logs).output().unwrap();
         #[cfg(windows)]
         assert!(made.status.success());
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         std::os::unix::fs::symlink(&logs, &through).unwrap();
         assert!(kept_log(&through, &through.join("BCES00850-1.log")).is_some());
 

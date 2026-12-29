@@ -10,13 +10,20 @@
 
 use super::capture::go_first;
 use super::peer::{self, Keys};
+#[cfg(target_os = "linux")]
 use libpulse_binding as pulse;
 use openh264::formats::YUVSource;
+#[cfg(target_os = "linux")]
 use pulse::context::{Context, FlagSet as ContextFlags, State as ContextState};
+#[cfg(target_os = "linux")]
 use pulse::def::BufferAttr;
+#[cfg(target_os = "linux")]
 use pulse::mainloop::standard::Mainloop;
+#[cfg(target_os = "linux")]
 use pulse::sample::{Format, Spec};
+#[cfg(target_os = "linux")]
 use pulse::stream::{FlagSet as StreamFlags, SeekMode, State as StreamState, Stream};
+#[cfg(target_os = "linux")]
 use pulse::time::MicroSeconds;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
@@ -592,12 +599,29 @@ const FILLS: u64 = 5;
 /// The most of the sound server's messages read at once.
 const MESSAGES: usize = 64;
 
+/// The Mac's speakers aren't played to yet, so a friend's game is silent.
+#[cfg(target_os = "macos")]
+struct Speaker;
+
+#[cfg(target_os = "macos")]
+impl Speaker {
+    fn open() -> Option<Speaker> {
+        None
+    }
+
+    fn write(&mut self, _waiting: &mut VecDeque<f32>) -> Option<()> {
+        None
+    }
+}
+
+#[cfg(target_os = "linux")]
 struct Speaker {
     stream: Stream,
     context: Context,
     mainloop: Mainloop,
 }
 
+#[cfg(target_os = "linux")]
 impl Speaker {
     fn open() -> Option<Speaker> {
         let mainloop = Mainloop::new()?;
@@ -659,6 +683,7 @@ impl Speaker {
 }
 
 /// Waits for the server and hands on what came, and says how much that was.
+#[cfg(target_os = "linux")]
 fn turn(mainloop: &mut Mainloop, at_most: Duration) -> Option<u32> {
     mainloop.prepare(Some(MicroSeconds(at_most.as_micros() as u64))).ok()?;
     let came = mainloop.poll().ok()?;

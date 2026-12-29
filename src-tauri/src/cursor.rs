@@ -127,16 +127,16 @@ fn let_go() {
     let _ = unsafe { ClipCursor(None) };
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn visible(window: isize) -> bool {
     crate::x11::visible(window)
 }
 
 /// The barriers that hold the pointer now.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 static HELD: std::sync::Mutex<Option<crate::x11::Confined>> = std::sync::Mutex::new(None);
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn keep_inside(rect: RECT) -> bool {
     let mut held = HELD.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
     let outside = crate::x11::pointer()
@@ -151,7 +151,7 @@ fn keep_inside(rect: RECT) -> bool {
 
 /// Also run as Omoio fails, so it never waits. The X server takes the
 /// barriers down by itself once Omoio has gone.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn let_go() {
     if let Ok(mut held) = HELD.try_lock() {
         *held = None;
@@ -189,7 +189,7 @@ fn inside(window: isize) -> Option<RECT> {
     })
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn inside(window: isize) -> Option<RECT> {
     crate::x11::geometry(window).filter(|rect| rect.right > rect.left && rect.bottom > rect.top)
 }

@@ -139,7 +139,7 @@ fn escaped(name: &str) -> String {
 /// A save's own time: seconds since 2000 by the console's clock, which
 /// Dolphin sets to the PC's local time (Core/HW/EXI/EXI_DeviceIPL.cpp lines
 /// 401 to 427).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn saved_at(seconds: u32) -> Option<SystemTime> {
     const YEAR_2000: i64 = 946_684_800;
     let there = YEAR_2000 + i64::from(seconds);

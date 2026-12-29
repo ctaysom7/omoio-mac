@@ -389,7 +389,7 @@ pub fn unpack(
     crate::leftovers::add(note, &part);
     let in_use = hold(&part);
     let outcome = extract(path, kind, &part, cancel, progress);
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if matches!(outcome, Ok(Ok(()))) {
         spell_as_the_emulators_look(&part);
     }
@@ -413,7 +413,7 @@ pub fn unpack(
 /// `Ps3_Game` or `Code`, which Omoio finds in any case (`core::files`) but
 /// RPCS3, Cemu and Dolphin on Linux don't. A player's own folder is never
 /// renamed.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn spell_as_the_emulators_look(unpacked: &Path) {
     use crate::core::files::any_case;
     let spell = |folder: &Path, inside: &str| {
@@ -493,7 +493,7 @@ pub fn as_part(folder: &Path) -> PathBuf {
 /// One another Omoio is still filling can't be renamed (`hold`), and is
 /// left. Says whether it was free to go.
 pub fn clear(left: &Path) -> bool {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let Some(_ours) = locked(left, libc::LOCK_EX) else {
         return false;
     };
@@ -516,12 +516,12 @@ pub fn clear_partial(parent: &Path) {
 
 /// Keeps a folder from being cleared while this is open. Linux renames and
 /// removes a folder held open, so it is locked, and `clear` asks for the lock.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn hold(folder: &Path) -> Option<std::fs::File> {
     locked(folder, libc::LOCK_SH)
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn locked(folder: &Path, how: i32) -> Option<std::fs::File> {
     use std::os::fd::AsRawFd;
     let open = std::fs::File::open(folder).ok()?;
@@ -905,7 +905,7 @@ pub(crate) fn safe_join(dest: &Path, name: &str) -> Option<PathBuf> {
 mod tests {
     use super::*;
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn what_is_unpacked_is_spelled_as_the_emulators_look_for_it() {
         let dir = std::env::temp_dir().join(format!("omoio-spelled-{}", std::process::id()));

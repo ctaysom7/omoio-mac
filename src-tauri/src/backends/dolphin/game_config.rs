@@ -155,7 +155,7 @@ const OFFERED: [Offered; 9] = [
         values: &[&["D3D"], &["D3D12"], &["Vulkan"], &["OGL"]],
     },
     // Direct3D is Windows' own. Dolphin 2612 starts on Vulkan on Linux.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     Offered {
         group: GROUP,
         section: "Core",

@@ -62,7 +62,7 @@ fn watch(app: &AppHandle) {
         if !within(LIMIT, || page.load(Ordering::Relaxed)) {
             #[cfg(windows)]
             crate::omoio_log::line(&stuck(app, main, thread.load(Ordering::Relaxed)));
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             crate::omoio_log::line(&stuck(app, thread.load(Ordering::Relaxed)));
             // The same question is waited on, so none pile up.
             while !page.load(Ordering::Relaxed) {
@@ -87,7 +87,7 @@ fn within(limit: Duration, done: impl Fn() -> bool) -> bool {
 
 /// What to write down. Linux follows no chain of waits, so only whose end
 /// is silent.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn stuck(app: &AppHandle, heard: bool) -> String {
     format!(
         "Omoio's page hasn't answered for {} seconds. Omoio's window {} asked. A game runs: {}",

@@ -1076,7 +1076,7 @@ pub async fn choose_old_emulator(app: AppHandle, path: String) -> Result<OldEmul
         #[cfg(windows)]
         const NONE: &str = "This doesn't look like RPCS3, Dolphin, Cemu, Azahar or Citra. Choose the folder the program is in.";
         // Only Cemu's folders are known on Linux.
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         const NONE: &str = "This doesn't look like Cemu. Choose the folder it is in, or the one it keeps its data in.";
         Err(NONE.to_string())
     })

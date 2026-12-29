@@ -70,7 +70,7 @@ use crate::core::pad_layout::{self, Pad, Player, PLAYERS};
 use crate::keyboard_pad;
 use std::path::{Path, PathBuf};
 use tauri::AppHandle;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::keys::{
     VIRTUAL_KEY, VK_DECIMAL, VK_DOWN, VK_LEFT, VK_LSHIFT, VK_NUMPAD0, VK_NUMPAD1, VK_NUMPAD2, VK_NUMPAD3,
     VK_NUMPAD4, VK_NUMPAD5, VK_NUMPAD6, VK_NUMPAD7, VK_NUMPAD8, VK_NUMPAD9, VK_RIGHT, VK_RSHIFT, VK_UP,
@@ -361,12 +361,12 @@ fn key_number(key: VIRTUAL_KEY) -> u32 {
 /// event's raw code and Cemu keeps as it comes (`CemuApp::FilterEvent`,
 /// gui/CemuApp.cpp, and `fix_raw_keycode`, gui/helpers/wxHelpers.cpp, which
 /// changes nothing outside Windows, Cemu v2.6). A GDK keyval is the X keysym.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn key_number(key: VIRTUAL_KEY) -> u32 {
     crate::keys::keysym(key).unwrap_or(0)
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn layout_vk(scan: u16) -> u32 {
     crate::pads::keysym_at(scan)
 }
@@ -697,7 +697,7 @@ fn missing(players: &[Player], connected: &[Pad], usable: &dyn Fn(&Player) -> bo
                 .to_string(),
         );
     }
-    if cfg!(target_os = "linux") && first.pad.handler == "XInput" {
+    if cfg!(unix) && first.pad.handler == "XInput" {
         return Some(
             "Player 1 has no controller plugged in, so the game won't answer one plugged in after it starts. Plug in your controller first, or choose Keyboard and mouse for player 1 in Settings, under Controllers."
                 .to_string(),
@@ -1295,7 +1295,7 @@ mod tests {
     /// A DualSense on USB, as Windows reports it, for sdl.rs to find.
     fn dualsense_hid() -> sdl::HidPad {
         sdl::HidPad {
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             evdev: None,
             vendor: 0x054C,
             product: 0x0CE6,
@@ -1442,7 +1442,7 @@ mod tests {
             product_name: Some("Pro Controller".to_string()),
             bluetooth: true,
             sdl,
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             evdev: None,
         };
         vec![sdl::HidPad { bluetooth: true, sdl, ..dualsense_hid() }, pro]
@@ -1506,7 +1506,7 @@ mod tests {
     #[test]
     fn a_switch_pad_gilrs_has_no_ids_for_keeps_its_buttons_by_letter() {
         let pro = sdl::HidPad {
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             evdev: None,
             vendor: 0x057E,
             product: 0x2009,
@@ -1627,7 +1627,7 @@ mod tests {
             assert_eq!(cemu_key("NumpadDecimal", 0x53, &us), Some(0x6E));
             assert_eq!(cemu_key("NumpadEnter", 0xE01C, &us), Some(0x0D), "the keypad's Enter is Enter");
         }
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         {
             assert_eq!(cemu_key("ShiftLeft", 0x2A, &us), Some(0xFFE1), "left Shift apart from right");
             assert_eq!(cemu_key("ShiftRight", 0x36, &us), Some(0xFFE2));
@@ -1644,7 +1644,7 @@ mod tests {
     }
 
     /// Run under Xvfb, whose keyboard is a US one.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn the_x_server_gives_the_keyvals_cemu_keeps() {
         assert_eq!(layout_vk(0x39), 0x20, "Space");

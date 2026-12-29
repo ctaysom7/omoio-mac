@@ -54,7 +54,7 @@ pub const OMOIO: &str = "Omoio";
 
 impl Pad {
     /// An empty place a player can give to a controller when it comes.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     pub fn automatic(slot: usize) -> Self {
         Self {
             device: format!("Automatic Pad #{}", slot + 1),

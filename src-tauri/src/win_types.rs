@@ -7,10 +7,10 @@
 #[allow(unused_imports)]
 pub use windows::Win32::Foundation::{HWND, LPARAM, POINT, RECT, WPARAM};
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub use linux::*;
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[allow(dead_code, non_snake_case, clippy::upper_case_acronyms)]
 mod linux {
     use crate::x11;

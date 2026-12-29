@@ -62,7 +62,7 @@ const CPP_EXCEPTION: u32 = 0xE06D_7363;
 /// PowerShell's Stop-Process, the 1 that taskkill leaves (both measured on
 /// this PC, 4 November 2026), and any small number a program returns.
 pub fn is_exception(code: u32) -> bool {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if signal_of(code).is_some_and(|signal| CRASH_SIGNALS.iter().any(|(named, ..)| *named == signal)) {
         return true;
     }
@@ -80,7 +80,7 @@ pub fn is_exception(code: u32) -> bool {
 pub fn windows_reports(code: u32) -> bool {
     // On Linux the journal may hold a word about a crash, and about a
     // process the kernel killed for want of memory.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if signal_of(code) == Some(SIGKILL) {
         return true;
     }
@@ -94,17 +94,17 @@ pub fn windows_reports(code: u32) -> bool {
 /// A process a signal ended has no exit code on Linux. process_watch gives
 /// 128 and the signal's number, as a shell does, and this is that number.
 /// The numbers are x86_64's (signal(7)).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn signal_of(code: u32) -> Option<u32> {
     code.checked_sub(128).filter(|signal| (1..=64).contains(signal))
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const SIGKILL: u32 = 9;
 
 /// The signals a program dies of by its own fault, the number, its name and
 /// what it means.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const CRASH_SIGNALS: [(u32, &str, &str); 7] = [
     (4, "SIGILL", "an illegal instruction: the processor met an instruction it doesn't have"),
     (5, "SIGTRAP", "a breakpoint: it stopped on a check built into it"),
@@ -122,7 +122,7 @@ pub const COREDUMP: &str = "systemd-coredump";
 pub const OUT_OF_MEMORY: &str = "Out-of-memory killer";
 pub const GRAPHICS_DRIVER: &str = "Linux graphics driver";
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn linux_exit_note(emulator: &str, code: u32, by_signal: Option<bool>) -> String {
     let what = match signal_of(code).filter(|_| by_signal != Some(false)) {
         Some(signal) => {
@@ -211,7 +211,7 @@ fn code_text(code: u32) -> String {
 
 /// Omoio's note of how the emulator's process ended, for the kept log.
 pub fn exit_note(emulator: &str, code: u32) -> String {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if code < 256 {
         return linux_exit_note(emulator, code, None);
     }
@@ -1134,7 +1134,7 @@ pub fn notes(emulator: &str, evidence: &Evidence) -> Vec<String> {
     }
     let mut notes = vec![match evidence.exit_code {
         Some(code) => {
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             {
                 if code < 256 {
                     linux_exit_note(emulator, code, evidence.by_signal)
@@ -1142,7 +1142,7 @@ pub fn notes(emulator: &str, evidence: &Evidence) -> Vec<String> {
                     exit_note(emulator, code)
                 }
             }
-            #[cfg(not(target_os = "linux"))]
+            #[cfg(not(unix))]
             {
                 exit_note(emulator, code)
             }
@@ -1328,7 +1328,7 @@ mod tests {
 
     // ---- exit codes -------------------------------------------------------
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_signal_of_a_programs_own_fault_is_a_crash_and_one_sent_to_it_is_not() {
         // SIGILL, SIGTRAP, SIGABRT, SIGBUS, SIGFPE, SIGSEGV and SIGSYS.
@@ -1343,7 +1343,7 @@ mod tests {
         assert!(!windows_reports(143));
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn says_which_signal_ended_an_emulator_in_plain_words() {
         assert_eq!(
@@ -1363,7 +1363,7 @@ mod tests {
         }
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_process_the_kernel_killed_for_memory_is_said_so() {
         let xml = "<Event><System><Provider Name='Out-of-memory killer'/><EventID>2</EventID>\
@@ -1992,7 +1992,7 @@ Further errors will be sent to the Video Backend log and Dolphin will now likely
         }
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn normal_exit_139_is_not_called_sigsegv_in_notes() {
         let normal = Evidence { exit_code: Some(139), by_signal: Some(false), ..Default::default() };

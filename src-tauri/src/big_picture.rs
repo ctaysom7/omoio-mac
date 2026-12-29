@@ -55,7 +55,7 @@ pub fn set(app: &AppHandle, on: bool) -> Result<(), String> {
         // Move focus while the game or its menu still has it. When both
         // disappear first, Mutter can give it to the hidden portal manager,
         // then refuse GTK's focus request after a controller press.
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         crate::session::raise_omoio_for_game(app);
         session.hide_game();
         crate::portal_menu::close(app);

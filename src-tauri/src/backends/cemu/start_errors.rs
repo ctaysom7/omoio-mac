@@ -28,7 +28,7 @@ use windows::Win32::UI::Accessibility::UIA_TextControlTypeId;
 #[cfg(windows)]
 use windows::Win32::UI::WindowsAndMessaging::{PostMessageW, IDNO, WM_USER};
 // Finding, reading and answering Cemu's messages on Linux.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 include!("start_errors_linux.rs");
 
 /// How long after Cemu starts its messages are looked for. Cemu refuses a
@@ -438,7 +438,7 @@ fn path_start(line: &str) -> Option<usize> {
                 || (slash(bytes[at]) && bytes.get(at + 1).is_some_and(|&byte| slash(byte)))
                 // A Linux path, such as /home/me/mlc01: a slash starting a
                 // word, a name, and another slash further on.
-                || (cfg!(target_os = "linux")
+                || (cfg!(unix)
                     && bytes[at] == b'/'
                     && bytes.get(at + 1).is_some_and(u8::is_ascii_alphanumeric)
                     && bytes[at + 1..].contains(&b'/')))
@@ -557,7 +557,7 @@ mod tests {
         assert_eq!(path_start("See https://cemu.info or keys.txt"), None);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_linux_path_is_left_out() {
         let said = "Cemu failed to write to the mlc directory.\nThe path is:\n/home/me/.local/share/Omoio/cemu/mlc01";

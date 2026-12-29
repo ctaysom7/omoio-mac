@@ -113,7 +113,7 @@ const CURATED: &[Curated] = &[
     switch("Core", "SPU loop detection", "SPU loop detection", "Occasionally helps games that stutter."),
     #[cfg(windows)]
     choice("Audio", "Renderer", "Audio backend", "Try another if sound crackles or is silent.", &["Cubeb", "XAudio2", "FAudio", "Null"]),
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     choice("Audio", "Renderer", "Audio backend", "Try another if sound crackles or is silent.", &["Cubeb", "FAudio", "Null"]),
     number("Audio", "Master Volume", "Volume", "Percent.", 0, 200),
     switch("Audio", "Enable Buffering", "Audio buffering", "Smoother sound, slightly more delay."),

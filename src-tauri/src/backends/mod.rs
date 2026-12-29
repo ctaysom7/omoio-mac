@@ -4,7 +4,7 @@
 //! launch and cover art go through here, so adding an emulator means adding an
 //! implementation and a line in `all`, not touching the library or a screen.
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub mod appimage;
 pub mod azahar;
 pub mod cemu;
@@ -41,7 +41,7 @@ use windows::Win32::Foundation::{CloseHandle, HANDLE, HWND, LPARAM, WAIT_OBJECT_
 use windows::Win32::System::Threading::{OpenProcess, WaitForSingleObject, PROCESS_SYNCHRONIZE};
 #[cfg(windows)]
 use windows::Win32::UI::WindowsAndMessaging::{IsHungAppWindow, PostMessageW, WM_CLOSE};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::win_types::{IsHungAppWindow, PostMessageW, HWND, LPARAM, WPARAM, WM_CLOSE};
 
 /// A file an install needs only while it runs, deleted however it ends, so a
@@ -1196,7 +1196,7 @@ pub fn end_left_open(app: &AppHandle, backend: &dyn EmulatorBackend) -> Result<(
     let name = backend.name();
     #[cfg(windows)]
     const END_IT_IN: &str = "Windows' Task Manager";
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     const END_IT_IN: &str = "your system monitor";
     Err(format!("{name} is still open and couldn't be closed. End it in {END_IT_IN}, then press Play again."))
 }
@@ -1226,7 +1226,7 @@ pub fn game_left_open(app: &AppHandle, starting: &dyn EmulatorBackend, known: Op
     })
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn ends_without_a_handle(pid: u32, limit: Duration) -> bool {
     let until = Instant::now() + limit;
     loop {
@@ -1277,10 +1277,10 @@ fn close_within(pid: u32, ask: &dyn Fn() -> bool, asks_back: &dyn Fn() -> bool, 
 }
 
 /// A process held by its pidfd, for waiting on its end.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 struct Process(std::os::fd::OwnedFd);
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 impl Process {
     fn open(pid: u32) -> Option<Self> {
         crate::process_watch::pidfd(pid).map(Self)
@@ -1994,7 +1994,7 @@ mod tests {
 
     /// A process that would run for half a minute, standing in for an
     /// emulator.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     fn long_process() -> std::process::Child {
         std::process::Command::new("sleep").arg("30").spawn().unwrap()
     }
@@ -2056,7 +2056,7 @@ mod tests {
     }
 
     /// `sleep` under a name of its own, as the Cemu of an Omoio that crashed.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_cemu_left_running_is_ended_on_linux() {
         let dir = std::env::temp_dir().join(format!("omoio-left-running-{}", std::process::id()));

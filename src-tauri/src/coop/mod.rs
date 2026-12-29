@@ -19,7 +19,7 @@
 pub mod away;
 pub mod capture;
 pub mod commands;
-#[cfg_attr(target_os = "linux", path = "encode_linux.rs")]
+#[cfg_attr(unix, path = "encode_linux.rs")]
 pub mod encode;
 mod friend;
 pub mod heard;
@@ -29,7 +29,7 @@ pub mod meeting;
 pub mod path;
 pub mod peer;
 /// The friend's end of the connection where the webview has no WebRTC.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[path = "receiver_linux.rs"]
 pub mod receiver;
 pub mod relay;
@@ -39,6 +39,7 @@ pub mod sound;
 mod strip;
 pub mod visitors;
 #[cfg_attr(target_os = "linux", path = "xbox_pad_linux.rs")]
+#[cfg_attr(target_os = "macos", path = "xbox_pad_mac.rs")]
 pub mod xbox_pad;
 
 use crate::backends::friend::WayIn;
@@ -83,7 +84,7 @@ impl Trouble {
             Trouble::NoEncoder => {
                 "This PC couldn't turn the game's picture into video. Update the graphics driver, then try again."
             }
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             Trouble::NoEncoder => {
                 "This PC couldn't turn the game's picture into video. Start the game again. If that doesn't help, Omoio's log on the Logs page says why."
             }
@@ -91,7 +92,7 @@ impl Trouble {
             Trouble::EncoderBusy => {
                 "The graphics card's video encoder is taken. Stop any recording or streaming, then try again."
             }
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             Trouble::EncoderBusy => {
                 "The video encoder is busy. Start the game again."
             }
@@ -99,7 +100,7 @@ impl Trouble {
             Trouble::NoCapture => {
                 "Windows didn't let Omoio take the game's picture, so your friend can't see it. Start the game again. If that doesn't help, Omoio's log on the Logs page says why."
             }
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             Trouble::NoCapture => {
                 "Omoio couldn't take the game's picture, so your friend can't see it. Start the game again. If that doesn't help, Omoio's log on the Logs page says why."
             }
@@ -191,7 +192,7 @@ fn hold<T: ?Sized>(lock: &Mutex<T>) -> MutexGuard<'_, T> {
 
 /// Microseconds on this PC's performance counter, which the pictures are
 /// stamped with too.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn clock_us() -> u64 {
     let mut at = libc::timespec { tv_sec: 0, tv_nsec: 0 };
     // SAFETY: fills in the struct handed over.
@@ -799,7 +800,7 @@ pub fn put_away(app: &AppHandle) {
     };
     // On Linux serving starts during preparation, even for a game played
     // alone.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     crate::dsu::stop();
     if let Some(seat) = seat {
         // Out before the host's players go back, one of whom may have been
@@ -964,7 +965,7 @@ pub fn visit_menu(app: &AppHandle) {
 
 /// The friend's window has gone. Closing it is how a player leaves too.
 pub fn visit_closed(app: &AppHandle) {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     receiver::close();
     if !friend::left_by_window() {
         return;

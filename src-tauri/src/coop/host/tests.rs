@@ -329,7 +329,7 @@ fn two_pcs_that_never_meet_say_why_within_half_a_minute() {
     same.tell(Told::Met(Box::new((invite(Place::Elsewhere), answer))));
     // Behind one router it is known within a moment, and there is no half
     // minute to wait for on Linux.
-    let patience = if cfg!(target_os = "linux") { 8_000 } else { 24_000 };
+    let patience = if cfg!(unix) { 8_000 } else { 24_000 };
     same.wait(patience - 100);
     assert!(!same.is_over());
     same.wait(100);

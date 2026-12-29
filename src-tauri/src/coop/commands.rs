@@ -398,14 +398,14 @@ pub async fn visit_leave(app: AppHandle) -> Result<(), String> {
 // page is src/coop/nativeLink.ts.
 
 /// Starts it for this page, and gives its session and certificate fingerprint.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[tauri::command]
 pub async fn visit_native_start(to_page: Channel<super::receiver::Native>) -> Result<super::receiver::Started, String> {
     super::receiver::start(std::sync::Arc::new(move |said| drop(to_page.send(said))))
 }
 
 /// The same as the browser does with `ToPage::Open`.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[tauri::command]
 pub async fn visit_native_open(
     session: u64,
@@ -425,13 +425,13 @@ pub async fn visit_native_open(
 }
 
 /// Says something to the host, and whether it could.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[tauri::command]
 pub async fn visit_native_say(session: u64, text: String) -> bool {
     super::receiver::with(session, |friend| friend.say(text)).unwrap_or(false)
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[tauri::command]
 pub async fn visit_native_pad(session: u64, pad: Vec<u8>) {
     super::receiver::with(session, |friend| friend.pad(pad));
@@ -439,7 +439,7 @@ pub async fn visit_native_pad(session: u64, pad: Vec<u8>) {
 
 /// The newest picture after number `after`, or nothing when none comes in a
 /// moment (`receiver::Screen::next`).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[tauri::command]
 pub async fn visit_native_picture(session: u64, after: u32) -> Result<tauri::ipc::Response, String> {
     let screen = super::receiver::with(session, |friend| friend.screen.clone());
@@ -451,13 +451,13 @@ pub async fn visit_native_picture(session: u64, after: u32) -> Result<tauri::ipc
 }
 
 /// How many packets of sound have come.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[tauri::command]
 pub async fn visit_native_sound(session: u64) -> u64 {
     super::receiver::with(session, |friend| friend.counts.sound.load(std::sync::atomic::Ordering::Relaxed)).unwrap_or(0)
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 #[tauri::command]
 pub async fn visit_native_close(session: u64, attempt: u64) {
     super::receiver::with(session, |friend| friend.close_attempt(attempt));
@@ -465,8 +465,9 @@ pub async fn visit_native_close(session: u64, attempt: u64) {
 
 /// The same on Linux: the X server's CLIPBOARD selection, which a Wayland
 /// session's XWayland keeps in step with its own.
-#[cfg(target_os = "linux")]
-#[path = "clipboard_linux.rs"]
+#[cfg(unix)]
+#[cfg_attr(target_os = "macos", path = "clipboard_mac.rs")]
+#[cfg_attr(not(target_os = "macos"), path = "clipboard_linux.rs")]
 mod clipboard;
 
 /// The text on Windows' clipboard. Read here and not by the page, which

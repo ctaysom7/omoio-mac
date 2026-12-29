@@ -69,12 +69,12 @@ pub fn first_set_up(settings: &mut Settings) {
 /// The languages of this desktop's messages, the one wanted most first, such
 /// as "da-DK", as gettext reads the environment: LANGUAGE's list, then the
 /// first of LC_ALL, LC_MESSAGES and LANG that says anything.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn of_windows() -> Vec<String> {
     from_locale(&|name| std::env::var(name).ok())
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn from_locale(var: &dyn Fn(&str) -> Option<String>) -> Vec<String> {
     let said = |name: &str| var(name).filter(|value| !value.is_empty());
     let locale = ["LC_ALL", "LC_MESSAGES", "LANG"].into_iter().find_map(said).unwrap_or_default();
@@ -192,7 +192,7 @@ pub fn set_language(
 
 #[cfg(test)]
 mod tests {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_linux_desktops_language_is_read_as_gettext_reads_it() {
         let read = |held: &[(&str, &str)]| {

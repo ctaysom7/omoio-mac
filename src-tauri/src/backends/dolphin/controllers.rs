@@ -383,7 +383,7 @@ const KEYBOARD_MOUSE: &str = "DInput/0/Keyboard Mouse";
 /// On Linux the two are read by XInput2, under the master pointer's name
 /// (`KeyboardMouse::GetName` and `SOURCE_NAME`,
 /// InputCommon/ControllerInterface/Xlib/XInput2.cpp, Dolphin 2612).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const KEYBOARD_MOUSE: &str = "XInput2/0/Virtual core pointer";
 
 /// Dolphin's names for the keys a player can be given, by DirectInput key
@@ -496,14 +496,14 @@ fn key_name(scan: u16) -> Option<&'static str> {
 /// its first keyval, a small letter as the capital
 /// (`KeyboardMouse::Key::GetNameForKeyCode`, XInput2.cpp lines 442 to 461,
 /// Dolphin 2612).
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn key_name(scan: u16) -> Option<String> {
     x_name(crate::pads::keysym_at(scan))
 }
 
 /// `XKeysymToString`'s name for a keyval. GDK's names are the same but for
 /// four keys, which X calls by their older ones.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn x_name(keysym: u32) -> Option<String> {
     let keysym = if (0x61..=0x7A).contains(&keysym) { keysym - 32 } else { keysym };
     let older = match keysym {
@@ -514,6 +514,9 @@ fn x_name(keysym: u32) -> Option<String> {
         0xFF9B => Some("KP_Next"),
         _ => None,
     };
+    #[cfg(target_os = "macos")]
+    return older.map(str::to_string).or_else(|| crate::keys::typed(keysym).map(|typed| typed.to_string()));
+    #[cfg(target_os = "linux")]
     older.map(str::to_string).or_else(|| gtk::gdk::keys::Key::from(keysym).name().map(|name| name.to_string()))
 }
 
@@ -652,7 +655,7 @@ fn device(pad: &Pad, ids: UsbIds) -> Option<String> {
     if let Some(slot) = pad.omoio_slot() {
         return Some(format!("DSUClient/{slot}/{SERVER_NAME}"));
     }
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     return linux_device(pad, ids, &crate::pads::hidraw_open);
     #[cfg(windows)]
     {
@@ -668,7 +671,7 @@ fn device(pad: &Pad, ids: UsbIds) -> Option<String> {
 /// names one its own driver reads, which needs the pad's hidraw device, and
 /// any other by its controller list or the kernel's name, which is what
 /// gilrs calls it, numbered from 0 among those of that name as pads.rs does.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn linux_device(pad: &Pad, ids: UsbIds, hidraw: &dyn Fn(u16, u16) -> bool) -> Option<String> {
     if pad.handler != "SDL" {
         return None;
@@ -1223,7 +1226,7 @@ fn missing(players: &[Player], connected: &[Pad], usable: &dyn Fn(&Player) -> bo
                 .to_string(),
         );
     }
-    if cfg!(target_os = "linux") && first.pad.handler == "XInput" {
+    if cfg!(unix) && first.pad.handler == "XInput" {
         return Some(
             "Player 1 has no controller plugged in, so the game won't answer one plugged in after it starts. Plug in your controller first, or choose Keyboard and mouse for player 1 in Settings, under Controllers."
                 .to_string(),
@@ -2109,7 +2112,7 @@ mod tests {
         assert_eq!(Remote::chosen(None), Remote::Nunchuk);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_linux_pad_is_named_by_its_driver_or_else_as_gilrs_names_it() {
         let ids = |_: &str| Some((0x054C, 0x0CE6, 0));
@@ -2124,7 +2127,7 @@ mod tests {
         assert_eq!(linux_device(&crate::pads::xinput_slot(0), &ids, &|_, _| true), None);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_linux_keyboard_player_is_xinput2s() {
         assert_eq!(x_name(0x61).as_deref(), Some("A"));

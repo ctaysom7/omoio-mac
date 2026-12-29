@@ -67,7 +67,7 @@
 //! hid-nintendo) read these pads and gilrs hears them through them, so no
 //! report is read here and most of this is not used.
 
-#![cfg_attr(target_os = "linux", allow(dead_code))]
+#![cfg_attr(unix, allow(dead_code))]
 
 use crate::core::pad_state::Pushed;
 use std::time::Instant;

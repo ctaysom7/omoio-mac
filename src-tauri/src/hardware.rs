@@ -15,15 +15,16 @@ use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory1, IDXGIAdapter1, IDXGIFac
 use windows::Win32::Graphics::Gdi::{
     EnumDisplaySettingsW, DEVMODEW, ENUM_CURRENT_SETTINGS,
 };
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use linux::{detect_display, detect_gpu_found as detect_gpu_linux, monitor_rate};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub use linux::{power, shares_memory};
-#[cfg(target_os = "linux")]
-#[path = "hardware_linux.rs"]
+#[cfg(unix)]
+#[cfg_attr(target_os = "macos", path = "hardware_mac.rs")]
+#[cfg_attr(not(target_os = "macos"), path = "hardware_linux.rs")]
 mod linux;
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn detect_gpu() -> Option<GpuInfo> {
     detect_gpu_linux()
 }
@@ -64,7 +65,7 @@ pub fn refresh_rate(app: &tauri::AppHandle) -> Option<u32> {
         whole_rate(detect_display(device.as_deref())?.refresh_hz)
     }
     // GTK names a screen by its model, so it is found by where it is.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     whole_rate(monitor_rate(on.map(|monitor| (monitor.position().x, monitor.position().y)))?)
 }
 

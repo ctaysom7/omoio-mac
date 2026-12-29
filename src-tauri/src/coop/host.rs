@@ -520,11 +520,11 @@ impl<P: Parts> Host<P> {
         // Behind one router with both sides' home addresses, the picture goes
         // over the home network, whatever the code was for.
         let same = address::same_outside(&invite.at, &reply.at);
-        let home = cfg!(target_os = "linux")
+        let home = cfg!(unix)
             && same
             && [&invite.at, &reply.at].iter().all(|at| at.iter().any(|at| matches!(at.ip(), std::net::IpAddr::V4(ip) if ip.is_private())));
         let rate = Rate::new(if home { Place::Home } else { invite.place });
-        let patience = if cfg!(target_os = "linux") && same && invite.place == Place::Elsewhere { GIVE_UP_AT_HOME } else { GIVE_UP };
+        let patience = if cfg!(unix) && same && invite.place == Place::Elsewhere { GIVE_UP_AT_HOME } else { GIVE_UP };
         crate::omoio_log::line(&format!(
             "co-op: reaching the friend, {} code, same outside address: {same}, friend gave a home address: {}",
             if invite.place == Place::Home { "own network" } else { "internet" },
@@ -714,7 +714,7 @@ impl<P: Parts> Host<P> {
                 crate::omoio_log::line(&format!("a friend was cut off: {why}"));
                 #[cfg(windows)]
                 let text = format!("{}'s PC sent more than Omoio does, so Omoio ended the session.", linked.name);
-                #[cfg(target_os = "linux")]
+                #[cfg(unix)]
                 let text = format!("The connection to {} stopped. Try again with a new code.", linked.name);
                 self.over(None, Some(Problem { text, can: vec![Can::Again] }));
             }

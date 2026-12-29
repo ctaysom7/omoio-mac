@@ -39,11 +39,11 @@ use windows::Win32::Foundation::HWND;
 use windows::Win32::UI::Accessibility::IUIAutomationElement;
 #[cfg(windows)]
 use windows::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_RETURN};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::win_types::{HWND};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::backends::qt::{IUIAutomationElement};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::keys::{VK_ESCAPE, VK_RETURN};
 
 /// RPCS3's windows for the base, as `rpcs3qt/infinity_dialog.cpp` titles

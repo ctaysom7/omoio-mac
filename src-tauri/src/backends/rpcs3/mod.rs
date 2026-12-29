@@ -26,7 +26,7 @@ pub mod updates;
 
 #[cfg(windows)]
 use super::not_unpacked_7z;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use super::not_unpacked;
 use super::{not_written, Temporary};
 use crate::core::library::is_plain_id;
@@ -45,7 +45,7 @@ use tokio::io::AsyncWriteExt;
 
 #[cfg(windows)]
 const RELEASES_API: &str = "https://api.github.com/repos/RPCS3/rpcs3-binaries-win/releases/latest";
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const RELEASES_API: &str = "https://api.github.com/repos/RPCS3/rpcs3-binaries-linux/releases/latest";
 /// What RPCS3 itself asks for a newer build (rpcs3qt/update_manager.cpp,
 /// line 116, RPCS3/rpcs3 master, read 24 December 2026), from a build of no
@@ -54,18 +54,18 @@ const RELEASES_API: &str = "https://api.github.com/repos/RPCS3/rpcs3-binaries-li
 #[cfg(windows)]
 const UPDATE_API: &str =
     "https://update.rpcs3.net/?api=v3&c=00000000&os_type=windows&os_arch=x64&os_version=10.0.0";
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const UPDATE_API: &str =
     "https://update.rpcs3.net/?api=v3&c=00000000&os_type=linux&os_arch=x64&os_version=10.0.0";
 
 /// What this system's build ends in, and where RPCS3's answer names it.
 #[cfg(windows)]
 const BUILD_ENDS: &str = "_win64_msvc.7z";
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const BUILD_ENDS: &str = "_linux64.AppImage";
 #[cfg(windows)]
 const ANSWERS_BUILD: &str = "/latest_build/windows";
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const ANSWERS_BUILD: &str = "/latest_build/linux";
 const USER_AGENT: &str = "Omoio";
 
@@ -301,7 +301,7 @@ pub fn open_in_explorer(folder: &Path) -> Result<(), String> {
             .map_err(|e| e.to_string())?;
         Ok(())
     }
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     {
         show_folder(folder)
     }
@@ -310,7 +310,7 @@ pub fn open_in_explorer(folder: &Path) -> Result<(), String> {
 /// Opens `folder` in the desktop's file manager: `xdg-open`, or else the
 /// file manager's own D-Bus service, which also works where no program is
 /// set for folders.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn show_folder(folder: &Path) -> Result<(), String> {
     let opened = crate::spawn::command("xdg-open").arg(folder).status().is_ok_and(|ended| ended.success());
     let shown = opened || {
@@ -328,7 +328,7 @@ fn show_folder(folder: &Path) -> Result<(), String> {
 /// `folder` as a `file://` address, with all but plain letters, digits and
 /// `/-_.~` written as `%xx`, so a space or quote in a name can't break the
 /// call.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn folder_address(folder: &Path) -> String {
     use std::os::unix::ffi::OsStrExt;
     let mut address = "file://".to_string();
@@ -403,7 +403,7 @@ fn said_within(program: &mut std::process::Command, limit: Duration) -> std::io:
 
 #[cfg(windows)]
 const NO_BUILD: &str = "The newest RPCS3 release has no Windows build yet. Try again in a while.";
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const NO_BUILD: &str = "The newest RPCS3 release has no Linux build yet. Try again in a while.";
 
 async fn asked(client: &reqwest::Client, host: &str, url: &str) -> Result<String, String> {
@@ -479,11 +479,11 @@ pub async fn install(app: AppHandle, cancel: Arc<AtomicBool>) -> Result<String, 
     let _installing = Installing;
     let extract_dir = dest_dir.clone();
     let archive_path_clone = archive_path.clone();
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let unpacked = tauri::async_runtime::spawn_blocking(move || put_in(&extract_dir, &archive_path_clone, before))
         .await
         .map_err(|e| e.to_string())?;
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     unpacked.map_err(|e| not_unpacked("RPCS3", &e))?;
     #[cfg(windows)]
     let unpacked = tauri::async_runtime::spawn_blocking(move || {
@@ -511,7 +511,7 @@ pub async fn install(app: AppHandle, cancel: Arc<AtomicBool>) -> Result<String, 
 /// Unpacks the AppImage at `download` into `app`, after keeping the build it
 /// replaces, `before`, to go back to. The AppImage itself is kept, since it is
 /// what going back unpacks.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn put_in(root: &Path, download: &Path, before: Option<String>) -> std::io::Result<()> {
     if let Some(before) = before {
         // An update goes on without a way back rather than not at all.
@@ -542,7 +542,7 @@ pub fn go_back(app: &AppHandle, version: &str) -> Result<String, String> {
     let _installing = Installing;
     let root = root_dir(app)?;
     let restored = previous::restore(&root, version);
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let restored = restored.and_then(|()| super::appimage::install(&root.join(previous::PROGRAM), &root, |_| Ok(())));
     restored.map_err(|e| {
         crate::omoio_log::line(&format!("RPCS3: couldn't go back: {e}"));
@@ -945,7 +945,7 @@ impl super::EmulatorBackend for Rpcs3 {
     }
 
     fn old_copies(&self, app: &AppHandle) -> Vec<super::OldCopy> {
-        if cfg!(target_os = "linux") {
+        if cfg!(unix) {
             return Vec::new();
         }
         old::copies(app)
@@ -953,7 +953,7 @@ impl super::EmulatorBackend for Rpcs3 {
 
     fn old_copy(&self, _app: &AppHandle, picked: &Path) -> Option<Result<super::OldCopy, String>> {
         // Only Cemu's old folders are read on Linux so far (cemu/old.rs).
-        if cfg!(target_os = "linux") {
+        if cfg!(unix) {
             return None;
         }
         old::picked(picked, old::config_dir().as_deref())
@@ -1222,16 +1222,16 @@ mod tests {
         "size":36659823,"checksum":"86704603AD1889DA591BED5CFA05B57631681E931DB2B3482F176E7BE6FDE79D"}}}"#;
 
     /// As they answered on 27 December 2026, less what isn't read.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     const GITHUB: &str = r#"{"name":"0.0.44-20783","assets":[
         {"name":"rpcs3-v0.0.44-20783-127867be_linux64.AppImage","digest":"sha256:4f06dfa1f02b917ae09d19a48ac579365557a4ceb43eb1918f6bb71f6b9d8f89","browser_download_url":"https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-127867be7ace3eb40b2bdc0ac0b2e75bfedce18b/rpcs3-v0.0.44-20783-127867be_linux64.AppImage"}]}"#;
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     const RPCS3: &str = r#"{"return_code":-1,"latest_build":{"pr":20252,"version":"0.0.44-20783","linux":{
         "download":"https:\/\/github.com\/RPCS3\/rpcs3-binaries-linux\/releases\/download\/build-127867be7ace3eb40b2bdc0ac0b2e75bfedce18b\/rpcs3-v0.0.44-20783-127867be_linux64.AppImage",
         "size":84066152,"checksum":"4F06DFA1F02B917AE09D19A48AC579365557A4CEB43EB1918F6BB71F6B9D8F89"}}}"#;
     #[cfg(windows)]
     const SUM: &str = "86704603ad1889da591bed5cfa05b57631681e931db2b3482f176e7be6fde79d";
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     const SUM: &str = "4f06dfa1f02b917ae09d19a48ac579365557a4ceb43eb1918f6bb71f6b9d8f89";
 
     #[test]
@@ -1289,7 +1289,7 @@ mod tests {
         ]);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_linux_builds_version_is_read_from_its_appimages_name() {
         let name = "rpcs3-v0.0.42-19985-6ba56a52_linux64.AppImage";
@@ -1298,7 +1298,7 @@ mod tests {
         assert_eq!(version_from_archive(previous::PROGRAM), None, "the one kept is no download left behind");
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_folders_address_takes_any_name() {
         assert_eq!(folder_address(Path::new("/a b/it's")), "file:///a%20b/it%27s");
@@ -1320,7 +1320,7 @@ mod tests {
         #[cfg(windows)]
         let (long, short): ((&str, &[&str]), (&str, &[&str])) =
             (("ping", &["-n", "30", "127.0.0.1"]), ("cmd", &["/c", "echo RPCS3 0.0.42 Alpha"]));
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         let (long, short): ((&str, &[&str]), (&str, &[&str])) =
             (("sleep", &["30"]), ("echo", &["RPCS3 0.0.42 Alpha"]));
         let mut stuck = command(Path::new(long.0));

@@ -35,7 +35,7 @@ fn make(app: &AppHandle) -> tauri::Result<()> {
         .focusable(false)
         .visible(false);
     // X11 draws nothing see-through without a compositing manager.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let builder = if crate::x11::composited() {
         builder
     } else {
@@ -43,7 +43,7 @@ fn make(app: &AppHandle) -> tauri::Result<()> {
         builder.transparent(false).background_color(tauri::window::Color(red, green, blue, 255))
     };
     let strip = builder.build()?;
-    #[cfg(windows)]
+    #[cfg(not(target_os = "linux"))]
     strip.set_ignore_cursor_events(true)?;
     #[cfg(target_os = "linux")]
     {

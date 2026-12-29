@@ -18,7 +18,7 @@ use tauri::{AppHandle, Manager};
 #[cfg(windows)]
 const EXE: &str = "Cemu.exe";
 /// The process of an AppImage or a build of one's own.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const EXE: &str = "Cemu";
 
 #[cfg(windows)]
@@ -35,7 +35,7 @@ pub fn copies(app: &AppHandle) -> Vec<OldCopy> {
     folders.filter_map(|folder| picked(folder, appdata.as_deref())?.ok()).collect()
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn copies(_app: &AppHandle) -> Vec<OldCopy> {
     standard_places().iter().filter(|(config, data)| split_holds(config, data)).map(|(_, data)| data_copy(data)).collect()
 }
@@ -44,7 +44,7 @@ pub fn copies(_app: &AppHandle) -> Vec<OldCopy> {
 /// Linux: settings.xml in the first, keys.txt and mlc01 in the second
 /// (`CemuApp::DeterminePaths`, gui/CemuApp.cpp, Cemu v2.6). The player's own
 /// and the flatpak's.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn standard_places() -> Vec<(PathBuf, PathBuf)> {
     let set = |name: &str| std::env::var_os(name).map(PathBuf::from).filter(|path| path.is_absolute());
     let Some(home) = set("HOME") else { return Vec::new() };
@@ -57,12 +57,12 @@ fn standard_places() -> Vec<(PathBuf, PathBuf)> {
     ]
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn split_holds(config: &Path, data: &Path) -> bool {
     config.join("settings.xml").is_file() || data.join("keys.txt").is_file() || data.join("mlc01").is_dir()
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn data_copy(data: &Path) -> OldCopy {
     OldCopy { console: Console::WiiU, name: "Cemu", data: data.to_path_buf(), program: None, exes: &[EXE], user: None }
 }
@@ -73,12 +73,12 @@ pub fn settings_dir(data: &Path) -> PathBuf {
     data.to_path_buf()
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn settings_dir(data: &Path) -> PathBuf {
     settings_among(data, &standard_places())
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn settings_among(data: &Path, standard: &[(PathBuf, PathBuf)]) -> PathBuf {
     let beside = standard.iter().find(|(config, held)| held == data && config.join("settings.xml").is_file());
     beside.map_or_else(|| data.to_path_buf(), |(config, _)| config.clone())
@@ -87,12 +87,12 @@ fn settings_among(data: &Path, standard: &[(PathBuf, PathBuf)]) -> PathBuf {
 /// `picked`, for a Linux folder: a config or data folder of a Cemu that isn't
 /// portable, a flatpak's folder, or the one an AppImage lies in. A portable
 /// one and a folder that holds its data are read as on Windows.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn picked_here(folder: &Path) -> Option<Result<OldCopy, String>> {
     picked_among(folder, &standard_places())
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn picked_among(folder: &Path, standard: &[(PathBuf, PathBuf)]) -> Option<Result<OldCopy, String>> {
     let nothing = || Err("This Cemu hasn't saved anything yet, so there is nothing to bring over.".to_string());
     let found = |config: &Path, data: &Path| if split_holds(config, data) { Ok(data_copy(data)) } else { nothing() };
@@ -314,7 +314,7 @@ Close any program that has it open, then look again.";
 #[cfg(windows)]
 const THEIR_KEYS_NOT_TEXT: &str = "Your keys.txt isn't plain text, so your keys were left out. \
 Save it as UTF-8 in Notepad, then look again.";
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 const THEIR_KEYS_NOT_TEXT: &str = "Your keys.txt isn't plain text, so your keys were left out. \
 Save it as UTF-8 in a text editor, then look again.";
 
@@ -441,7 +441,7 @@ pub(crate) mod tests {
         look(old, &at.0.join("omoio"), &AtomicBool::new(false)).unwrap()
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_linux_cemus_data_is_found_split_between_its_two_folders() {
         let at = Folder::new("cemu-split");

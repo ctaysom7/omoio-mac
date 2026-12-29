@@ -32,10 +32,11 @@ use windows::Win32::UI::WindowsAndMessaging::{
     SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SW_HIDE, SW_SHOW, SW_SHOWNA, WS_CAPTION, WS_EX_TOPMOST, WS_POPUP, WS_SYSMENU,
     WS_THICKFRAME, WS_VISIBLE,
 };
-#[cfg(target_os = "linux")]
-#[path = "overlay_linux.rs"]
+#[cfg(unix)]
+#[cfg_attr(target_os = "macos", path = "overlay_mac.rs")]
+#[cfg_attr(not(target_os = "macos"), path = "overlay_linux.rs")]
 mod linux;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub use linux::*;
 
 #[cfg(windows)]

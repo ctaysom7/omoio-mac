@@ -53,7 +53,7 @@ use crate::backends::rpcs3::overlay;
 use crate::coop::Seating;
 use crate::core::coop::pad::FriendPad;
 use crate::core::coop::turns::{Turns, Way};
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::core::pad_layout::Pad;
 use crate::core::pad_layout::Player;
 use crate::core::pad_state::LetGo;
@@ -93,7 +93,7 @@ pub const SLOT: u8 = 0;
 pub const FRIEND_SLOT: u8 = 1;
 
 /// Player 1 when a Linux game starts without an assigned controller.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub const LATE_SLOT: u8 = 2;
 
 /// The slots there are: Cemu and Dolphin ask about four.
@@ -283,7 +283,7 @@ const HEARD_WITHIN: Duration = Duration::from_millis(250);
 /// Who plays a pad.
 pub enum Source {
     Keyboard(keyboard_pad::Pad),
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     Late { player: Player, reserved: Vec<Pad> },
     Friend(Arc<FriendPad>),
     /// The host and a friend, passing one pad between them.
@@ -411,7 +411,7 @@ impl Feed {
         let state = match &mut self.source {
             // It has a let-go rule of its own, key by key.
             Source::Keyboard(pad) => return pad.step(&(self.senses.keys)(), dt, (self.senses.typing)() && !hushed),
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             Source::Late { player, reserved } => {
                 let found = (!hushed && (self.senses.in_game)()).then(|| crate::pads::late_state(player, reserved));
                 match found.flatten() {
@@ -651,10 +651,10 @@ pub fn stop() {
 const START_WITHIN: Duration = Duration::from_secs(60);
 
 /// The emulator's process, watched for its end.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 struct Game(std::os::fd::OwnedFd);
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 impl Game {
     fn open(pid: u32) -> Option<Game> {
         crate::process_watch::pidfd(pid).map(Game)
@@ -1424,7 +1424,7 @@ mod tests {
                 .map(|(slot, source)| {
                     let what = match source {
                         Source::Keyboard(_) => "keyboard",
-                        #[cfg(target_os = "linux")]
+                        #[cfg(unix)]
                         Source::Late { .. } => "a controller plugged in after Play",
                         Source::Friend(_) => "friend",
                         Source::Turns(_, HostPad::Keyboard(_), _) => "turns on the keyboard",

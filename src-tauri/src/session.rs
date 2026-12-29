@@ -12,7 +12,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, PoisonError};
 use tauri::{AppHandle, Emitter, Manager, WebviewWindow};
 use crate::keys::VK_F11;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use crate::win_types::HwndExt;
 #[cfg(windows)]
 use windows::Win32::System::WindowsProgramming::QueryUnbiasedInterruptTime;
@@ -68,12 +68,18 @@ impl Drop for Starting<'_> {
 /// in hibernation). Linux's CLOCK_MONOTONIC leaves it out too.
 struct Awake(u64);
 
+#[cfg(target_os = "linux")]
+const AWAKE: libc::clockid_t = libc::CLOCK_MONOTONIC;
+/// A Mac's CLOCK_MONOTONIC goes on while it sleeps; this one stands still.
+#[cfg(target_os = "macos")]
+const AWAKE: libc::clockid_t = libc::CLOCK_UPTIME_RAW;
+
 impl Awake {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     fn now() -> Self {
         let mut at = libc::timespec { tv_sec: 0, tv_nsec: 0 };
         // SAFETY: fills in the struct handed over.
-        unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut at) };
+        unsafe { libc::clock_gettime(AWAKE, &mut at) };
         Self(at.tv_sec as u64 * 10_000_000 + at.tv_nsec as u64 / 100)
     }
 
@@ -134,7 +140,7 @@ struct Running {
     /// while Omoio is minimised waits outside it.
     seen: bool,
     fullscreen: bool,
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     placement: overlay::Placement,
     /// Taken off the screen for Big Picture while the game carries on.
     hidden: bool,
@@ -174,7 +180,7 @@ impl Session {
             window: None,
             seen: false,
             fullscreen: false,
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             placement: overlay::Placement::default(),
             hidden: false,
             started: Awake::now(),
@@ -280,7 +286,7 @@ impl Session {
             Step::Wait => true,
             #[cfg(windows)]
             Step::Take => overlay::bring_to_front(game),
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             Step::Take => overlay::bring_to_front(game, front),
             Step::Stop => false,
         }
@@ -313,7 +319,7 @@ impl Session {
         if let Some(window) = window {
             #[cfg(windows)]
             overlay::show(window, _activate);
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             overlay::show(window);
         }
     }
@@ -330,7 +336,7 @@ impl Session {
         if let Some(running) = self.inner.lock().unwrap().as_mut() {
             running.fullscreen = on;
             // Asked for anew, also when only the window had left it.
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             {
                 running.placement = Default::default();
             }
@@ -348,7 +354,7 @@ impl Session {
     fn adopt_window(&self, window: isize) {
         if let Some(running) = self.inner.lock().unwrap().as_mut() {
             running.window = Some(window);
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             {
                 running.placement = overlay::Placement::default();
             }
@@ -605,7 +611,7 @@ fn kill(pid: u32) {
 }
 
 /// Ends the process and everything it started, as `taskkill /T /F` does.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn kill(pid: u32) {
     if pid <= 1 {
         return;
@@ -619,6 +625,38 @@ fn kill(pid: u32) {
 }
 
 /// The process and those it started, and those they started.
+#[cfg(target_os = "macos")]
+fn with_descendants(pid: u32) -> Vec<u32> {
+    let mut all = vec![pid];
+    let parents: Vec<(u32, u32)> = listed(&["-axo", "pid=,ppid="])
+        .lines()
+        .filter_map(|line| {
+            let mut words = line.split_whitespace();
+            Some((words.next()?.parse().ok()?, words.next()?.parse().ok()?))
+        })
+        .collect();
+    let mut at = 0;
+    while let Some(&of) = all.get(at) {
+        all.extend(parents.iter().filter(|(_, parent)| *parent == of).map(|(child, _)| *child));
+        at += 1;
+    }
+    all
+}
+
+/// What the Mac's own `ps` says.
+#[cfg(target_os = "macos")]
+fn listed(arguments: &[&str]) -> String {
+    let out = std::process::Command::new("/bin/ps").args(arguments).output();
+    out.map(|out| String::from_utf8_lossy(&out.stdout).into_owned()).unwrap_or_default()
+}
+
+#[cfg(target_os = "macos")]
+fn stat_of(pid: u32) -> Option<(char, u32)> {
+    let said = listed(&["-o", "state=,ppid=", "-p", &pid.to_string()]);
+    let mut words = said.split_whitespace();
+    Some((words.next()?.chars().next()?, words.next()?.parse().ok()?))
+}
+
 #[cfg(target_os = "linux")]
 fn with_descendants(pid: u32) -> Vec<u32> {
     let parents: Vec<(u32, u32)> = std::fs::read_dir("/proc")
@@ -661,7 +699,7 @@ fn still_running(pid: u32) -> bool {
         String::from_utf8_lossy(&out.stdout).contains(&pid.to_string())
     }
     // One that has ended and isn't collected yet runs no more.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     {
         stat_of(pid).is_some_and(|(state, _)| state != 'Z' && state != 'X')
     }
@@ -782,10 +820,10 @@ pub fn watch(app: AppHandle, pid: u32) {
                     #[cfg(windows)]
                     let now = !session.is_fullscreen();
                     // The desktop or the emulator may have ended it since.
-                    #[cfg(target_os = "linux")]
+                    #[cfg(unix)]
                     let now = !(session.is_fullscreen() && crate::x11::is_fullscreen(game));
                     session.set_fullscreen(now);
-                    #[cfg(target_os = "linux")]
+                    #[cfg(unix)]
                     {
                         if !now {
                             raise_omoio_for_game(&app);
@@ -863,7 +901,7 @@ pub fn watch(app: AppHandle, pid: u32) {
                         if overlay::front_belongs_to(&[pid]) {
                             #[cfg(windows)]
                             overlay::bring_to_front(host);
-                            #[cfg(target_os = "linux")]
+                            #[cfg(unix)]
                             overlay::bring_to_front(host, overlay::front());
                         }
                     }
@@ -895,7 +933,7 @@ pub fn watch(app: AppHandle, pid: u32) {
                 place(&window, &session);
                 // With everything minimised GNOME once gave the keyboard to a
                 // window of the emulator's that is kept out of sight.
-                #[cfg(target_os = "linux")]
+                #[cfg(unix)]
                 if let Some((game, _)) = session.shown() {
                     let front = overlay::front();
                     if crate::x11::is_unseen(front) && overlay::process_of(front) == pid && !crate::x11::minimised(game) {
@@ -981,7 +1019,7 @@ fn take_window(app: &AppHandle, session: &Session, game: isize, _host: isize, pi
     #[cfg(windows)]
     overlay::attach(game, _host);
     session.adopt_window(game);
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if let Some(window) = app.get_webview_window("main") {
         place(&window, session);
     }
@@ -994,7 +1032,7 @@ fn take_window(app: &AppHandle, session: &Session, game: isize, _host: isize, pi
     if front_is_ours(pid) && !crate::portal_menu::showing(app) {
         give_game_front(app);
     }
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     if _first && !crate::portal_menu::showing(app) {
         session.focus_game();
     }
@@ -1049,7 +1087,7 @@ impl Behind {
 /// (`wasapi_stream_render_loop`, src/cubeb_wasapi.cpp in the cubeb Dolphin
 /// 2609a is built with). The device's name may be the player's own, so it is
 /// left out.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn note_sound_output(app: &AppHandle, pid: u32) {
     let mut outputs = crate::coop::sound::Outputs::new();
     let mut heard = SoundOutput::at_first(outputs.now());
@@ -1099,7 +1137,7 @@ macro_rules! sound_of {
         "Windows"
     };
 }
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 macro_rules! sound_of {
     () => {
         "Linux"
@@ -1279,7 +1317,7 @@ pub(crate) fn front_is_ours(pid: u32) -> bool {
     overlay::front() == 0 || overlay::front_belongs_to(&[std::process::id(), pid])
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub(crate) fn front_is_ours(pid: u32) -> bool {
     overlay::front_belongs_to(&[std::process::id(), pid])
 }
@@ -1342,7 +1380,7 @@ fn next_step(front: Front) -> Step {
         #[cfg(windows)]
         Front::Nobody => Step::Take,
         // Mutter can give the front to its overview or to a Wayland app.
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         Front::Nobody => Step::Stop,
         Front::EmulatorDialog | Front::Other => Step::Stop,
     }
@@ -1437,7 +1475,7 @@ static HANDOVER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::ne
 /// before Big Picture takes the game off the screen. Only on the player's
 /// own asking, with Omoio or its emulator still in front and no visible
 /// emulator dialog to answer.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn raise_omoio_for_game(app: &AppHandle) {
     let session = app.state::<Session>();
     let Some((game, pid)) = session.shown() else { return };
@@ -1454,7 +1492,7 @@ pub fn raise_omoio_for_game(app: &AppHandle) {
 
 /// Hands over after an explicit player action. The originating window must
 /// keep focus if the desktop needs time to manage a window just shown again.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn give_game_front(app: &AppHandle) {
     let session = app.state::<Session>();
     let turn = HANDOVER.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
@@ -1605,7 +1643,7 @@ pub fn omoio_activated(app: &AppHandle) {
 /// Omoio's window and not the game's inside it: without this the game stays
 /// deaf to the pad and keys until clicked. A click in Omoio's bar is let
 /// finish first, so its button still works.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn omoio_activated(app: &AppHandle) {
     let session = app.state::<Session>();
     if session.shown().is_none() || crate::portal_menu::showing(app) {
@@ -1803,13 +1841,13 @@ fn keep_session_log(
     let problems = if fresh { ending::log_problems(console, &emulator_log, 40) } else { Vec::new() };
     let crash_line = if fresh && refusal.is_none() { ending::log_crash(console, &emulator_log) } else { None };
     let exit_code = ended.process.as_ref().and_then(|process| process.exit_code());
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let by_signal = ended
         .process
         .as_ref()
         .and_then(|process| process.ended())
         .map(|exit| matches!(exit, crate::process_watch::Exit::Signal { .. }));
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(not(unix))]
     let by_signal = None;
     // The display driver's events name no process, so they are what Windows
     // has already written about the last moments of the game.
@@ -2004,7 +2042,7 @@ pub fn place(window: &WebviewWindow, session: &Session) {
     overlay::place(game, x, y, width, height);
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn place(window: &WebviewWindow, session: &Session) {
     let Ok(host) = window.hwnd() else { return };
     let host = host.id();
@@ -2037,7 +2075,7 @@ fn covering(screen: i32, friend: bool) -> i32 {
 /// units of the interface wide (tauri-runtime-wry's `BORDERLESS_RESIZE_INSET`).
 /// Under the game's window they were out of the mouse's reach, so only the top
 /// edge resized. A maximised window has no edges to drag.
-#[cfg(any(target_os = "linux", test))]
+#[cfg(any(unix, test))]
 fn clear_of_the_edges((x, y, width, height): (i32, i32, i32, i32), scale: f64, maximised: bool) -> (i32, i32, i32, i32) {
     let edge = if maximised { 0 } else { (5.0 * scale).ceil() as i32 };
     (x + edge, y, width - 2 * edge, height - edge)
@@ -2070,7 +2108,7 @@ mod tests {
         assert_eq!(phase_of(false, false, true), Phase::Away);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_game_is_ended_with_everything_it_started() {
         let mut game = std::process::Command::new("/bin/sh").args(["-c", "sleep 60 & wait"]).spawn().unwrap();
@@ -2294,7 +2332,7 @@ mod tests {
     }
 
     /// A program that runs `count` seconds, standing in for an emulator.
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     fn ping(count: &str) -> std::process::Child {
         std::process::Command::new("sleep").arg(count).spawn().unwrap()
     }
@@ -2427,7 +2465,7 @@ mod tests {
         assert_eq!(next_step(Front::EmulatorDialog), Step::Stop);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_hand_over_leaves_the_linux_overview_or_a_wayland_app_in_front() {
         let front = front_at(0, 123, 456, 789);

@@ -154,12 +154,12 @@ fn put(hwnd: HWND, place: Place) {
 
 /// On Linux the window itself is what a place is read from and put on: Tauri
 /// gives the outer corner and the inner size, and takes them back the same.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn handle(window: &WebviewWindow) -> Option<WebviewWindow> {
     Some(window.clone())
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn now(window: WebviewWindow) -> Option<Place> {
     let at = window.outer_position().ok()?;
     let size = window.inner_size().ok()?;
@@ -170,7 +170,7 @@ fn now(window: WebviewWindow) -> Option<Place> {
 
 /// What is kept of a window. X11 doesn't say where a maximised or minimised
 /// window would be otherwise, so the place from before stays.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn kept(minimised: bool, maximised: bool, current: Place, before: Option<Place>) -> Option<Place> {
     if minimised {
         return before;
@@ -181,7 +181,7 @@ fn kept(minimised: bool, maximised: bool, current: Place, before: Option<Place>)
     Some(current)
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn put(window: WebviewWindow, place: Place) {
     let _ = window.set_position(tauri::PhysicalPosition::new(place.x, place.y));
     let _ = window.set_size(tauri::PhysicalSize::new(place.width.max(0) as u32, place.height.max(0) as u32));
@@ -241,7 +241,7 @@ mod tests {
         assert!(placed(filling, &[area(0, 0, 1920, 1040)]).unwrap().maximized);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_maximised_or_minimised_window_keeps_the_place_from_before() {
         let (before, current) = (place(10, 20, 1280, 800), place(0, 0, 1920, 1040));

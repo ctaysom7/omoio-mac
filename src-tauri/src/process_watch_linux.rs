@@ -55,7 +55,34 @@ const UNIX_EPOCH_AS_FILETIME: u64 = 116_444_736_000_000_000;
 /// watching thread does.
 const LEFT_FOR_THE_CHILD: Duration = Duration::from_secs(2);
 
+/// The same on a Mac: a queue that hears of the process's end. It reads as
+/// ready from then on, as a pidfd does, since the word is never taken out.
+#[cfg(target_os = "macos")]
+pub fn pidfd(pid: u32) -> Option<OwnedFd> {
+    if pid == 0 {
+        return None;
+    }
+    // SAFETY: gives a descriptor nobody else has, or -1.
+    let queue = unsafe { libc::kqueue() };
+    if queue < 0 {
+        return None;
+    }
+    let queue = unsafe { OwnedFd::from_raw_fd(queue) };
+    let asks = libc::kevent {
+        ident: pid as usize,
+        filter: libc::EVFILT_PROC,
+        flags: libc::EV_ADD | libc::EV_CLEAR,
+        fflags: libc::NOTE_EXIT,
+        data: 0,
+        udata: std::ptr::null_mut(),
+    };
+    // SAFETY: one question, no room for answers, and the counts say so.
+    let asked = unsafe { libc::kevent(queue.as_raw_fd(), &asks, 1, std::ptr::null_mut(), 0, std::ptr::null()) };
+    (asked == 0).then_some(queue)
+}
+
 /// A handle to a process, which stays that process's after its id is free.
+#[cfg(target_os = "linux")]
 pub fn pidfd(pid: u32) -> Option<OwnedFd> {
     if pid == 0 {
         return None;
@@ -80,11 +107,18 @@ pub fn ends_within(handle: &OwnedFd, millis: i32) -> bool {
     }
 }
 
-fn wait_on(handle: &OwnedFd, options: i32) -> Option<Exit> {
+fn wait_on(_pid: u32, handle: &OwnedFd, options: i32) -> Option<Exit> {
     loop {
         // SAFETY: an all-zero siginfo_t is a valid one to be filled in.
         let mut told: libc::siginfo_t = unsafe { std::mem::zeroed() };
         // SAFETY: the descriptor is open and the struct is the right one.
+        #[cfg(target_os = "macos")]
+        let waited = {
+            let _ = handle;
+            // SAFETY: as below. The child isn't collected yet, so the id is its own.
+            unsafe { libc::waitid(libc::P_PID, _pid as libc::id_t, &mut told, options) }
+        };
+        #[cfg(target_os = "linux")]
         let waited = unsafe { libc::waitid(libc::P_PIDFD, handle.as_raw_fd() as libc::id_t, &mut told, options) };
         if waited != 0 {
             if std::io::Error::last_os_error().kind() == std::io::ErrorKind::Interrupted {
@@ -108,6 +142,7 @@ fn wait_on(handle: &OwnedFd, options: i32) -> Option<Exit> {
 /// start in clock ticks since then (proc(5), field 22 of its stat line).
 /// Read as raw bytes because the process name in parentheses may contain
 /// non-UTF-8 bytes.
+#[cfg(target_os = "linux")]
 fn created(pid: u32) -> Option<u64> {
     let stat = std::fs::read(format!("/proc/{pid}/stat")).ok()?;
     let end = stat.windows(2).rposition(|pair| pair == b") ")?;
@@ -123,6 +158,20 @@ fn created(pid: u32) -> Option<u64> {
     // SAFETY: only reads a setting of the system.
     let per_second = u64::try_from(unsafe { libc::sysconf(libc::_SC_CLK_TCK) }).ok().filter(|&n| n > 0)?;
     Some(UNIX_EPOCH_AS_FILETIME + booted * 10_000_000 + ticks * 10_000_000 / per_second)
+}
+
+/// The same on a Mac, which says it outright.
+#[cfg(target_os = "macos")]
+fn created(pid: u32) -> Option<u64> {
+    // SAFETY: an all-zero struct is a valid one to be filled in, and its size
+    // is given with it.
+    let (info, wrote) = unsafe {
+        let mut info: libc::proc_bsdinfo = std::mem::zeroed();
+        let size = size_of::<libc::proc_bsdinfo>() as i32;
+        let wrote = libc::proc_pidinfo(pid as i32, libc::PROC_PIDTBSDINFO, 0, std::ptr::from_mut(&mut info).cast(), size);
+        (info, wrote == size)
+    };
+    wrote.then(|| UNIX_EPOCH_AS_FILETIME + info.pbi_start_tvsec * 10_000_000 + info.pbi_start_tvusec * 10)
 }
 
 impl Watched {
@@ -161,9 +210,9 @@ impl Watched {
         std::thread::spawn(move || {
             ends_within(&held, -1);
             // Looked at and left where it is, for whoever holds the `Child`.
-            told.get_or_init(|| wait_on(&held, libc::WEXITED | libc::WNOWAIT));
+            told.get_or_init(|| wait_on(pid, &held, libc::WEXITED | libc::WNOWAIT));
             std::thread::sleep(LEFT_FOR_THE_CHILD);
-            wait_on(&held, libc::WEXITED | libc::WNOHANG);
+            wait_on(pid, &held, libc::WEXITED | libc::WNOHANG);
         });
         Some(Watched { pid, handle, ended, created: made })
     }
@@ -179,7 +228,7 @@ impl Watched {
         if self.running() {
             return None;
         }
-        *self.ended.get_or_init(|| wait_on(&self.handle, libc::WEXITED | libc::WNOWAIT))
+        *self.ended.get_or_init(|| wait_on(self.pid, &self.handle, libc::WEXITED | libc::WNOWAIT))
     }
 
     /// The code the process ended with. One a signal ended reads as a shell

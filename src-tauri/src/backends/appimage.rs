@@ -123,6 +123,10 @@ fn exchange(one: &Path, other: &Path) -> io::Result<()> {
     let name = |path: &Path| std::ffi::CString::new(path.as_os_str().as_bytes()).map_err(io::Error::other);
     let (one, other) = (name(one)?, name(other)?);
     // SAFETY: two paths ending in a zero, and no memory of ours is written.
+    #[cfg(target_os = "macos")]
+    let done = unsafe { libc::renamex_np(one.as_ptr(), other.as_ptr(), libc::RENAME_SWAP) };
+    // SAFETY: the same.
+    #[cfg(target_os = "linux")]
     let done = unsafe {
         libc::syscall(libc::SYS_renameat2, libc::AT_FDCWD, one.as_ptr(), libc::AT_FDCWD, other.as_ptr(), libc::RENAME_EXCHANGE)
     };

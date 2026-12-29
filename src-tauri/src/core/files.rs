@@ -63,20 +63,24 @@ pub fn move_without_replacing(from: &Path, to: &Path) -> io::Result<()> {
 /// The same on Linux: renameat2 with RENAME_NOREPLACE, and where a file
 /// system knows no such thing, a second name for the file, which is refused
 /// where one is there, and then the first name taken away.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn move_without_replacing(from: &Path, to: &Path) -> io::Result<()> {
     use std::os::unix::ffi::OsStrExt;
     let c = |path: &Path| std::ffi::CString::new(path.as_os_str().as_bytes()).map_err(io::Error::other);
     let (old, new) = (c(from)?, c(to)?);
     // SAFETY: two paths ending in a zero, which outlive the call.
+    #[cfg(target_os = "linux")]
     let renamed =
         unsafe { libc::renameat2(libc::AT_FDCWD, old.as_ptr(), libc::AT_FDCWD, new.as_ptr(), libc::RENAME_NOREPLACE) };
+    // SAFETY: the same.
+    #[cfg(target_os = "macos")]
+    let renamed = unsafe { libc::renamex_np(old.as_ptr(), new.as_ptr(), libc::RENAME_EXCL) };
     if renamed == 0 {
         return Ok(());
     }
     let why = io::Error::last_os_error();
     match why.raw_os_error() {
-        Some(libc::EINVAL | libc::ENOSYS) => std::fs::hard_link(from, to).and_then(|()| std::fs::remove_file(from)),
+        Some(libc::EINVAL | libc::ENOSYS | libc::ENOTSUP) => std::fs::hard_link(from, to).and_then(|()| std::fs::remove_file(from)),
         _ => Err(why),
     }
 }
@@ -100,6 +104,14 @@ pub fn open_elsewhere(path: &Path) -> io::Result<bool> {
     Ok(found)
 }
 
+/// The same on a Mac, which lists what is open with its own `lsof`.
+#[cfg(target_os = "macos")]
+pub fn open_elsewhere(path: &Path) -> io::Result<bool> {
+    std::fs::metadata(path)?;
+    let out = std::process::Command::new("/usr/sbin/lsof").arg("-t").arg("--").arg(path).output()?;
+    Ok(!out.stdout.is_empty())
+}
+
 /// `folder` joined with `inside`, whose parts are split by `/`, each part
 /// found as the drive spells it, whatever its case, as Windows finds it.
 /// Dumps come from Windows, and a game may have its `PS3_GAME` as `Ps3_Game`.
@@ -108,7 +120,7 @@ pub fn open_elsewhere(path: &Path) -> io::Result<bool> {
 pub fn any_case(folder: &Path, inside: &str) -> PathBuf {
     let mut path = folder.to_path_buf();
     for part in inside.split('/').filter(|part| !part.is_empty()) {
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         let found = spelled(&path, part);
         #[cfg(windows)]
         let found: Option<std::ffi::OsString> = None;
@@ -122,7 +134,7 @@ pub fn any_case(folder: &Path, inside: &str) -> PathBuf {
 
 /// The name in `folder` that is `wanted` in any case. The one spelled as
 /// asked comes first, where both are there.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn spelled(folder: &Path, wanted: &str) -> Option<std::ffi::OsString> {
     if std::fs::symlink_metadata(folder.join(wanted)).is_ok() {
         return Some(wanted.into());
@@ -173,7 +185,7 @@ pub fn sha256_hex(path: &Path) -> io::Result<String> {
 
 /// The room free on the drive `path` is on, whether or not `path` is there
 /// yet. `None` when Windows won't say, as for some network drives.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn free_space(path: &Path) -> Option<u64> {
     use std::os::unix::ffi::OsStrExt;
     let there = path.ancestors().find(|dir| dir.is_dir())?;
@@ -304,7 +316,7 @@ mod tests {
         assert!(found.is_file(), "{found:?}");
         assert_eq!(any_case(&dir, "PS3_GAME/nothing"), any_case(&dir, "PS3_GAME").join("nothing"));
         assert_eq!(any_case(&dir, "missing/a"), dir.join("missing").join("a"));
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         {
             std::fs::create_dir(dir.join("PS3_GAME")).unwrap();
             assert_eq!(any_case(&dir, "PS3_GAME"), dir.join("PS3_GAME"), "the one spelled as asked");
@@ -329,7 +341,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_write_into_a_locked_folder_leaves_the_file_as_it_was() {
         use std::os::unix::fs::PermissionsExt;
@@ -354,7 +366,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_file_held_open_is_told_from_a_free_one() {
         let dir = scratch("held");

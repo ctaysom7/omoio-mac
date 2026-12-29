@@ -34,7 +34,7 @@ pub struct Pc {
 }
 
 impl Pc {
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     pub fn this(app: &AppHandle) -> Self {
         Self { documents: app.path().document_dir().ok(), appdata: app.path().data_dir().ok(), ..Self::default() }
     }

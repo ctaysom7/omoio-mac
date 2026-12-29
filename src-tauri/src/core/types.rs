@@ -142,6 +142,14 @@ pub fn drive_is_away(path: &std::path::Path) -> bool {
     {
         path.ancestors().last().is_some_and(|root| !root.exists())
     }
+    #[cfg(target_os = "macos")]
+    {
+        // Every drive has a folder here while it is mounted, and none after.
+        let drives = std::path::Path::new("/Volumes");
+        let mounts: Vec<std::path::PathBuf> =
+            std::fs::read_dir(drives).into_iter().flatten().flatten().map(|drive| drive.path()).collect();
+        unmounted(path, &[drives], &mounts)
+    }
     #[cfg(target_os = "linux")]
     {
         // The kernel's list of what is mounted where, spaces written \040.
@@ -162,7 +170,7 @@ pub fn drive_is_away(path: &std::path::Path) -> bool {
 /// An empty folder further in is one a game was deleted from.
 /// Under /media and /run/media a folder two down or less is only ever a
 /// user's or a drive's own.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn unmounted(path: &std::path::Path, bases: &[&std::path::Path], mounts: &[std::path::PathBuf]) -> bool {
     let Some(base) = bases.iter().find(|base| path.starts_with(base)) else {
         return false;
@@ -193,7 +201,7 @@ mod tests {
         assert!(drive_is_away(&std::path::Path::new(&free.unwrap()).join("Games")));
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_drive_that_is_unmounted_is_told_from_a_game_that_was_deleted() {
         let top = std::env::temp_dir().join(format!("omoio-drives-{}", std::process::id()));
@@ -216,7 +224,7 @@ mod tests {
         std::fs::remove_dir_all(&top).unwrap();
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     #[test]
     fn a_missing_game_is_placed_by_its_name_only() {
         let path = std::path::Path::new("/mnt/games/PS3/Skylanders Giants");

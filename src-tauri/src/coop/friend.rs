@@ -567,7 +567,7 @@ impl<P: Parts> Friend<P> {
         }
         self.over = true;
         // Linux's visit window hears from here why the visit ended.
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         if let (true, Some(problem)) = (self.watching, &problem) {
             self.parts.page(ToPage::Ended { text: problem.text.clone() });
         }

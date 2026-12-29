@@ -362,7 +362,7 @@ impl Now {
         if self.power.saving {
             #[cfg(windows)]
             let saver = tells("saver", "Energy saver is on in Windows", "Windows is saving power. Switch it off while you play.");
-            #[cfg(target_os = "linux")]
+            #[cfg(unix)]
             let saver = tells("saver", "Power saver is on", "This computer is saving power. Switch it off while you play.");
             rows.push(saver);
         }

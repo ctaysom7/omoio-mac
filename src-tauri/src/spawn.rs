@@ -15,6 +15,7 @@ use std::process::Command;
 
 /// A command for `program`, ready to be given arguments.
 pub fn command(program: impl AsRef<OsStr>) -> Command {
+    #[cfg_attr(target_os = "macos", allow(unused_mut))]
     let mut command = Command::new(program);
     #[cfg(windows)]
     {
@@ -31,6 +32,16 @@ pub fn command(program: impl AsRef<OsStr>) -> Command {
 /// settings, caches and data go under `home` instead of the player's own
 /// folders, and it draws with X11, inside Omoio's window.
 pub fn emulator(exe: &Path, home: Option<&Path>) -> Command {
+    // RPCS3 and Azahar find their folders from HOME on a Mac. Dolphin and Cemu
+    // ask the system, and are told where in a way of their own.
+    #[cfg(target_os = "macos")]
+    {
+        let mut command = command(exe);
+        if let Some(home) = home {
+            command.env("HOME", home);
+        }
+        command
+    }
     #[cfg(windows)]
     {
         let _ = home;

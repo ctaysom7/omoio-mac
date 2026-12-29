@@ -67,13 +67,20 @@ impl Wire for Outside {
     }
 }
 
+/// A Mac has no such flag, and a program Omoio starts there closes what it
+/// isn't given by itself (posix_spawn).
+#[cfg(target_os = "linux")]
+const CLOSED_ON_EXEC: i32 = libc::SOCK_CLOEXEC;
+#[cfg(target_os = "macos")]
+const CLOSED_ON_EXEC: i32 = 0;
+
 /// Made by hand, since Rust's own is bound before it can be told to take IPv4
 /// too, and Linux doesn't allow that after.
 fn both_kinds() -> Option<UdpSocket> {
     // SAFETY: every pointer is to a value on this stack that outlives the
     // call, with its own size beside it. The socket is owned from the start.
     unsafe {
-        let socket = libc::socket(libc::AF_INET6, libc::SOCK_DGRAM | libc::SOCK_CLOEXEC, libc::IPPROTO_UDP);
+        let socket = libc::socket(libc::AF_INET6, libc::SOCK_DGRAM | CLOSED_ON_EXEC, libc::IPPROTO_UDP);
         if socket < 0 {
             return None;
         }

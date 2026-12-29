@@ -75,7 +75,7 @@ pub fn has(file: &Path, version: &Bytes1024) -> io::Result<()> {
 }
 
 /// The same on Linux.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub fn alone(file: &Path) -> Option<Bytes1024> {
     if crate::core::files::open_elsewhere(file).ok()? {
         return None;
