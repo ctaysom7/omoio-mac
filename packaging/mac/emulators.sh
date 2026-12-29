@@ -47,7 +47,10 @@ look Azahar https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azah
 look Cemu https://github.com/cemu-project/Cemu/releases/download/v2.6/cemu-2.6-macos-12-x64.dmg Cemu
 look Dolphin https://dl.dolphin-emu.org/releases/2612/dolphin-2612-universal.dmg Dolphin
 
-# RPCS3 has to say its version: Omoio asks it after every install.
-"$(find "$work/RPCS3" -maxdepth 2 -name '*.app' | head -1)/Contents/MacOS/rpcs3" --version || status=1
+# RPCS3 has to say its version: Omoio asks it after every install. This build
+# of it runs on Apple Silicon alone.
+if [ "$(uname -m)" = arm64 ]; then
+  "$(find "$work/RPCS3" -maxdepth 2 -name '*.app' | head -1)/Contents/MacOS/rpcs3" --version || status=1
+fi
 curl -sS 'https://update.rpcs3.net/?api=v3&c=00000000&os_type=macos&os_arch=arm64&os_version=15.0.0' | head -c 1500; echo
 exit "$status"

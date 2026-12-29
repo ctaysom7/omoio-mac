@@ -56,8 +56,25 @@ jobs:
           path: ${{ runner.temp }}/seen
           if-no-files-found: ignore
 
+  # On an Intel Mac, which GitHub has free more often. Omoio itself is only
+  # made for Apple Silicon, but nothing tried here depends on that.
+  test:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: npm ci && npm run build && npx tauri icon Images/Icon/omoio-icon-1024.png
       # The emulators' own Mac downloads, which can change under Omoio, and the
-      # tests. In the same job, since GitHub often has one Mac free and not two.
+      # tests.
       - name: See the emulators' downloads
         if: always()
         run: packaging/mac/emulators.sh "$RUNNER_TEMP/emulators"
