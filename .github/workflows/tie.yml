@@ -1,0 +1,22 @@
+name: Tie check
+on: push
+jobs:
+  tie:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --lib --no-run
+      - run: |
+          failed=0
+          for i in $(seq 15); do
+            cargo test --lib tied:: > t.log 2>&1 || { failed=$((failed + 1)); cat t.log; }
+          done
+          echo "$failed of 15 runs failed"
+      - run: |
+          sleep 30 & pid=$!
+          for i in $(seq 12); do ps -o lstart= -p $pid | cat -v; sleep 0.1; done

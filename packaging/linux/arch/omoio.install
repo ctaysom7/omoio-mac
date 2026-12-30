@@ -1,4 +1,0 @@
-post_install() {
-    # pacman's own hooks reload udev; the module is loaded for this session.
-    modprobe uinput >/dev/null 2>&1 || true
-}
