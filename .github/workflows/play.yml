@@ -1,0 +1,26 @@
+name: Playtest
+on:
+  push:
+    branches: [mac-port-playtest]
+    paths: [".github/**"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  play:
+    runs-on: macos-26
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Get the build and the game
+        run: |
+          mkdir -p "$RUNNER_TEMP/p" && cd "$RUNNER_TEMP/p"
+          gh run download 52668337781 -R "$GITHUB_REPOSITORY" -n omoio-mac
+          ditto -x -k Omoio-mac.zip /Applications
+          swiftc -O "$GITHUB_WORKSPACE/play/see.swift" -o see
+          bash "$GITHUB_WORKSPACE/play/game.sh" || true
+          ls -la . /Applications | grep -v '^total'
+      - name: Follow the steps
+        run: bash play/loop.sh "$RUNNER_TEMP/p"
