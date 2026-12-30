@@ -142,11 +142,13 @@ mod tests {
             let crashed = Command::new(std::env::current_exe().unwrap())
                 .args(["--exact", "tied::tests::omoio_that_crashes"])
                 .env(GAME, format!("{} {how}", game.id()))
-                .stdout(Stdio::null())
-                .stderr(Stdio::null())
-                .status()
+                .stdout(Stdio::piped())
+                .stderr(Stdio::piped())
+                .output()
                 .unwrap();
-            assert!(!crashed.success());
+            // Ended by its own SIGKILL, not by a watcher it couldn't start.
+            let signal = std::os::unix::process::ExitStatusExt::signal(&crashed.status);
+            assert_eq!(signal, Some(libc::SIGKILL), "{how} the duel: {crashed:?}");
             let until = Instant::now() + Duration::from_secs(if ends { 10 } else { 1 });
             while game.try_wait().unwrap().is_none() && Instant::now() < until {
                 std::thread::sleep(Duration::from_millis(20));
