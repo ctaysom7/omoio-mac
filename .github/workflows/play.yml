@@ -6,14 +6,17 @@ on:
 permissions:
   contents: write
   actions: read
+  pull-requests: write
 jobs:
   play:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 75
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Say that a Mac was found
+        run: gh api repos/$GITHUB_REPOSITORY/issues/1/comments -f body="The playtest has a Mac now ([run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID))." --jq .html_url || true
       - name: Get the build and the game
         run: |
           mkdir -p "$RUNNER_TEMP/p" && cd "$RUNNER_TEMP/p"
