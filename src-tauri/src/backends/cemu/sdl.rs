@@ -70,6 +70,17 @@
 //! its GUID is the bus, a CRC-16 of the kernel's name for it, the ids and the
 //! version (`IsJoystick`, src/joystick/linux/SDL_sysjoystick.c; read at tag
 //! release-2.30.3, 27 December 2026).
+//!
+//! On a Mac it is as on Linux, but the HID drivers may always open a pad, and
+//! read Xbox pads over Bluetooth too (`HIDAPI_DriverXboxOne_IsSupportedDevice`,
+//! SDL_hidapi_xboxone.c). Their strings and version are the pad's own
+//! (`create_device_info_with_usage`, src/hidapi/mac/hid.c). A pad macOS' own
+//! GameController framework takes, such as an Xbox pad on a cable, has a GUID
+//! made from what that framework calls its buttons, which isn't known here, so
+//! Cemu can't be told of it. Any other pad SDL reads through IOKit, and its
+//! GUID is made the same way as evdev's, always as USB, from the
+//! manufacturer's name and the pad's (`GetDeviceInfo`, SDL_iokitjoystick.c;
+//! all read at release-2.30.3, 30 December 2026).
 
 /// The pads SDL's HID drivers take in Cemu, by vendor and product id, with
 /// which driver it is: Sony's PS5 and PS4 pads and Nintendo's Pro Controller,
@@ -121,6 +132,9 @@ enum Kind {
     Ps5(&'static str),
     Ps4,
     SwitchPro,
+    /// Over Bluetooth, on a Mac.
+    #[cfg(target_os = "macos")]
+    XboxOne,
 }
 
 /// A HID device as the enumeration of `sdl` on Windows sees it: its attributes
@@ -231,6 +245,10 @@ fn gilrs_name(vendor: u16, product: u16) -> Option<&'static str> {
 }
 
 fn kind(vendor: u16, product: u16) -> Option<Kind> {
+    #[cfg(target_os = "macos")]
+    if crate::pads::is_xbox_over_bluetooth(vendor, product) {
+        return Some(Kind::XboxOne);
+    }
     KNOWN
         .iter()
         .find(|(v, p, _)| *v == vendor && *p == product)
@@ -253,6 +271,8 @@ pub fn guid(pad: &HidPad) -> Option<[u8; 16]> {
         Kind::Ps5(name) => rename(&mut guid, pad, name),
         Kind::Ps4 => rename(&mut guid, pad, "PS4 Controller"),
         Kind::SwitchPro => guid[15] = SWITCH_PRO,
+        #[cfg(target_os = "macos")]
+        Kind::XboxOne => {}
     }
     Some(guid)
 }
@@ -338,6 +358,8 @@ fn joystick_name(vendor: u16, product: u16, manufacturer: Option<&str>, name: Op
             Some(Kind::Ps5(_)) => "DualSense Wireless Controller",
             Some(Kind::Ps4) => "PS4 Controller",
             Some(Kind::SwitchPro) => "Nintendo Switch Pro Controller",
+            #[cfg(target_os = "macos")]
+            Some(Kind::XboxOne) => crate::pads::mac_xbox_name(vendor, product).unwrap_or_default(),
             None => return format!("0x{vendor:04x}/0x{product:04x}"),
         }
         .as_bytes()
@@ -630,15 +652,39 @@ fn evdev_guid(vendor: u16, product: u16, evdev: &Evdev) -> [u8; 16] {
     guid
 }
 
-/// The pads plugged in, in the order SDL finds them, which is that of their
-/// event devices.
-/// Not read on a Mac yet, so there Cemu's own controller settings are left
-/// alone for such a pad.
+/// The pads plugged in, in the order found.
 #[cfg(target_os = "macos")]
-pub fn hid_pads(_sdl: Sdl) -> Vec<HidPad> {
-    Vec::new()
+pub fn hid_pads(sdl: Sdl) -> Vec<HidPad> {
+    crate::hid_mac::devices().into_iter().filter_map(|device| mac_pad(device, sdl)).collect()
 }
 
+/// `None` for a pad SDL leaves to macOS.
+#[cfg(target_os = "macos")]
+fn mac_pad(device: crate::hid_mac::Device, sdl: Sdl) -> Option<HidPad> {
+    const MICROSOFT: u16 = 0x045E;
+    let evdev = if kind(device.vendor, device.product).is_some() {
+        None
+    } else if device.apple_reads || device.vendor == MICROSOFT {
+        return None;
+    } else {
+        let strings = [&device.manufacturer, &device.name].map(|text| text.as_deref().unwrap_or_default());
+        let name = strings.into_iter().filter(|text| !text.is_empty()).collect::<Vec<_>>().join(" ");
+        Some(Evdev { bus: USB, version: device.version, name })
+    };
+    Some(HidPad {
+        vendor: device.vendor,
+        product: device.product,
+        version: device.version,
+        manufacturer: device.manufacturer,
+        product_name: device.name,
+        bluetooth: device.bluetooth,
+        sdl,
+        evdev,
+    })
+}
+
+/// The pads plugged in, in the order SDL finds them, which is that of their
+/// event devices.
 #[cfg(target_os = "linux")]
 pub fn hid_pads(_sdl: Sdl) -> Vec<HidPad> {
     let number = |path: &std::path::Path| {
@@ -973,5 +1019,31 @@ mod tests {
         assert_ne!(guid(&shut), guid(&open));
         assert_eq!(guid(&open).unwrap()[14], HIDAPI);
         let _ = std::fs::remove_dir_all(&system);
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn a_mac_pad_is_named_by_the_driver_sdl_reads_it_with() {
+        let device = |vendor: u16, product: u16, version: u16, apple_reads: bool| crate::hid_mac::Device {
+            vendor,
+            product,
+            version,
+            manufacturer: Some("Maker".to_string()),
+            name: Some("Pad".to_string()),
+            bluetooth: true,
+            apple_reads,
+        };
+        let uuid = |sdl: Sdl, device: crate::hid_mac::Device| {
+            let (vendor, product) = (device.vendor, device.product);
+            find(vendor, product, 0, &[mac_pad(device, sdl)?]).map(|found| found.uuid)
+        };
+        let crc: String = crc16(b"Maker Pad").to_le_bytes().iter().map(|b| format!("{b:02x}")).collect();
+        let xbox = || device(0x045E, 0x0B13, 0x0522, true);
+        assert_eq!(uuid(Sdl::Two, xbox()).unwrap(), format!("0_0300{crc}5e040000130b000022056800"));
+        assert_eq!(uuid(Sdl::Three, xbox()).unwrap(), format!("0_0500{crc}5e040000130b000022056800"));
+        assert_eq!(uuid(Sdl::Two, device(0x045E, 0x0B12, 0x0522, true)), None, "on a cable macOS reads it");
+        assert_eq!(uuid(Sdl::Two, device(0x1234, 0x5678, 0x0001, true)), None);
+        assert_eq!(uuid(Sdl::Two, device(0x1234, 0x5678, 0x0001, false)).unwrap(), format!("0_0300{crc}341200007856000001000000"));
+        assert_eq!(uuid(Sdl::Two, device(SONY, 0x0CE6, 0x0100, true)).unwrap()[30..], *"6800");
     }
 }

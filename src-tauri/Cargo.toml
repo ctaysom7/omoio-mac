@@ -226,6 +226,9 @@ tauri = { version = "2", features = ["macos-private-api"] }
 core-foundation = "0.10"
 objc2 = "0.6"
 objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSPasteboard", "NSRunningApplication", "NSWorkspace", "libc"] }
+# The game controllers' own reports, which gilrs doesn't pass on (hid_mac.rs).
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFArray", "CFDictionary", "CFNumber", "CFRunLoop", "CFString"] }
+objc2-io-kit = { version = "0.3", default-features = false, features = ["std", "hid", "libc", "objc2"] }
 
 # The tests of the short codes run the key exchange thousands of times, which
 # takes minutes when its sums aren't optimised.

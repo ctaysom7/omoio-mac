@@ -102,9 +102,28 @@ const FIXED: [(&str, &str); 31] = [
     ("NumpadEnter", "Num+Enter"),
 ];
 
+/// The names that differ on a Mac (keyboard_pad_handler.cpp, RPCS3 at
+/// 87c3b58, read 30 December 2026). Qt gives no scan code there, so both Shift
+/// keys are "Shift", and RPCS3 reads the arrows back by their signs alone
+/// (`GetKeyCode`). The keypad's point is the full stop: a Mac has no Num Lock.
+#[cfg(target_os = "macos")]
+const ON_A_MAC: [(&str, &str); 7] = [
+    ("ShiftLeft", "Shift"),
+    ("ShiftRight", "Shift"),
+    ("ArrowUp", "\u{2191}"),
+    ("ArrowDown", "\u{2193}"),
+    ("ArrowLeft", "\u{2190}"),
+    ("ArrowRight", "\u{2192}"),
+    ("NumpadDecimal", "Num+."),
+];
+
 /// RPCS3's name for one of Omoio's inputs on `layout`, `None` for one it
 /// can't name.
 pub fn name(input: &str, layout: &Layout) -> Option<String> {
+    #[cfg(target_os = "macos")]
+    if let Some((_, name)) = ON_A_MAC.iter().find(|(omoio, _)| *omoio == input) {
+        return Some(name.to_string());
+    }
     if let Some((_, name)) = MOUSE.iter().chain(FIXED.iter()).find(|(omoio, _)| *omoio == input) {
         return Some(name.to_string());
     }
@@ -450,12 +469,14 @@ mod tests {
         for layout in [&us as &Layout, &german] {
             assert_eq!(name("Space", layout).as_deref(), Some("Space"));
             assert_eq!(name("Enter", layout).as_deref(), Some("Return"));
-            assert_eq!(name("ShiftLeft", layout).as_deref(), Some("Shift Left"));
-            assert_eq!(name("ArrowUp", layout).as_deref(), Some("Up"));
+            let mac = cfg!(target_os = "macos");
+            let [shift, up, point] = if mac { ["Shift", "\u{2191}", "Num+."] } else { ["Shift Left", "Up", "Num+Del"] };
+            assert_eq!(name("ShiftLeft", layout).as_deref(), Some(shift));
+            assert_eq!(name("ArrowUp", layout).as_deref(), Some(up));
             assert_eq!(name("PageDown", layout).as_deref(), Some("PgDown"));
             assert_eq!(name("Delete", layout).as_deref(), Some("Del"));
             assert_eq!(name("Numpad7", layout).as_deref(), Some("Num+7"));
-            assert_eq!(name("NumpadDecimal", layout).as_deref(), Some("Num+Del"));
+            assert_eq!(name("NumpadDecimal", layout).as_deref(), Some(point));
         }
     }
 

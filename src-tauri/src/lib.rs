@@ -34,6 +34,8 @@ mod system;
 mod pad_battery;
 #[cfg_attr(unix, path = "pad_driver_linux.rs")]
 mod pad_driver;
+#[cfg(target_os = "macos")]
+mod hid_mac;
 mod pads;
 mod page_watch;
 mod figure_pictures;

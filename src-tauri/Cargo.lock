@@ -3346,7 +3346,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "33fafba39597d6dc1fb709123dfa8289d39406734be322956a69f0931c73bb15"
 dependencies = [
  "bitflags 2.13.1",
+ "dispatch2",
  "libc",
+ "objc2",
  "objc2-core-foundation",
 ]
 
@@ -3471,6 +3473,8 @@ dependencies = [
  "md-5",
  "objc2",
  "objc2-app-kit",
+ "objc2-core-foundation",
+ "objc2-io-kit",
  "opaque-ke",
  "openh264",
  "openh264-sys2",

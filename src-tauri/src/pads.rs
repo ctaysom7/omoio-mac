@@ -707,12 +707,6 @@ fn sony_held(
 /// The keyval the key at a scan code types with no modifier held, in the
 /// keyboard layout the X server has now, 0 for none. An X keycode is the
 /// kernel's number for the key and 8 more.
-/// On a Mac, the one it has on a US keyboard.
-#[cfg(target_os = "macos")]
-pub fn keysym_at(scan: u16) -> u32 {
-    evdev_of_scan(scan).and_then(crate::keys::keysym_of_evdev).unwrap_or(0)
-}
-
 #[cfg(target_os = "linux")]
 pub fn keysym_at(scan: u16) -> u32 {
     let Some(code) = evdev_of_scan(scan) else { return 0 };
@@ -729,7 +723,7 @@ pub fn keysym_at(scan: u16) -> u32 {
 
 /// The kernel's code for the key with a scan code as core/keys.rs keeps it.
 /// Without the 0xE0 the two numbers are the same.
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 fn evdev_of_scan(scan: u16) -> Option<u16> {
     const EXTENDED: [(u16, u16); 17] = [
         (0xE01C, 96), (0xE01D, 97), (0xE035, 98), (0xE038, 100), (0xE047, 102), (0xE048, 103), (0xE049, 104),
@@ -830,6 +824,79 @@ fn describe(
 /// has one (`GilrsBuilder::build` adds its list last).
 const MORE_MAPPINGS: &str = include_str!("more_mappings.txt");
 
+/// The name SDL gives a Microsoft pad on a Mac, whose Xbox pads aren't on
+/// XInput slots but SDL's like any other. SDL 2.30.3 (Cemu) and 3.4.12
+/// (Dolphin, RPCS3) read one over Bluetooth with their own HID driver, which
+/// names it from SDL's list (`HIDAPI_DriverXboxOne_IsSupportedDevice`,
+/// `SDL_hidapi_xboxone.c`, and `controller_list.h`). One on a cable they leave
+/// to macOS, whose framework doesn't give its ids, and SDL names it after its
+/// buttons (`IOS_AddMFIJoystickDevice`, `SDL_mfijoystick.m`, 3.4.12, read 30
+/// December 2026).
+#[cfg(any(target_os = "macos", test))]
+pub fn mac_xbox_name(vendor: u16, product: u16) -> Option<&'static str> {
+    if vendor != MICROSOFT {
+        return None;
+    }
+    Some(match product {
+        0x02E0 | 0x02FD | 0x0B20 => "Xbox One S Controller",
+        0x0B0C | 0x0B21 => "Xbox Adaptive Controller",
+        0x0B00 | 0x0B05 | 0x0B22 => "Xbox One Elite 2 Controller",
+        0x0B12 | 0x0B13 => "Xbox Series X Controller",
+        0x02D1 | 0x02DD | 0x02EA => "Xbox One Wireless Controller",
+        _ => return None,
+    })
+}
+
+/// Whether these are the ids an Xbox pad has over Bluetooth
+/// (`SDL_IsJoystickBluetoothXboxOne`, `SDL_joystick.c`).
+#[cfg(any(target_os = "macos", test))]
+pub fn is_xbox_over_bluetooth(vendor: u16, product: u16) -> bool {
+    vendor == MICROSOFT && matches!(product, 0x02E0 | 0x02FD | 0x0B05 | 0x0B0C | 0x0B13 | 0x0B20 | 0x0B21 | 0x0B22)
+}
+
+/// A line of gilrs's controller list for a pad this Mac has, in the pad's own
+/// version. On a Mac gilrs finds a pad on its list by vendor, product and
+/// version (`Gamepad::create_uuid`, gilrs-core 0.6.8's `macos/gamepad.rs`), and
+/// each update of a pad's firmware is a new version, so one updated since the
+/// list was made would have its buttons guessed. This gives it the buttons of
+/// the newest version of that pad on the list, which has nearly every version
+/// of these the same (the Mac lines of `SDL_GameControllerDB/gamecontrollerdb.txt` in gilrs 0.11.2).
+#[cfg(any(target_os = "macos", test))]
+fn mac_mapping(vendor: u16, product: u16, version: u16) -> Option<String> {
+    const XBOX: &str = "Xbox Wireless Controller,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4";
+    const SONYS: &str = "a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:a3,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:a4,rightx:a2,righty:a5,start:b9,x:b0,y:b3";
+    const PRO: &str = "Nintendo Switch Pro Controller,a:b0,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b2,y:b3";
+    let buttons = match (vendor, product) {
+        (MICROSOFT, 0x0B13 | 0x0B20 | 0x0B22) => XBOX.to_string(),
+        (NINTENDO, PRO_CONTROLLER) => PRO.to_string(),
+        _ if crate::sony_pad::reads(Some(vendor), Some(product)).is_some() => {
+            format!("{},{SONYS}", sdl_name((vendor, product)))
+        }
+        _ => return None,
+    };
+    let id = |id: u16| format!("{:04x}0000", id.swap_bytes());
+    Some(format!("03000000{}{}{},{buttons},platform:Mac OS X,", id(vendor), id(product), id(version)))
+}
+
+/// The lines of `mac_mapping` for the pads this Mac has that `gilrs` guesses
+/// the buttons of.
+#[cfg(target_os = "macos")]
+fn mac_mappings(gilrs: &gilrs::Gilrs) -> Vec<String> {
+    let unmapped: Vec<(u16, u16)> = gilrs
+        .gamepads()
+        .filter(|(_, pad)| !is_mapped(pad))
+        .filter_map(|(_, pad)| pad.vendor_id().zip(pad.product_id()))
+        .collect();
+    if unmapped.is_empty() {
+        return Vec::new();
+    }
+    crate::hid_mac::devices()
+        .iter()
+        .filter(|device| unmapped.contains(&(device.vendor, device.product)))
+        .filter_map(|device| mac_mapping(device.vendor, device.product, device.version))
+        .collect()
+}
+
 /// Starts the thread that owns gilrs the first time a pad is asked about, and
 /// waits a moment for its first look so that question gets a real answer.
 ///
@@ -849,16 +916,19 @@ fn watch() {
         crate::switch_pro::watch();
         crate::sony_pad::watch();
         std::thread::spawn(|| {
-            let start = || {
+            // Lines added to gilrs's list for the pads plugged in, on a Mac.
+            #[cfg_attr(not(target_os = "macos"), allow(unused_mut))]
+            let mut mappings = MORE_MAPPINGS.to_string();
+            let start = |mappings: &str| {
                 gilrs::GilrsBuilder::new()
                     .with_force_feedback(false)
-                    .add_mappings(MORE_MAPPINGS)
+                    .add_mappings(mappings)
                     .build()
                     .map_err(|e| e.to_string())
             };
             // Without gilrs, XInput pads and the pads read over HID are
             // still listed, and it is tried again whenever `rescan` asks.
-            let mut gilrs = start();
+            let mut gilrs = start(&mappings);
             // Each Sony pad's `Hearing`, by device, kept while gilrs is
             // started again, since the pad is the same.
             let mut hearings: HashMap<String, Hearing> = HashMap::new();
@@ -876,8 +946,26 @@ fn watch() {
                         left |= matches!(event.event, gilrs::EventType::Disconnected);
                     }
                 }
-                if left || asked {
-                    match start() {
+                #[cfg(not(target_os = "macos"))]
+                let again = left || asked;
+                // On a Mac gilrs hears of every pad that comes and goes, so it
+                // isn't started again for that: its old thread never ends
+                // (`spawn_thread`, gilrs-core 0.6.8's `macos/gamepad.rs`). It
+                // is for a pad new to its list.
+                #[cfg(target_os = "macos")]
+                let again = (asked && gilrs.is_err()) || {
+                    let _ = left;
+                    let before = mappings.len();
+                    for line in gilrs.as_ref().map(mac_mappings).unwrap_or_default() {
+                        if !mappings.contains(&line) {
+                            mappings.push('\n');
+                            mappings.push_str(&line);
+                        }
+                    }
+                    mappings.len() > before
+                };
+                if again {
+                    match start(&mappings) {
                         Ok(fresh) => gilrs = Ok(fresh),
                         Err(why) if gilrs.is_err() => gilrs = Err(why),
                         Err(_) => {}
@@ -1211,11 +1299,9 @@ fn joysticks() -> Vec<(u16, u16)> {
 
 /// The joysticks the kernel has, whether or not Omoio may read them: those
 /// under /sys/class/input, by USB vendor and product id.
-/// On a Mac gilrs hears every pad the system does, so there is no list beside
-/// its own.
 #[cfg(target_os = "macos")]
 fn joysticks() -> Vec<(u16, u16)> {
-    Vec::new()
+    crate::switch_pro::game_controllers()
 }
 
 #[cfg(target_os = "linux")]
@@ -1836,6 +1922,24 @@ mod tests {
             held: Vec::new(),
             pushed: Pushed::default(),
         }
+    }
+
+    #[test]
+    fn a_pad_updated_since_gilrs_was_made_keeps_its_buttons_on_a_mac() {
+        // A line on gilrs's own list, to the letter.
+        let known = "030000005e040000130b000022050000,Xbox Wireless Controller,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,platform:Mac OS X,";
+        assert_eq!(mac_mapping(MICROSOFT, 0x0B13, 0x0522).as_deref(), Some(known));
+        let sony = mac_mapping(SONY, 0x0CE6, 0x0100).unwrap();
+        assert!(sony.starts_with("030000004c050000e60c000000010000,PS5 Controller,a:b1,b:b2,"), "{sony}");
+        assert_eq!(mac_mapping(EIGHT_BIT_DO, 0x6003, 0x0100), None);
+    }
+
+    #[test]
+    fn an_xbox_pad_is_named_on_a_mac_as_sdl_names_it() {
+        assert_eq!(mac_xbox_name(MICROSOFT, 0x0B13), Some("Xbox Series X Controller"));
+        assert_eq!(mac_xbox_name(MICROSOFT, 0x028E), None);
+        assert_eq!(mac_xbox_name(SONY, 0x0CE6), None);
+        assert!(is_xbox_over_bluetooth(MICROSOFT, 0x0B13) && !is_xbox_over_bluetooth(MICROSOFT, 0x0B12));
     }
 
     #[cfg(unix)]

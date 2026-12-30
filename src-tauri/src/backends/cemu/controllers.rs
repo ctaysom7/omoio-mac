@@ -347,8 +347,11 @@ fn cemu_key(name: &str, scan: u16, layout: &dyn Fn(u16) -> u32) -> Option<u64> {
         _ => None,
     };
     let code = fixed.map_or_else(|| layout(scan), key_number);
-    (code != 0).then_some(u64::from(code))
+    (code != 0).then_some(u64::from(code & !A_MAC_KEY))
 }
+
+/// Set by `layout_vk` on a Mac, where the A key's number is 0.
+const A_MAC_KEY: u32 = if cfg!(target_os = "macos") { 0x1_0000 } else { 0 };
 
 /// The number Cemu keeps for a key that is the same in every layout: the
 /// virtual-key code on Windows.
@@ -361,14 +364,28 @@ fn key_number(key: VIRTUAL_KEY) -> u32 {
 /// event's raw code and Cemu keeps as it comes (`CemuApp::FilterEvent`,
 /// gui/CemuApp.cpp, and `fix_raw_keycode`, gui/helpers/wxHelpers.cpp, which
 /// changes nothing outside Windows, Cemu v2.6). A GDK keyval is the X keysym.
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 fn key_number(key: VIRTUAL_KEY) -> u32 {
     crate::keys::keysym(key).unwrap_or(0)
 }
 
-#[cfg(unix)]
+/// On a Mac it is the key's place, `kVK_ANSI_A` and on (HIToolbox/Events.h),
+/// whatever the layout types there: wxWidgets gives a key event's `keyCode` as
+/// its raw code (src/osx/cocoa/window.mm line 452, v3.2.4).
+#[cfg(target_os = "macos")]
+fn key_number(key: VIRTUAL_KEY) -> u32 {
+    crate::keys::evdev_code(key).and_then(crate::keys::mac_of_evdev).map_or(0, u32::from)
+}
+
+#[cfg(target_os = "linux")]
 fn layout_vk(scan: u16) -> u32 {
     crate::pads::keysym_at(scan)
+}
+
+#[cfg(target_os = "macos")]
+fn layout_vk(scan: u16) -> u32 {
+    let code = crate::keys::evdev_of_scan(scan).and_then(crate::keys::mac_of_evdev);
+    code.map_or(0, |code| u32::from(code) | A_MAC_KEY)
 }
 
 /// The same on Windows.
@@ -1627,7 +1644,16 @@ mod tests {
             assert_eq!(cemu_key("NumpadDecimal", 0x53, &us), Some(0x6E));
             assert_eq!(cemu_key("NumpadEnter", 0xE01C, &us), Some(0x0D), "the keypad's Enter is Enter");
         }
-        #[cfg(unix)]
+        #[cfg(target_os = "macos")]
+        {
+            assert_eq!(cemu_key("ShiftLeft", 0x2A, &us), Some(56), "left Shift apart from right");
+            assert_eq!(cemu_key("ShiftRight", 0x36, &us), Some(60));
+            assert_eq!(cemu_key("Numpad8", 0x48, &us), Some(91), "the keypad's, not the up arrow");
+            assert_eq!(cemu_key("KeyA", 0x1E, &layout_vk), Some(0), "the A key, whose number is 0");
+            assert_eq!(cemu_key("KeyW", 0x11, &layout_vk), Some(13));
+            assert_eq!(cemu_key("ArrowUp", 0xE048, &layout_vk), Some(126));
+        }
+        #[cfg(target_os = "linux")]
         {
             assert_eq!(cemu_key("ShiftLeft", 0x2A, &us), Some(0xFFE1), "left Shift apart from right");
             assert_eq!(cemu_key("ShiftRight", 0x36, &us), Some(0xFFE2));
@@ -1637,8 +1663,8 @@ mod tests {
         assert_eq!(cemu_key("CapsLock", 0x3A, &us), None, "a key the layout has no code for");
         assert_eq!(us_keys.number("CapsLock"), None);
 
-        assert_eq!(us_keys.number("MouseMoveUp"), Some(if cfg!(windows) { 0x26 } else { 0xFF52 }), "the mouse moving is the arrows");
-        assert_eq!(us_keys.number("MouseMoveLeft"), Some(if cfg!(windows) { 0x25 } else { 0xFF51 }));
+        assert_eq!(us_keys.number("MouseMoveUp"), Some(u64::from(key_number(VK_UP))), "the mouse moving is the arrows");
+        assert_eq!(us_keys.number("MouseMoveLeft"), Some(u64::from(key_number(VK_LEFT))));
         assert_eq!(us_keys.number("MouseLeft"), None, "Cemu reads no mouse button");
         assert_eq!(us_keys.number("WheelUp"), None);
     }

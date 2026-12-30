@@ -130,6 +130,10 @@ fn sdl_name(pad: &Pad, ids: Option<(u16, u16)>) -> String {
             return (*name).to_string();
         }
     }
+    #[cfg(target_os = "macos")]
+    if let Some(name) = ids.and_then(|(vendor, product)| crate::pads::mac_xbox_name(vendor, product)) {
+        return name.to_string();
+    }
     ids.and_then(|ids| SDL_NAMES.iter().find(|(vendor, product, _)| (*vendor, *product) == ids))
         .map_or_else(|| pad.name.clone(), |(.., name)| name.to_string())
 }
@@ -1620,6 +1624,13 @@ mod tests {
         );
     }
 
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn an_xbox_pad_on_a_mac_is_sdls() {
+        let plugged = [on_usb("Xbox Wireless Controller 0", Some((0x045E, 0x0B13)))];
+        assert_eq!(rpcs3_names(&plugged), [("SDL", "Xbox Series X Controller 1".to_string())]);
+    }
+
     #[cfg(unix)]
     #[test]
     fn sony_pads_use_sdl_on_linux_so_reconnect_survives_hidraw_changes() {
@@ -1769,6 +1780,9 @@ mod tests {
     #[test]
     fn a_keyboard_player_gets_rpcs3s_keyboard_pad() {
         let text = profile_text(&[Player::on(Pad::keyboard())], &[], &us);
+        // A Mac's Shift keys have one name (`ON_A_MAC`, keyboard.rs).
+        #[cfg(target_os = "macos")]
+        let text = text.replace("L3: \"Shift\"", "L3: \"Shift Left\"");
         assert_eq!(
             text,
             "Player 1 Input:\n  Handler: Keyboard\n  Device: \"Keyboard\"\n  Buddy Device: \"\"\n  Config:\n    \

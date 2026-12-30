@@ -383,8 +383,13 @@ const KEYBOARD_MOUSE: &str = "DInput/0/Keyboard Mouse";
 /// On Linux the two are read by XInput2, under the master pointer's name
 /// (`KeyboardMouse::GetName` and `SOURCE_NAME`,
 /// InputCommon/ControllerInterface/Xlib/XInput2.cpp, Dolphin 2612).
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 const KEYBOARD_MOUSE: &str = "XInput2/0/Virtual core pointer";
+/// On a Mac, `KeyboardAndMouse::GetName` and `GetSource`,
+/// InputCommon/ControllerInterface/Quartz/QuartzKeyboardAndMouse.mm, Dolphin
+/// 409881c, read 30 December 2026.
+#[cfg(target_os = "macos")]
+const KEYBOARD_MOUSE: &str = "Quartz/0/Keyboard & Mouse";
 
 /// Dolphin's names for the keys a player can be given, by DirectInput key
 /// code (`named_keys`, InputCommon/ControllerInterface/DInput/NamedKeys.h,
@@ -394,7 +399,7 @@ const KEYBOARD_MOUSE: &str = "XInput2/0/Virtual core pointer";
 /// DInputKeyboardMouse.cpp line 81), whose codes are the keys' scan codes,
 /// so a key is named by where it sits whatever the keyboard layout, as
 /// Omoio's keys are, and no layout is looked up.
-#[cfg(any(windows, test))]
+#[cfg(windows)]
 const NAMED_KEYS: [(u8, &str); 80] = [
     (0x1E, "A"),
     (0x30, "B"),
@@ -492,18 +497,44 @@ fn key_name(scan: u16) -> Option<&'static str> {
     NAMED_KEYS.iter().find(|(named, _)| *named == code).map(|(_, name)| *name)
 }
 
+/// Quartz names a key by its place, whatever the layout types there
+/// (`KeycodeToName`, QuartzKeyboardAndMouse.mm). The keys by Omoio's scan
+/// codes, which are the kernel's codes but for the extended ones.
+#[cfg(target_os = "macos")]
+fn key_name(scan: u16) -> Option<String> {
+    const NAMES: &[(u16, &str)] = &[
+        (0, "A"), (11, "B"), (8, "C"), (2, "D"), (14, "E"), (3, "F"), (5, "G"), (4, "H"), (34, "I"), (38, "J"),
+        (40, "K"), (37, "L"), (46, "M"), (45, "N"), (31, "O"), (35, "P"), (12, "Q"), (15, "R"), (1, "S"), (17, "T"),
+        (32, "U"), (9, "V"), (13, "W"), (7, "X"), (16, "Y"), (6, "Z"), (18, "1"), (19, "2"), (20, "3"), (21, "4"),
+        (23, "5"), (22, "6"), (26, "7"), (28, "8"), (25, "9"), (29, "0"), (36, "Return"), (53, "Escape"),
+        (51, "Backspace"), (48, "Tab"), (49, "Space"), (27, "-"), (24, "="), (33, "["), (30, "]"), (42, "\\"),
+        (41, ";"), (39, "'"), (50, "Tilde"), (43, ","), (47, "."), (44, "/"), (57, "Caps Lock"), (122, "F1"),
+        (120, "F2"), (99, "F3"), (118, "F4"), (96, "F5"), (97, "F6"), (98, "F7"), (100, "F8"), (101, "F9"),
+        (109, "F10"), (103, "F11"), (111, "F12"), (115, "Home"), (116, "Page Up"), (117, "Delete"), (119, "End"),
+        (121, "Page Down"), (124, "Right Arrow"), (123, "Left Arrow"), (125, "Down Arrow"), (126, "Up Arrow"),
+        (75, "Keypad /"), (67, "Keypad *"), (78, "Keypad -"), (69, "Keypad +"), (76, "Keypad Enter"),
+        (83, "Keypad 1"), (84, "Keypad 2"), (85, "Keypad 3"), (86, "Keypad 4"), (87, "Keypad 5"), (88, "Keypad 6"),
+        (89, "Keypad 7"), (91, "Keypad 8"), (92, "Keypad 9"), (82, "Keypad 0"), (65, "Keypad ."), (81, "Keypad ="),
+        (59, "Left Control"), (56, "Left Shift"), (58, "Left Alt"), (55, "Command"), (62, "Right Control"),
+        (60, "Right Shift"), (61, "Right Alt"),
+    ];
+    let code = crate::keys::mac_of_evdev(crate::keys::evdev_of_scan(scan)?)?;
+    let name = NAMES.iter().find(|(named, _)| *named == code).map(|(_, name)| name.to_string());
+    Some(name.unwrap_or_else(|| format!("Key {code}")))
+}
+
 /// XInput2 names a key by what it types in the layout in use: the X name of
 /// its first keyval, a small letter as the capital
 /// (`KeyboardMouse::Key::GetNameForKeyCode`, XInput2.cpp lines 442 to 461,
 /// Dolphin 2612).
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 fn key_name(scan: u16) -> Option<String> {
     x_name(crate::pads::keysym_at(scan))
 }
 
 /// `XKeysymToString`'s name for a keyval. GDK's names are the same but for
 /// four keys, which X calls by their older ones.
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 fn x_name(keysym: u32) -> Option<String> {
     let keysym = if (0x61..=0x7A).contains(&keysym) { keysym - 32 } else { keysym };
     let older = match keysym {
@@ -514,9 +545,6 @@ fn x_name(keysym: u32) -> Option<String> {
         0xFF9B => Some("KP_Next"),
         _ => None,
     };
-    #[cfg(target_os = "macos")]
-    return older.map(str::to_string).or_else(|| crate::keys::typed(keysym).map(|typed| typed.to_string()));
-    #[cfg(target_os = "linux")]
     older.map(str::to_string).or_else(|| gtk::gdk::keys::Key::from(keysym).name().map(|name| name.to_string()))
 }
 
@@ -524,6 +552,7 @@ fn x_name(keysym: u32) -> Option<String> {
 /// Omoio's own speed, 100 percent: Dolphin's own, the eight it divides the
 /// mouse's movement by for its `Axis` inputs (`MOUSE_AXIS_SENSITIVITY`,
 /// DInputKeyboardMouse.cpp lines 16 to 19, Dolphin 2609a).
+#[cfg(not(target_os = "macos"))]
 const COUNTS_FOR_FULL_STICK: f64 = 8.0;
 
 /// A Dolphin expression for one of the keyboard player's inputs, `None` for
@@ -558,6 +587,34 @@ fn keyboard_input(input: &str, mouse: u32) -> Option<String> {
     if let Some(name) = crate::core::keys::scan_code(input).and_then(key_name) {
         return Some(format!("`{name}`"));
     }
+    #[cfg(target_os = "macos")]
+    return mac_mouse(input, mouse);
+    #[cfg(not(target_os = "macos"))]
+    pc_mouse(input, mouse)
+}
+
+/// Quartz gives the mouse's three buttons and where the cursor is over the
+/// game, from the middle, but neither how far it moved nor its wheel nor its
+/// side buttons (`KeyboardAndMouse::KeyboardAndMouse`,
+/// QuartzKeyboardAndMouse.mm). So a stick on the mouse goes as far as the
+/// cursor is from the middle, and what is on the others has its keys alone.
+#[cfg(any(target_os = "macos", test))]
+fn mac_mouse(input: &str, mouse: u32) -> Option<String> {
+    let towards = |way: &str| format!("min(`Cursor {way}` * {}, 1)", f64::from(mouse) / 100.0);
+    Some(match input {
+        "MouseLeft" => "`Left Click`".to_string(),
+        "MouseRight" => "`Right Click`".to_string(),
+        "MouseMiddle" => "`Middle Click`".to_string(),
+        "MouseMoveLeft" => towards("X-"),
+        "MouseMoveRight" => towards("X+"),
+        "MouseMoveUp" => towards("Y-"),
+        "MouseMoveDown" => towards("Y+"),
+        _ => return None,
+    })
+}
+
+#[cfg(not(target_os = "macos"))]
+fn pc_mouse(input: &str, mouse: u32) -> Option<String> {
     let moved = |axis: &str| {
         let scale = f64::from(mouse) / (100.0 * COUNTS_FOR_FULL_STICK);
         format!("smooth(min(`RelativeMouse {axis}` * {scale}, 1), 0.01, 0.05)")
@@ -611,6 +668,9 @@ fn sdl_name(vendor: u16, product: u16) -> Option<&'static str> {
         (0x054C, 0x0DF2) => "DualSense Edge Wireless Controller",
         (0x054C, 0x05C4 | 0x09CC | 0x0BA0) => "PS4 Controller",
         (0x057E, 0x2009) => "Nintendo Switch Pro Controller",
+        #[cfg(target_os = "macos")]
+        _ => return crate::pads::mac_xbox_name(vendor, product),
+        #[cfg(not(target_os = "macos"))]
         _ => return None,
     })
 }
@@ -2137,5 +2197,30 @@ mod tests {
         assert_eq!(x_name(0), None);
         assert_eq!(keyboard_input("MouseRight", 100).as_deref(), Some("`Click 3`"));
         assert_eq!(keyboard_input("WheelUp", 100).as_deref(), Some("pulse(`RelativeMouse Z-`, 0.1)"));
+    }
+
+    #[test]
+    fn a_macs_mouse_moves_a_stick_by_where_the_cursor_is() {
+        assert_eq!(mac_mouse("MouseRight", 100).as_deref(), Some("`Right Click`"));
+        assert_eq!(mac_mouse("MouseMoveUp", 150).as_deref(), Some("min(`Cursor Y-` * 1.5, 1)"));
+        assert_eq!(mac_mouse("WheelUp", 100), None, "Quartz has no wheel");
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn a_macs_keys_and_xbox_pads_are_named_as_dolphin_names_them() {
+        for (key, scan) in crate::core::keys::KEYS {
+            assert!(key_name(scan).is_some(), "{key}");
+        }
+        let name = |key: &str| key_name(crate::core::keys::scan_code(key).unwrap()).unwrap();
+        assert_eq!(["KeyA", "ArrowUp", "ShiftLeft", "Enter", "Numpad8"].map(name), ["A", "Up Arrow", "Left Shift", "Return", "Keypad 8"]);
+        assert_eq!(keyboard_input("KeyW", 100).as_deref(), Some("`W`"));
+        let pad = Pad {
+            device: "Xbox Wireless Controller 0".to_string(),
+            name: "Xbox Wireless Controller".to_string(),
+            handler: "SDL".to_string(),
+            family: "xbox".to_string(),
+        };
+        assert_eq!(device(&pad, &|_| Some((0x045E, 0x0B13, 0))).as_deref(), Some("SDL/0/Xbox Series X Controller"));
     }
 }
