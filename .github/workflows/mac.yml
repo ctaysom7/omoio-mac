@@ -93,7 +93,7 @@ jobs:
       - name: Test
         if: always()
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib --no-fail-fast
-      # Failed once on 30 December 2026, with nothing said of why.
+      # It depended on how soon a killed process stops, which one run can't show.
       - name: Repeat the test that a held game ends with Omoio
         if: always()
         run: |

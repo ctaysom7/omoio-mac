@@ -133,6 +133,11 @@ mod tests {
         }
         // SAFETY: this test's own process, ended as `kill -9` ends Omoio.
         unsafe { libc::kill(std::process::id() as libc::pid_t, libc::SIGKILL) };
+        // On a Mac this thread may run on for a moment, and going on would
+        // drop `tied`, which lets the game be, as Omoio does when it closes.
+        loop {
+            std::thread::park();
+        }
     }
 
     #[test]
