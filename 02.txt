@@ -1,0 +1,23 @@
+ls: /Users/runner/Library/Application Support/Omoio/dolphin/User/Config: No such file or directory
+/Users/runner/Library/Application Support/Omoio/dolphin:
+app
+User
+
+/Users/runner/Library/Application Support/Omoio/dolphin/User:
+plain: still up after 8s
+now.sh: line 3: 79655 Killed: 9               "$@" "$D" --user "$O/User" --batch --exec $H/Documents/SuDokuL.iso > h$n.txt 2>&1 < /dev/null
+home: still up after 8s
+now.sh: line 3: 79963 Killed: 9               "$@" "$D" --user "$O/User" --batch --exec $H/Documents/SuDokuL.iso > h$n.txt 2>&1 < /dev/null
+all: still up after 8s
+now.sh: line 3: 80044 Killed: 9               "$@" "$D" --user "$O/User" --batch --exec $H/Documents/SuDokuL.iso > h$n.txt 2>&1 < /dev/null
+files: still up after 8s
+now.sh: line 3: 80371 Killed: 9               "$@" "$D" --user "$O/User" --batch --exec $H/Documents/SuDokuL.iso > h$n.txt 2>&1 < /dev/null
+plain2: still up after 8s
+ls: /Users/runner/Library/Application Support/Omoio/dolphin/Library: No such file or directory
+/Users/runner/Library/Application Support/Omoio/dolphin:
+total 0
+drwxr-xr-x   4 runner  staff  128 Dec 31 03:03 .
+drwxr-xr-x   5 runner  staff  160 Dec 31 03:03 ..
+drwxr-xr-x   4 runner  staff  128 Dec 31 03:03 app
+drwxr-xr-x  21 runner  staff  672 Dec 31 03:07 User
+exit 0
