@@ -4,5 +4,6 @@ t() { n=$1; shift; "$@" "$D" --user "$O/User" --batch --exec $H/Documents/SuDoku
 t plain env
 t home env HOME="$O"
 t all env HOME="$O" LC_ALL=C.UTF-8 DOLPHIN_EMU_USERPATH="$O/User/"
+t files bash -c 'ulimit -n 256; exec "$@"' x
 t plain2 env
 ls -la "$O" "$O/Library" 2>&1 | head -30
