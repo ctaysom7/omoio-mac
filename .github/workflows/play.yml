@@ -39,6 +39,13 @@ jobs:
           npm ci && npx tauri icon Images/Icon/omoio-icon-1024.png
           npx tauri build --bundles app
           ditto src-tauri/target/release/bundle/macos/Omoio.app /Applications/Omoio.app
+      # Kept, so a later playtest needn't build it again.
+      - name: Zip it
+        if: matrix.kind == 'intel'
+        run: ditto -c -k --keepParent /Applications/Omoio.app "$RUNNER_TEMP/Omoio-intel.zip"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: matrix.kind == 'intel'
+        with: { name: omoio-intel, path: "${{ runner.temp }}/Omoio-intel.zip" }
       - name: Get the build and the game
         run: |
           mkdir -p "$RUNNER_TEMP/p" && cd "$RUNNER_TEMP/p"
