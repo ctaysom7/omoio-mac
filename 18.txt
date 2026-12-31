@@ -1,0 +1,21 @@
+total 49080
+drwxr-xr-x  3 runner  staff        96 Dec 31 03:45 .
+drwxr-xr-x  6 runner  staff       192 Dec 31 03:45 ..
+-rwxr-xr-x  1 runner  staff  25127616 Dec 31 03:45 omoio
+run 1 pid 47901 running after 10s
+run 2 pid 48361 running after 10s
+run 3 pid 49091 running after 10s
+run 4 pid 49633 running after 9s
+run 5 pid 50090 running after 9s
+run 6 pid 50819 running after 9s
+run 7 pid 51357 running after 10s
+run 8 pid 51815 running after 9s
+47:08:311 Common/FileUtil.cpp:175 W[COMMON]: Delete: /Users/runner/Library/Application Support/Omoio/dolphin/User/Backup/SYSCONF does not exist
+Omoio's note: Dolphin ended with exit code 0, the code a program gives when it ends on its own.
+47:26:198 Common/FileUtil.cpp:175 W[COMMON]: Delete: /Users/runner/Library/Application Support/Omoio/dolphin/User/Backup/SYSCONF does not exist
+Omoio's note: Dolphin ended with exit code 0, the code a program gives when it ends on its own.
+47:43:920 Common/FileUtil.cpp:175 W[COMMON]: Delete: /Users/runner/Library/Application Support/Omoio/dolphin/User/Backup/SYSCONF does not exist
+Omoio's note: Dolphin ended with exit code 0, the code a program gives when it ends on its own.
+48:01:709 Common/FileUtil.cpp:175 W[COMMON]: Delete: /Users/runner/Library/Application Support/Omoio/dolphin/User/Backup/SYSCONF does not exist
+Omoio's note: Dolphin ended with exit code 0, the code a program gives when it ends on its own.
+exit 0
