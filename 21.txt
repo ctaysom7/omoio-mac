@@ -1,0 +1,6 @@
+clicked 1430,126
+clicked 1430,126
+gone after 100 tenths
+48:26:524 Common/FileUtil.cpp:175 W[COMMON]: Delete: /Users/runner/Library/Application Support/Omoio/dolphin/User/Backup/SYSCONF does not exist
+Omoio's note: Dolphin ended with exit code 0, the code a program gives when it ends on its own.
+exit 0
