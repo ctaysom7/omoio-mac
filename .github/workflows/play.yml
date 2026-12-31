@@ -9,21 +9,47 @@ permissions:
   pull-requests: write
 jobs:
   play:
-    runs-on: macos-26
-    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { kind: arm, os: macos-26 }
+          - { kind: intel, os: macos-15-intel }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
     env:
       GH_TOKEN: ${{ github.token }}
+      KIND: ${{ matrix.kind }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Say that a Mac was found
-        run: gh api repos/$GITHUB_REPOSITORY/issues/1/comments -f body="The playtest has a Mac now ([run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID))." --jq .html_url || true
+      # GitHub has more Intel Macs free, and the app is built for Apple's chips
+      # alone, so on those it is built first, from the same commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: matrix.kind == 'intel'
+        with: { ref: 53c444c2eab8f942e5e6fbb3fbe9dcc123989ed9, path: omoio, persist-credentials: false }
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        if: matrix.kind == 'intel'
+        with: { node-version: 22, package-manager-cache: false }
+      - name: Build it for Intel
+        if: matrix.kind == 'intel'
+        working-directory: omoio
+        env: { APPLE_SIGNING_IDENTITY: "-" }
+        run: |
+          rustup toolchain install stable --profile minimal && rustup default stable
+          npm ci && npx tauri icon Images/Icon/omoio-icon-1024.png
+          npx tauri build --bundles app
+          ditto src-tauri/target/release/bundle/macos/Omoio.app /Applications/Omoio.app
       - name: Get the build and the game
         run: |
           mkdir -p "$RUNNER_TEMP/p" && cd "$RUNNER_TEMP/p"
-          gh run download 52668337781 -R "$GITHUB_REPOSITORY" -n omoio-mac
-          ditto -x -k Omoio-mac.zip /Applications
+          if [ "$KIND" = arm ]; then
+            gh run download 52668337781 -R "$GITHUB_REPOSITORY" -n omoio-mac
+            ditto -x -k Omoio-mac.zip /Applications
+          fi
           swiftc -O "$GITHUB_WORKSPACE/play/see.swift" -o see
           bash "$GITHUB_WORKSPACE/play/game.sh" || true
           ls -la . /Applications | grep -v '^total'
       - name: Follow the steps
-        run: bash play/loop.sh "$RUNNER_TEMP/p"
+        run: |
+          gh api repos/$GITHUB_REPOSITORY/issues/1/comments -f body="The playtest is ready on a Mac ($KIND, [run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID))." --jq .html_url || true
+          bash play/loop.sh "$RUNNER_TEMP/p"
