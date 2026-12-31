@@ -1,0 +1,1 @@
+for i in $(seq 28); do grep -q "Finished 1 bundle\|rror" "$P/build.txt" && grep -q "Finished 1 bundle" "$P/build.txt" && break; pgrep -f "tauri build" >/dev/null || break; sleep 10; done; tail -4 "$P/build.txt"
