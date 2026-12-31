@@ -1,0 +1,7 @@
+Thu Dec 31 03:45:30 UTC 2026
+/Users/runner/work/omoio-mac/omoio-mac/omoio/src-tauri/target/release/bundle/macos/Omoio.app: replacing existing signature
+        Warn skipping app notarization, no APPLE_ID & APPLE_PASSWORD & APPLE_TEAM_ID or APPLE_API_KEY & APPLE_API_ISSUER & APPLE_API_KEY_PATH environment variables found
+    Finished 1 bundle at:
+        /Users/runner/work/omoio-mac/omoio-mac/omoio/src-tauri/target/release/bundle/macos/Omoio.app
+
+exit 0
