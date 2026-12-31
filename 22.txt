@@ -1,0 +1,2 @@
+dec8eb7 Let the player use Omoio's window beside a game on a Mac
+exit 0
