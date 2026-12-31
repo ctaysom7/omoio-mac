@@ -1,0 +1,14 @@
+now.sh: line 2: 99485 Abort trap: 6           env "$@" "$D" --user "$A/dolphin/User" --exec ~/Documents/SuDokuL.iso > h$n.txt 2>&1 < /dev/null
+xcb: ended with 134
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Available platform plugins are: cocoa.
+
+cocoa: up after 9s
+Dolphin Dolphin 2612 | JIT64 SC | Metal | HLE 0 {
+Dolphin Dolphin 2612 0 {
+polite stop: code 0 after 1s
+Dolphin.Core.CPUThread=False 0
+Graphics.Settings.InternalResolution=1 0
+exit 0
