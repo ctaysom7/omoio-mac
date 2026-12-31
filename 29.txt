@@ -1,0 +1,5 @@
+stop 1 pid 12215 closed after 24 tenths
+Omoio, 0:11 into the game: stopped: the emulator closed in 1.8 seconds
+stop 2 pid 12893 closed after 22 tenths
+Omoio, 0:11 into the game: stopped: the emulator closed in 1.6 seconds
+exit 0
