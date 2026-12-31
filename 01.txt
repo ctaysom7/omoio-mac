@@ -1,0 +1,14 @@
+clicked 953,583
+clicked 1251,763
+no Install
+never saw Installed
+clicked 1251,763
+never saw Import game
+no Skip for now
+no Continue
+never saw Import game
+no Skip for now
+no Continue
+never saw Import game
+cut off after 300 s
+exit 99
