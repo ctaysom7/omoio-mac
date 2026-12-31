@@ -1,0 +1,42 @@
+clicked 1251,763
+clicked 957,697
+clicked 1301,703
+clicked 715,330
+Thu Dec 31 03:11:53 UTC 2026
+clicked 684,418
+pid 88103 after 3
+  PID  PPID  PGID COMMAND
+88103 71604 71604 /Users/runner/Library/Application Support/Omoio/dolphin/app/Dolphin.app/Contents/MacOS/Dolphin --user /Users/runner/Library/Application Support/Omoio/dolphin/User --batch --exec /Users/runner/Documents/SuDokuL.iso ACTIONS_ORCHESTRATION_ID=65c02aca-9330-85aa-926b-4a35c4c216b7.play.intel_macos-15-intel ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE=/Users/runner/actionarchivecache AGENT_TOOLSDIRECTORY=/Users/runner/hostedtoolcache ANDROID_HOME=/Users/runner/Library/Android/sdk ANDROID_NDK=/Users/runner/Library/Android/sdk/ndk/27.3.13750724 ANDROID_NDK_HOME=/Users/runner/Library/Android/sdk/ndk/27.3.13750724 ANDROID_NDK_LATEST_HOME=/Users/runner/Library/Android/sdk/ndk/29.0.14206865 ANDROID_NDK_ROOT=/Users/runner/Library/Android/sdk/ndk/27.3.13750724 ANDROID_SDK_ROOT=/Users/runner/Library/Android/sdk BOOTSTRAP_HASKELL_INSTALL_NO_STACK_HOOK=1 BOOTSTRAP_HASKELL_NONINTERACTIVE=1 CHROMEWEBDRIVER=/usr/local/share/chromedriver-mac-x64 CI=true COMMAND_MODE=unix2003 DOLPHIN_EMU_USERPATH=/Users/runner/Library/Application Support/Omoio/dolphin/User/ DOTNET_MULTILEVEL_LOOKUP=0 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 EDGEWEBDRIVER=/usr/local/share/edge_driver ENABLE_RUNNER_TRACING=true GECKOWEBDRIVER=/usr/local/opt/geckodriver/bin GH_TOKEN=ghs_15368_eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJhdXRobmQiLCJjdHgiOiJqVWFwVldrOGFQQmJfTl9yTi1aTy1aanc5LUhLVi1oNEJ1ZXFmZDFBWEFaMjl4dUUyV3VFWm9ZIiwiZXhwIjoxNzk4Njg3NzkwLCJpYXQiOjE3OTg2ODQxOTAsImlzcyI6ImdpdGh1YiIsImp0aSI6IjhhYTBmN
+88103 /Users/runner/Library/Application Support/Omoio/dolphin/app/Dolphin.app/Contents/MacOS/Dolphin --user /Users/runner/Library/Application Support/Omoio/dolphin/User --batch --exec /Users/runner/Do
+== /Users/runner/Library/Application Support/Omoio/logs/omoio.log
+2026-12-31 03:02:32.794 Omoio 0.6.0 starting
+2026-12-31 03:02:34.522 Omoio's window is made
+2026-12-31 03:02:34.524 Starting: the window is placed
+2026-12-31 03:02:34.524 Starting: the controllers are listened to
+2026-12-31 03:02:34.534 Starting: all is tidied up
+2026-12-31 03:02:34.707 Pads: gilrs lists []; Sony pads over HID []; the kernel has []; Omoio shows []
+2026-12-31 03:02:37.162 Omoio's window opened
+2026-12-31 03:06:47.106 Pads: Omoio shows none; the system's joystick list has []
+2026-12-31 03:11:54.043 Starting GSDE01 in Dolphin. Picture: 1280 x 1056, set to 2x. Sized by Omoio: once. Screens: 1920x1080 (Omoio is on it). Graphics memory: shared with the processor. Power: not on battery, energy saver off
+    1346 /Users/runner/work/_temp/p/seen/06.log
+	TCCD_MSG_ID="177.66"
+2026-12-31 03:11:56.380565+0000 0x2ed44    Info        0x72f82              150    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.a
+2026-12-31 03:11:56.380853+0000 0x2ed44    Default     0x72f82              150    0    tccd: [com.apple.TCC:access] FORWARD: to=com.apple.tccd/501, request: {
+	TCCD_MSG_MESSAGE_OPTION_USAGE_STRING_POLICY_AUTHORIZED_BY_FORWARDER_KEY=false
+	service="kTCCServiceMicrophone"
+	function="TCCAccessRequest"
+	TCCD_MSG_ID="177.66"
+2026-12-31 03:11:56.381175+0000 0x2ed34    Info        0x72f82              381    0    tccd: [com.apple.TCC:access] REQUEST_MSG: msgID=177.66, msg={
+	TCCD_MSG_MESSAGE_OPTION_USAGE_STRING_POLICY_AUTHORIZED_BY_FORWARDER_KEY=false
+	service="kTCCServiceMicrophone"
+	function="TCCAccessRequest"
+	TCCD_MSG_ID="177.66"
+2026-12-31 03:11:56.381764+0000 0x2ed34    Info        0x72f82              381    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.a
+2026-12-31 03:11:56.381808+0000 0x2ed34    Default     0x72f82              381    0    tccd: [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=177.66, attribution={responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsi
+2026-12-31 03:11:56.385557+0000 0x2ed34    Error       0x72f82              381    0    tccd: [com.apple.TCC:access] Prompting policy for hardened runtime; service: kTCCServiceMicrophone requires entitlement com.apple.security.device.audio-input but it is miss
+2026-12-31 03:11:56.423147+0000 0x2f0ce    Default     0x0                  88103  0    Dolphin: (caulk) [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.audiodump (0)
+2026-12-31 03:11:56.520866+0000 0x2adcf    Default     0x0                  372    0    talagentd: (AppKit) [com.apple.AppKit:StateRestoration] -[NSPersistentUIStorageService readCrashDataWithCompletionHandler:] self=0x7fe2d213f260 connection=<NSXPCConnection:
+2026-12-31 03:11:56.611615+0000 0x2adcf    Default     0x0                  372    0    talagentd: (AppKit) [com.apple.AppKit:StateRestoration] -[NSPersistentUIStorageService writeCrashData:] self=0x7fe2d213f260 connection=<NSXPCConnection: 0x7fe2d2207830> con
+2026-12-31 03:12:01.347943+0000 0x2adcf    Default     0x0                  372    0    talagentd: (AppKit) [com.apple.AppKit:StateRestoration] -[NSPersistentUIStorageService discardCrashData] self=0x7fe2d213f260 connection=<NSXPCConnection: 0x7fe2d2207830> co
+2026-12-31 03:12:01.348094+0000 0x2adcf    Default     0x0                  372    0    talagentd: (AppKit) [com.apple.AppKit:StateRestoration] -[NSPersistentUIStorageService discardCrashData] self=0x7fe2d213f260 connection=<NSXPCConnection: 0x7fe2d2207830> co
+exit 0
