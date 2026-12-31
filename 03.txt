@@ -1,0 +1,16 @@
+clicked 715,330
+clicked 684,418
+pid  after 200
+== /Users/runner/Library/Application Support/Omoio/logs/omoio.log
+2026-12-31 03:02:32.794 Omoio 0.6.0 starting
+2026-12-31 03:02:34.522 Omoio's window is made
+2026-12-31 03:02:34.524 Starting: the window is placed
+2026-12-31 03:02:34.524 Starting: the controllers are listened to
+2026-12-31 03:02:34.534 Starting: all is tidied up
+2026-12-31 03:02:34.707 Pads: gilrs lists []; Sony pads over HID []; the kernel has []; Omoio shows []
+2026-12-31 03:02:37.162 Omoio's window opened
+2026-12-31 03:06:47.106 Pads: Omoio shows none; the system's joystick list has []
+total 32
+drwxrwx---  2 runner  _analyticsusers     64 Dec 15 04:57 Retired
+-rw-------@ 1 runner  _analyticsusers  14796 Dec 15 04:50 localspeechrecognition-2026-12-15-045058.ips
+exit 0
