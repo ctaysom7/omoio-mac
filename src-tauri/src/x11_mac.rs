@@ -237,6 +237,21 @@ pub fn title(window: isize) -> String {
     Element::of(window).and_then(|window| window.text("AXTitle")).unwrap_or_default()
 }
 
+/// How big a window has to be for a game to play in it. An emulator's messages
+/// are smaller.
+const GAMES_SIZE: (i32, i32) = (400, 300);
+
+/// Whether a window is one a game could play in, by what the window server
+/// says without the permission its title needs: an ordinary window on the
+/// screen that is bigger than a message.
+pub fn sized_for_a_game(window: isize) -> bool {
+    listed(ALL | ON_SCREEN).iter().any(|listed| listed.id == window && fits_a_game(listed.layer, &listed.area))
+}
+
+fn fits_a_game(layer: i64, area: &RECT) -> bool {
+    layer == 0 && area.right - area.left >= GAMES_SIZE.0 && area.bottom - area.top >= GAMES_SIZE.1
+}
+
 /// The name of the program the window is one of.
 pub fn class(window: isize) -> String {
     one(window).map(|window| window.owner).unwrap_or_default()
@@ -639,3 +654,24 @@ pub fn composited() -> bool {
 }
 
 pub const OPAQUE: (u8, u8, u8) = (16, 18, 24);
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_games_window_is_told_from_a_message_and_a_menu() {
+        let sized = |width, height| RECT { left: 640, top: 242, right: 640 + width, bottom: 242 + height };
+        // Dolphin's game window and its message, as seen on a Mac.
+        assert!(fits_a_game(0, &sized(640, 508)));
+        assert!(!fits_a_game(0, &sized(420, 227)));
+        // A menu, and the menu bar.
+        assert!(!fits_a_game(101, &sized(640, 508)));
+        assert!(!fits_a_game(24, &sized(1920, 24)));
+    }
+
+    #[test]
+    fn no_window_is_no_games() {
+        assert!(!sized_for_a_game(0));
+    }
+}

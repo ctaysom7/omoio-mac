@@ -66,8 +66,12 @@ pub const SLOTS: usize = 16;
 pub const QT_PLATFORM: &str = "windows:dialogs=none";
 /// Qt's X11 platform. Its file windows are Qt's own as long as no platform
 /// theme asks the desktop for one, which Omoio sees to as it starts (lib.rs).
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 pub const QT_PLATFORM: &str = "xcb";
+/// Qt's platform on a Mac, the only one an emulator for it comes with: told of
+/// another, it ends as it starts.
+#[cfg(target_os = "macos")]
+pub const QT_PLATFORM: &str = "cocoa";
 
 /// Dolphin's windows, as `SkylanderPortalWindow.cpp` titles them.
 const MANAGER: &str = "Skylanders Manager";
@@ -382,7 +386,26 @@ pub fn ask_to_close(pid: u32) -> bool {
             .into_iter()
             .find(|&window| !owned_by(pid, window) && is_game_title(&title(window)))
     });
-    window.is_some_and(|window| unsafe { PostMessageW(Some(window), WM_CLOSE, WPARAM(0), LPARAM(0)) }.is_ok())
+    let asked = window.is_some_and(|window| unsafe { PostMessageW(Some(window), WM_CLOSE, WPARAM(0), LPARAM(0)) }.is_ok());
+    #[cfg(target_os = "macos")]
+    let asked = asked || ask_by_signal(pid);
+    asked
+}
+
+/// Asks Dolphin to close without its windows, which Omoio may not work on a
+/// Mac until the player allows it. Dolphin closes its main window on a SIGTERM
+/// (`MainWindow::OnSignal`, DolphinQt/MainWindow.cpp) and writes everything
+/// out. A second one ends it on the spot (`SignalDaemon::HandleInterrupt`), so
+/// each Dolphin gets one.
+#[cfg(target_os = "macos")]
+fn ask_by_signal(pid: u32) -> bool {
+    static ASKED: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+    if pid <= 1 {
+        return false;
+    }
+    // SAFETY: a signal to the emulator Omoio started.
+    ASKED.swap(pid, std::sync::atomic::Ordering::Relaxed) == pid
+        || unsafe { libc::kill(pid as libc::pid_t, libc::SIGTERM) } == 0
 }
 
 fn check(slot: usize) -> Result<(), String> {

@@ -63,8 +63,12 @@ pub const SLOTS: usize = 8;
 pub const QT_PLATFORM: &str = "windows:dialogs=none";
 /// Qt's X11 platform. Its file windows are Qt's own as long as no platform
 /// theme asks the desktop for one, which Omoio sees to as it starts (lib.rs).
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 pub const QT_PLATFORM: &str = "xcb";
+/// Qt's platform on a Mac, the only one an emulator for it comes with: told of
+/// another, it ends as it starts.
+#[cfg(target_os = "macos")]
+pub const QT_PLATFORM: &str = "cocoa";
 
 /// The start of RPCS3's main window title, which goes on with the version.
 pub const MAIN_TITLE: &str = "RPCS3 ";

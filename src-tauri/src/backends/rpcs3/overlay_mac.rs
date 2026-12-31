@@ -4,13 +4,26 @@
 
 use crate::x11;
 
+/// Whether a window is the game's. Its title says so, and reading that takes a
+/// permission the player may not have given. Until then a window big enough
+/// for a game is taken for it: with none ever found, every game counted as one
+/// that never opened, and was ended a few seconds into its start whenever its
+/// emulator's log paused there (a playtest on a Mac, 31 December 2026).
+fn is_the_games(window: isize, is_game: &dyn Fn(&str) -> bool) -> bool {
+    if x11::trusted() {
+        is_game(&x11::title(window))
+    } else {
+        x11::sized_for_a_game(window)
+    }
+}
+
 pub fn find_window(pid: u32, is_game: &dyn Fn(&str) -> bool) -> Option<isize> {
-    x11::windows_of(pid).into_iter().find(|&window| is_game(&x11::title(window)) && x11::visible(window))
+    x11::windows_of(pid).into_iter().find(|&window| is_the_games(window, is_game) && x11::visible(window))
 }
 
 pub fn has_game_window(pid: u32, is_game: &dyn Fn(&str) -> bool) -> bool {
     let windows: Vec<(bool, bool)> =
-        x11::windows_of(pid).into_iter().map(|window| (is_game(&x11::title(window)), x11::visible(window))).collect();
+        x11::windows_of(pid).into_iter().map(|window| (is_the_games(window, is_game), x11::visible(window))).collect();
     super::game_among(&windows)
 }
 
