@@ -1,0 +1,6 @@
+clicked 916,411
+clicked 1251,763
+clicked 1251,763
+no Choose a file
+clicked 1301,703
+exit 0
