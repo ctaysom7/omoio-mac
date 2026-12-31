@@ -1,0 +1,8 @@
+[Settings]
+InternalResolution = 2
+BorderlessFullscreen = True
+Dolphin Dolphin 2612 | JIT64 SC | Metal | HLE 0 {
+Dolphin Dolphin 2612 | JIT64 SC | Vulkan | HLE 0 {
+now.sh: line 6: kill: (96423) - No such process
+now.sh: line 6: kill: (96931) - No such process
+exit 0
