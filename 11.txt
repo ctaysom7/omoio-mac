@@ -1,0 +1,5 @@
+0515f21 Let games start on a Mac that hasn't given Omoio its permission
+   |
+   = note: `NotStarted` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+exit 0
