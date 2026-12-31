@@ -1,0 +1,11 @@
+Thu Dec 31 03:42:59 UTC 2026
+   22:54 npm exec tauri build --bundles app     
+   22:52 node /Users/runner/work/omoio-mac/omoio-mac/omoio/node_modules/.bin/tauri build -
+   22:44 /Users/runner/.rustup/toolchains/stable-x86_64-apple-darwin/bin/cargo build --bin
+   08:13 /Users/runner/.rustup/toolchains/stable-x86_64-apple-darwin/bin/rustc --crate-nam
+   |     ^^^^^^
+   |
+   = note: `NotStarted` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: `omoio` (lib) generated 34 warnings (run `cargo fix --lib -p omoio` to apply 4 suggestions)
+exit 0
