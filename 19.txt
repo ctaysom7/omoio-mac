@@ -1,0 +1,33 @@
+1802,12	U —• Ihu Dec 31 3.49AV
+57,14	Dolphin
+502,124	8 min
+1183,126	Big Picture
+391,126	IE • SuDokuL
+1297,128	rullscreen
+1427,128	Siop
+957,254	Dolphin 2612 | JIT64 SC | Metal | HLE
+1200,736	32/2)
+1133,1034	tv
+790,1040	31
+2026-12-31 03:47:51.715 Starting GSDE01 in Dolphin. Picture: 1280 x 1056, set to 2x. Sized by Omoio: once. Screens: 1920x1080 (Omoio is on it). Graphics memory: shared with the processor. Power: not on battery, energy saver off
+2026-12-31 03:48:09.267 Starting GSDE01 in Dolphin. Picture: 1280 x 1056, set to 2x. Sized by Omoio: once. Screens: 1920x1080 (Omoio is on it). Graphics memory: shared with the processor. Power: not on battery, energy saver off
+2026-12-31 03:48:34.164 Starting GSDE01 in Dolphin. Picture: 1280 x 1056, set to 2x. Sized by Omoio: once. Screens: 1920x1080 (Omoio is on it). Graphics memory: shared with the processor. Power: not on battery, energy saver off
+{
+  "games": [
+    {
+      "console": "gamecube",
+      "title_id": "GSDE01",
+      "title": "SuDokuL",
+      "version": "0",
+      "update_version": null,
+      "path": "/Users/runner/Documents/SuDokuL.iso",
+      "size_bytes": 5349376
+    }
+  ]
+}{
+  "GSDE01": {
+    "seconds": 88,
+    "last": 1798688907,
+    "brought": 0
+  }
+}exit 0
