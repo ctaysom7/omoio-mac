@@ -1,0 +1,41 @@
+run 1 pid 90318 lasted 4.0
+run 2 pid 90692 lasted 15.2
+run 3 pid 91614 lasted 4.3
+run 4 pid 91741 lasted 16.2
+run 5 pid 92554 lasted 15.9
+run 6 pid 93486 lasted 15.5
+== /Users/runner/Library/Application Support/Omoio/logs/GSDE01-1798686844.log
+13:48:860 InputCommon/ControllerInterface/ControllerInterface.cpp:273 N[CI]: Added device: Quartz/0/Keyboard & Mouse
+13:49:053 Core/ConfigManager.cpp:279 N[CORE]: Active title: 
+13:49:055 Core/Core.cpp:948 N[COMMON]: Want determinism <- false
+13:49:058 InputCommon/ControllerInterface/ControllerInterface.cpp:310 N[CI]: Removed device: Quartz/0/Keyboard & Mouse
+13:49:187 InputCommon/ControllerInterface/ControllerInterface.cpp:273 N[CI]: Added device: Quartz/0/Keyboard & Mouse
+13:49:964 Core/Boot/Boot.cpp:529 N[BOOT]: Booting from disc: /Users/runner/Documents/SuDokuL.iso
+13:50:805 Core/HW/DSPHLE/UCodes/UCodes.cpp:234 W[MASTER]: Warning: This title might be incompatible with DSP HLE emulation. Try using LLE if this is homebrew.
+DSPHLE: Unknown ucode (CRC = 8d527c50) - forcing AX.
+14:04:297 Common/FileUtil.cpp:175 W[COMMON]: Delete: /Users/runner/Library/Application Support/Omoio/dolphin/User/Backup/SYSCONF does not exist
+Omoio, as it ended without a game window: Dolphin had started the disc. The devices it had added, in order: Quartz/0/Keyboard & Mouse, Quartz/0/Keyboard & Mouse
+Omoio's note: Dolphin ended with exit code 0, the code a program gives when it ends on its own.
+== /Users/runner/Library/Application Support/Omoio/logs/GSDE01-1798686819.log
+13:38:152 InputCommon/ControllerInterface/ControllerInterface.cpp:273 N[CI]: Added device: Quartz/0/Keyboard & Mouse
+13:38:278 Core/ConfigManager.cpp:279 N[CORE]: Active title: 
+13:38:280 Core/Core.cpp:948 N[COMMON]: Want determinism <- false
+13:38:283 InputCommon/ControllerInterface/ControllerInterface.cpp:310 N[CI]: Removed device: Quartz/0/Keyboard & Mouse
+13:38:383 InputCommon/ControllerInterface/ControllerInterface.cpp:273 N[CI]: Added device: Quartz/0/Keyboard & Mouse
+13:39:075 Core/Boot/Boot.cpp:529 N[BOOT]: Booting from disc: /Users/runner/Documents/SuDokuL.iso
+Omoio, 0:02 into the game: stopped the emulator, which said it won't start the game: Dolphin stopped before the game started. The disc image may be damaged or incomplete. Copy the disc again, then import it.
+Omoio, 0:02 into the game: stopped: the emulator was ended after 0.0 seconds, as it couldn't be asked to close or didn't
+Omoio, as it ended without a game window: Dolphin had started the disc. The devices it had added, in order: Quartz/0/Keyboard & Mouse, Quartz/0/Keyboard & Mouse
+== /Users/runner/Library/Application Support/Omoio/logs/GSDE01-1798686776.log
+11:55:919 InputCommon/ControllerInterface/ControllerInterface.cpp:273 N[CI]: Added device: Quartz/0/Keyboard & Mouse
+11:56:144 Core/ConfigManager.cpp:279 N[CORE]: Active title: 
+11:56:149 Core/Core.cpp:948 N[COMMON]: Want determinism <- false
+11:56:153 InputCommon/ControllerInterface/ControllerInterface.cpp:310 N[CI]: Removed device: Quartz/0/Keyboard & Mouse
+11:56:364 InputCommon/ControllerInterface/ControllerInterface.cpp:273 N[CI]: Added device: Quartz/0/Keyboard & Mouse
+11:57:175 Core/Boot/Boot.cpp:529 N[BOOT]: Booting from disc: /Users/runner/Documents/SuDokuL.iso
+11:58:182 Core/HW/DSPHLE/UCodes/UCodes.cpp:234 W[MASTER]: Warning: This title might be incompatible with DSP HLE emulation. Try using LLE if this is homebrew.
+DSPHLE: Unknown ucode (CRC = 8d527c50) - forcing AX.
+12:55:739 Common/FileUtil.cpp:175 W[COMMON]: Delete: /Users/runner/Library/Application Support/Omoio/dolphin/User/Backup/SYSCONF does not exist
+Omoio, as it ended without a game window: Dolphin had started the disc. The devices it had added, in order: Quartz/0/Keyboard & Mouse, Quartz/0/Keyboard & Mouse
+Omoio's note: Dolphin ended with exit code 0, the code a program gives when it ends on its own.
+exit 0

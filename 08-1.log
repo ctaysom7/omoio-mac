@@ -1,0 +1,977 @@
+Timestamp                       Thread     Type        Activity             PID    TTL  
+2026-12-31 03:13:03.468048+0000 0x30422    Activity    0x73a10              90318  0    Dolphin: (libsystem_info.dylib) Retrieve User by ID
+2026-12-31 03:13:03.468476+0000 0x2d9b3    Info        0x73a10              122    0    opendirectoryd: [com.apple.opendirectoryd:session] UID: 501, EUID: 501, GID: 20, EGID: 20, PID: 90318, PROC: Dolphin RPC: getpwuid, Module: SystemCache, rpc_version: 2, uid: 501
+2026-12-31 03:13:03.469194+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e8000] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-31 03:13:03.469406+0000 0x30427    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e80f0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.agent
+2026-12-31 03:13:03.469469+0000 0x30078    Default     0x0                  151    0    cfprefsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7f9f06027080] activating connection: mach=false listener=false peer=true name=com.apple.cfprefsd.daemon.peer[90318].0x7f9f06027080
+2026-12-31 03:13:03.469647+0000 0x2ffd8    Default     0x0                  362    0    cfprefsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fc32ff2ee60] activating connection: mach=false listener=false peer=true name=com.apple.cfprefsd.agent.peer[90318].0x7fc32ff2ee60
+2026-12-31 03:13:03.477571+0000 0x263fa    Info        0x0                  158    0    coreservicesd: (CarbonCore) [com.apple.CarbonCore:coreservicesdaemon] noteTaskAdd():noteTaskAdd( sessionID=110 clientPID=90318 clientUID=501) fCacheables.size()=1 fServices.size()=0
+2026-12-31 03:13:03.477581+0000 0x263fa    Info        0x0                  158    0    coreservicesd: (CarbonCore) [com.apple.CarbonCore:coreservicesdaemon] noteTaskAdd():noteTaskAdd( sessionID=100 clientPID=90318 clientUID=501) fCacheables.size()=1 fServices.size()=1
+2026-12-31 03:13:03.477661+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:coreservicesdaemon] SCSession():SCSession( id=100, this=0x0x6000017e8f00 option=65538) created, forUID=501 mach_port_t=0x2903.
+2026-12-31 03:13:03.477676+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:coreservicesdaemon] SCSession():SCSession( id=101, this=0x0x6000017e9000 option=65538) created, forUID=501 mach_port_t=0x2103.
+2026-12-31 03:13:03.477676+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:coreservicesdaemon] connectToCoreServicesD():Instantiating server (coreservicesd based) SCSession, port=0x2903 serverOptions=0x10002.
+2026-12-31 03:13:03.481660+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e81e0] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@Uv3
+2026-12-31 03:13:03.482066+0000 0x300d5    Default     0x0                  360    0    distnoted: (libxpc.dylib) [com.apple.xpc:connection] [0x7fa6bef7ec50] activating connection: mach=false listener=false peer=true name=com.apple.distributed_notifications@Uv3.peer[90318].0x7fa6bef7ec50
+2026-12-31 03:13:03.482259+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleColorPreferencesChangedNotification object: kCFNotificationAnyObject token: 100000000 pid: 90318
+2026-12-31 03:13:03.482748+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleAquaColorVariantChanged object: kCFNotificationAnyObject token: 200000001 pid: 90318
+2026-12-31 03:13:03.482833+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleReduceDesktopTintingChanged object: kCFNotificationAnyObject token: 300000002 pid: 90318
+2026-12-31 03:13:03.483812+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-31 03:13:03.484384+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libMobileGestalt.dylib) Failed to copy the SysCfgDict MG key with error: 0
+2026-12-31 03:13:03.486344+0000 0x30422    Activity    0x73a11              90318  0    Dolphin: (TCC) TCCAccessRequest() IPC
+2026-12-31 03:13:03.486602+0000 0x30422    Default     0x73a11              90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e82d0] activating connection: mach=true listener=false peer=false name=com.apple.tccd.system
+2026-12-31 03:13:03.486816+0000 0x30422    Info        0x73a11              90318  0    Dolphin: (TCC) [com.apple.TCC:access] SEND: 0/7 synchronous to com.apple.tccd.system: request: msgID=90318.1, function=TCCAccessRequest, service=kTCCServiceListenEvent,
+2026-12-31 03:13:03.486937+0000 0x2f94c    Default     0x73a11              150    0    tccd: (libxpc.dylib) [com.apple.xpc:connection] [0x7ff1292a50f0] activating connection: mach=false listener=false peer=true name=com.apple.tccd.system.peer[90318].0x7ff1292a50f0
+2026-12-31 03:13:03.486991+0000 0x2f94c    Default     0x73a11              150    0    tccd: [com.apple.TCC:access] REQUEST: tccd_uid=0, sender_pid=90318, sender_uid=501, sender_auid=501, function=TCCAccessRequest, msgID=90318.1
+2026-12-31 03:13:03.487038+0000 0x2f94c    Info        0x73a11              150    0    tccd: [com.apple.TCC:access] REQUEST_MSG: msgID=90318.1, msg={
+	require_purpose=<xpc_null>
+	service="kTCCServiceListenEvent"
+	function="TCCAccessRequest"
+	preflight=true
+	target_token={NULL}
+	TCCD_MSG_ID="90318.1"
+	background_session=false
+}
+2026-12-31 03:13:03.487277+0000 0x2f94c    Info        0x73a11              150    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:03.487487+0000 0x2f94c    Info        0x73a11              150    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:03.487503+0000 0x2f94c    Default     0x73a11              150    0    tccd: [com.apple.TCC:access] AUTHREQ_CTX: msgID=90318.1, function=<private>, service=kTCCServiceListenEvent, preflight=yes, query=1, client_dict=(null), daemon_dict=<private>
+2026-12-31 03:13:03.487520+0000 0x2f94c    Default     0x73a11              150    0    tccd: [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=90318.1, attribution={responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Conten
+2026-12-31 03:13:03.489259+0000 0x2f94c    Default     0x73a11              150    0    tccd: [com.apple.TCC:access] AUTHREQ_SUBJECT: msgID=90318.1, subject=com.omoio.desktop,
+2026-12-31 03:13:03.491158+0000 0x2f94c    Default     0x73a11              150    0    tccd: [com.apple.TCC:access] AUTHREQ_RESULT: msgID=90318.1, authValue=0, authReason=4, authVersion=1, desired_auth=0, error=(null),
+2026-12-31 03:13:03.491358+0000 0x2f94c    Default     0x73a11              150    0    tccd: [com.apple.TCC:access] REPLY: (0) function=TCCAccessRequest, msgID=90318.1
+2026-12-31 03:13:03.491438+0000 0x30422    Info        0x73a11              90318  0    Dolphin: (TCC) [com.apple.TCC:access] RECV: synchronous reply <dictionary: 0x6000014ec2d0> { count = 6, transaction: 0, voucher = 0x0, contents =
+	"prompt_type" => <uint64: 0x48bd28bde1edf7e9>: 1
+	"do_not_cache" => <bool: 0x7ff8493c1990>: true
+	"auth_value" => <uint64: 0x48bd28bde1ede7e9>: 0
+	"result" => <bool: 0x7ff8493c19b0>: false
+	"auth_version" => <uint64: 0x48bd28bde1edf7e9>: 1
+	"auth_reason" => <uint64: 0x48bd28bde1eda7e9>: 4
+}
+2026-12-31 03:13:03.491474+0000 0x30422    Default     0x73a11              90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e82d0] invalidated after the last release of the connection object
+2026-12-31 03:13:03.491615+0000 0x2f94c    Default     0x0                  150    0    tccd: (libxpc.dylib) [com.apple.xpc:connection] [0x7ff1292a50f0] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:03.492125+0000 0x30422    Default     0x0                  90318  7    Dolphin: (SkyLight) [com.apple.SkyLight:default] server port 0x00002517, session port 0x00002517
+2026-12-31 03:13:03.492359+0000 0x24767    Info        0x737cb              155    0    WindowServer: (TCC) [com.apple.TCC:access] SEND: 0/7 synchronous to com.apple.tccd.system: request: msgID=155.574, function=TCCAccessRequest, service=kTCCServiceListenEvent, target_token={pid:90318, auid:501, eui
+2026-12-31 03:13:03.492586+0000 0x300fa    Info        0x737cb              150    0    tccd: [com.apple.TCC:access] REQUEST_MSG: msgID=155.574, msg={
+	require_purpose=<xpc_null>
+	service="kTCCServiceListenEvent"
+	function="TCCAccessRequest"
+	preflight=true
+	target_token={pid:90318, auid:501, euid:501}
+	TCCD_MSG_ID="155.574"
+	background_session=false
+}
+2026-12-31 03:13:03.492946+0000 0x300fa    Info        0x737cb              150    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:03.493284+0000 0x300fa    Info        0x737cb              150    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:03.493321+0000 0x300fa    Default     0x737cb              150    0    tccd: [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=155.574, attribution={responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Conten
+2026-12-31 03:13:03.493341+0000 0x300fa    Default     0x737cb              150    0    tccd: [com.apple.TCC:access] requestor: TCCDProcess: identifier=com.apple.WindowServer, pid=155, auid=88, euid=88, binary_path=/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServe
+2026-12-31 03:13:03.497166+0000 0x2b6      Info        0x737cc              155    0    WindowServer: (TCC) [com.apple.TCC:access] SEND: 0/7 synchronous to com.apple.tccd.system: request: msgID=155.575, function=TCCAccessRequest, service=kTCCServiceListenEvent, target_token={pid:90318, auid:501, eui
+2026-12-31 03:13:03.497392+0000 0x2f94c    Info        0x737cc              150    0    tccd: [com.apple.TCC:access] REQUEST_MSG: msgID=155.575, msg={
+	require_purpose=<xpc_null>
+	service="kTCCServiceListenEvent"
+	function="TCCAccessRequest"
+	preflight=true
+	target_token={pid:90318, auid:501, euid:501}
+	TCCD_MSG_ID="155.575"
+	background_session=false
+}
+2026-12-31 03:13:03.497791+0000 0x2f94c    Info        0x737cc              150    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:03.498149+0000 0x2f94c    Info        0x737cc              150    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:03.498187+0000 0x2f94c    Default     0x737cc              150    0    tccd: [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=155.575, attribution={responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Conten
+2026-12-31 03:13:03.498215+0000 0x2f94c    Default     0x737cc              150    0    tccd: [com.apple.TCC:access] requestor: TCCDProcess: identifier=com.apple.WindowServer, pid=155, auid=88, euid=88, binary_path=/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServe
+2026-12-31 03:13:03.503057+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e0000] activating connection: mach=true listener=false peer=false name=com.apple.coreservices.launchservicesd
+2026-12-31 03:13:03.503366+0000 0x300d8    Default     0x0                  124    0    launchservicesd: (libxpc.dylib) [com.apple.xpc:connection] [0x7f90b5a31420] activating connection: mach=false listener=false peer=true name=com.apple.coreservices.launchservicesd.peer[90318].0x7f90b5a31420
+2026-12-31 03:13:03.503501+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas] Registering for notification <private> on default queue, to re-boostrap client connection.
+2026-12-31 03:13:03.506644+0000 0x2b6      Default     0x0                  155    7    WindowServer: (SkyLight) [com.apple.SkyLight:default] [ ConnectionDebug ] New conn 0x3ac8b, PID 90318 in session 257 on console
+2026-12-31 03:13:03.506951+0000 0x30422    Default     0x0                  90318  7    Dolphin: (SkyLight) [com.apple.SkyLight:default] New connection 0x3ac8b main
+2026-12-31 03:13:03.507008+0000 0x30428    Info        0x0                  90318  0    Dolphin: (SkyLight) [com.apple.SkyLight:processes] 0[outside of RPC]: First connection id 240779 mapped to ctx = 0x6000005ef180
+2026-12-31 03:13:03.507282+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Appearance] Current system appearance, (HLTB: 1), (SLS: 0)
+2026-12-31 03:13:03.507459+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Appearance] Current system appearance, (HLTB: 1), (SLS: 0)
+2026-12-31 03:13:03.508228+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AXInterfaceIncreaseContrastStatusDidChange object: kCFNotificationAnyObject token: 400000003 pid: 90318
+2026-12-31 03:13:03.508344+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Appearance] Post-registration system appearance: (HLTB: 1)
+2026-12-31 03:13:03.508344+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: kDictationIMNotificationUseOnlyOfflineDictationChanged object: kCFNotificationAnyObject token: 500000004 pid: 90318
+2026-12-31 03:13:03.508437+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.universalaccess.VoiceOverSettingsDidChange object: kCFNotificationAnyObject token: 600000005 pid: 90318
+2026-12-31 03:13:03.508479+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AXInterfaceClassicInvertColorStatusDidChange object: kCFNotificationAnyObject token: 700000006 pid: 90318
+2026-12-31 03:13:03.508533+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AXInterfaceDifferentiateWithoutColorStatusDidChange object: kCFNotificationAnyObject token: 800000007 pid: 90318
+2026-12-31 03:13:03.508596+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AXInterfaceShowWindowTitlebarIconsStatusDidChangeNotification object: kCFNotificationAnyObject token: 900000008 pid: 90318
+2026-12-31 03:13:03.508664+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AXInterfaceReduceTransparencyStatusDidChange object: kCFNotificationAnyObject token: a00000009 pid: 90318
+2026-12-31 03:13:03.508731+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AXInterfaceReduceMotionStatusDidChange object: kCFNotificationAnyObject token: b0000000a pid: 90318
+2026-12-31 03:13:03.508754+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014ec2d0] activating connection: mach=true listener=false peer=false name=com.apple.pasteboard.1
+2026-12-31 03:13:03.508796+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.universalaccess.screenPolarityDidChange object: kCFNotificationAnyObject token: c0000000b pid: 90318
+2026-12-31 03:13:03.508901+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.universalaccess.screenGrayscaleDidChange object: kCFNotificationAnyObject token: d0000000c pid: 90318
+2026-12-31 03:13:03.508983+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AXInterfaceShowToolbarButtonShapesStatusDidChangeNotification object: kCFNotificationAnyObject token: e0000000d pid: 90318
+2026-12-31 03:13:03.509025+0000 0x2f951    Default     0x0                  374    0    pboard: (libxpc.dylib) [com.apple.xpc:connection] [0x7f816510df50] activating connection: mach=false listener=false peer=true name=com.apple.pasteboard.1.peer[90318].0x7f816510df50
+2026-12-31 03:13:03.509102+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: ApplePrivateInterfaceThemeChangedNotification object: kCFNotificationAnyObject token: f0000000e pid: 90318
+2026-12-31 03:13:03.510064+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: __NSFakeMemoryPressureNotification object: kCFNotificationAnyObject token: 100000000f pid: 90318
+2026-12-31 03:13:03.510191+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleTextInputMenuExtraDidLoadNotification object: kCFNotificationAnyObject token: 1100000010 pid: 90318
+2026-12-31 03:13:03.510315+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleKeyboardPreferencesSelectedItemsChangedNotification object: kCFNotificationAnyObject token: 1200000011 pid: 90318
+2026-12-31 03:13:03.510425+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.Carbon.TISNotifyEnabledKeyboardInputSourcesChanged object: kCFNotificationAnyObject token: 130000001a pid: 90318
+2026-12-31 03:13:03.510502+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleLanguagePreferencesChangedNotification object: kCFNotificationAnyObject token: 1400000019 pid: 90318
+2026-12-31 03:13:03.510599+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.Carbon.TISNotifyHandwritingInputSourceChanged object: kCFNotificationAnyObject token: 1500000018 pid: 90318
+2026-12-31 03:13:03.510678+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.Carbon.TISNotifyIronwoodAutoEnableChanged object: kCFNotificationAnyObject token: 1600000017 pid: 90318
+2026-12-31 03:13:03.510743+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleInstalledInputSourcesChangedNotification object: kCFNotificationAnyObject token: 1700000016 pid: 90318
+2026-12-31 03:13:03.510832+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleEnabledInputSourcesChangedNotification object: kCFNotificationAnyObject token: 1800000015 pid: 90318
+2026-12-31 03:13:03.510922+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleSelectedInputSourcesChangedNotification object: kCFNotificationAnyObject token: 1900000014 pid: 90318
+2026-12-31 03:13:03.511033+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.Carbon.TISNotifyEnabledHandwritingLanguagesChanged object: kCFNotificationAnyObject token: 1a00000013 pid: 90318
+2026-12-31 03:13:03.511074+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:entry] CopyData('DefaultAsciiKeyboardLayoutPasteboard' (<CFUUID 0x600002befbc0> 5D77417A-D116-4084-ADEE-236BC2EE9AC1) gen: -1 item: 1264739405 flavor: 'DefaultAsc
+2026-12-31 03:13:03.511082+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:cache] Rebuilding cache for 'DefaultAsciiKeyboardLayoutPasteboard' (<CFUUID 0x600002befbc0> 5D77417A-D116-4084-ADEE-236BC2EE9AC1)
+2026-12-31 03:13:03.511155+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.Carbon.TISNotifySelectedHandwritingLanguageChanged object: kCFNotificationAnyObject token: 1b00000012 pid: 90318
+2026-12-31 03:13:03.511236+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:exit] (not-in-cache) - result: -8 generation: 0 null data flags: 0
+2026-12-31 03:13:03.511263+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleRomanSwitchSettingChangedNotification object: kCFNotificationAnyObject token: 1c00000023 pid: 90318
+2026-12-31 03:13:03.511268+0000 0x30422    Activity    0x73a12              90318  0    Dolphin: (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-31 03:13:03.511376+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleKeyboardPreferencesFnKeySettingChangedNotification object: kCFNotificationAnyObject token: 1d00000022 pid: 90318
+2026-12-31 03:13:03.511679+0000 0x30422    Activity    0x73a13              90318  0    Dolphin: (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-31 03:13:03.512984+0000 0x30422    Activity    0x73a14              90318  0    Dolphin: (libsystem_info.dylib) Membership API: translate identifier
+2026-12-31 03:13:03.513375+0000 0x2d9b3    Info        0x73a14              122    0    opendirectoryd: [com.apple.opendirectoryd:session] UID: 501, EUID: 501, GID: 20, EGID: 20, PID: 90318, PROC: Dolphin RPC: mbr_identifier_translate, Module: SystemCache, Type: <private>, Value: <private>, Requesti
+2026-12-31 03:13:03.514519+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:entry] CopyData('AppleIntlFileCacheModificationDatePasteboard' (<CFUUID 0x600002bfab20> 96DAABB2-8676-42FE-AD92-74AC5A221F47) gen: -1 item: 1 flavor: '-32766 1768
+2026-12-31 03:13:03.514529+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:cache] Rebuilding cache for 'AppleIntlFileCacheModificationDatePasteboard' (<CFUUID 0x600002bfab20> 96DAABB2-8676-42FE-AD92-74AC5A221F47)
+2026-12-31 03:13:03.514780+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:general] Will request data from daemon
+2026-12-31 03:13:03.515799+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f99901079d0] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-31 03:13:03.516197+0000 0x300e5    Default     0x0                  380    0    lsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fb8d905da90] activating connection: mach=false listener=false peer=true name=com.apple.lsd.mapdb.peer[90318].0x7fb8d905da90
+2026-12-31 03:13:03.516975+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:db] LaunchServices database schema version: 6291460
+2026-12-31 03:13:03.517756+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:exit] (not-in-cache) - result: 0 generation: 5 data (310 bytes) flags: 0
+2026-12-31 03:13:03.517795+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:entry] CopyData('AppleIntlFileCacheModificationDatePasteboard' (<CFUUID 0x600002bfab20> 96DAABB2-8676-42FE-AD92-74AC5A221F47) gen: -1 item: 1 flavor: '-32765 1802
+2026-12-31 03:13:03.517802+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:general] Will request data from daemon
+2026-12-31 03:13:03.518118+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:exit] (not-in-cache) - result: 0 generation: 5 data (306 bytes) flags: 0
+2026-12-31 03:13:03.518138+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:entry] CopyData('AppleIntlFileCacheModificationDatePasteboard' (<CFUUID 0x600002bfab20> 96DAABB2-8676-42FE-AD92-74AC5A221F47) gen: -1 item: 1 flavor: '-32764 1802
+2026-12-31 03:13:03.518142+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:general] Will request data from daemon
+2026-12-31 03:13:03.518390+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:exit] (not-in-cache) - result: 0 generation: 5 data (281 bytes) flags: 0
+2026-12-31 03:13:03.518408+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:entry] CopyData('AppleIntlFileCacheModificationDatePasteboard' (<CFUUID 0x600002bfab20> 96DAABB2-8676-42FE-AD92-74AC5A221F47) gen: -1 item: 1 flavor: '-32763 1802
+2026-12-31 03:13:03.518412+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:general] Will request data from daemon
+2026-12-31 03:13:03.518674+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:exit] (not-in-cache) - result: 0 generation: 5 data (281 bytes) flags: 0
+2026-12-31 03:13:03.518693+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:entry] CopyData('AppleIntlFileCacheModificationDatePasteboard' (<CFUUID 0x600002bfab20> 96DAABB2-8676-42FE-AD92-74AC5A221F47) gen: -1 item: 1 flavor: '-32765 1768
+2026-12-31 03:13:03.518697+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:general] Will request data from daemon
+2026-12-31 03:13:03.518973+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:exit] (not-in-cache) - result: 0 generation: 5 data (303 bytes) flags: 0
+2026-12-31 03:13:03.518988+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:entry] CopyData('AppleIntlFileCacheModificationDatePasteboard' (<CFUUID 0x600002bfab20> 96DAABB2-8676-42FE-AD92-74AC5A221F47) gen: -1 item: 1 flavor: '-32763 1768
+2026-12-31 03:13:03.518991+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:general] Will request data from daemon
+2026-12-31 03:13:03.519227+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:exit] (not-in-cache) - result: 0 generation: 5 data (281 bytes) flags: 0
+2026-12-31 03:13:03.546404+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:AutomaticTermination] void _NSDisableAutomaticTerminationAndLog(NSString *) No windows open yet
+2026-12-31 03:13:03.546715+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleAppSleepPreferencesChangedNotification object: kCFNotificationAnyObject token: 1e00000021 pid: 90318
+2026-12-31 03:13:03.546845+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014ec3c0] activating connection: mach=true listener=false peer=false name=com.apple.analyticsd
+2026-12-31 03:13:03.547415+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreAnalytics) [com.apple.CoreAnalytics:client] Daemon status changed from 0 to 1
+2026-12-31 03:13:03.547939+0000 0x2fcc2    Default     0x0                  190    0    analyticsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fa11e757c80] activating connection: mach=false listener=false peer=true name=com.apple.analyticsd.peer[90318].0x7fa11e757c80
+2026-12-31 03:13:03.548437+0000 0x30428    Default     0x0                  90318  0    Dolphin: (CoreAnalytics) [com.apple.CoreAnalytics:client] Received configuration update from daemon (initial)
+2026-12-31 03:13:03.548539+0000 0x30422    Info        0x0                  90318  0    Dolphin: (HIServices) [com.apple.hiservices:processmgr] Checking in with CAS, pid=90318
+2026-12-31 03:13:03.548726+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas] LSApplicationCheckIn(), app being registered is:"/Users/runner/Library/Application Support/Omoio/dolphin/app/Dolphin.app/Contents/MacOS/Dolphin"
+2026-12-31 03:13:03.550024+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas]  { "ApplicationType"="Foreground", , "CFBundleDevelopmentRegion"="English", , "CFBundleDocumentTypes"=( { "CFBundleTypeExtensions"=( "bin", "ciso", "dol", 
+2026-12-31 03:13:03.550121+0000 0x30422    Default     0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.processmanager:front-35286506] CHECKIN: pid=90318
+2026-12-31 03:13:03.550421+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] applicationCheckIn("LSSession:id=100002 @ 0x7f90b580bac0 Apps:42 " client=90318 msg=<private>
+2026-12-31 03:13:03.561995+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] CopyAndUpdatePendingApplication(token=auditToken{ uid=501 euid=501 gid=20 egid=20 auditSessionID=100002 pid=90318}  in session="LSSession:id=100002 @ 0x7f90b580bac0
+2026-12-31 03:13:03.562059+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] copying app in session="LSSession:id=100002 @ 0x7f90b580bac0 Apps:42 " by pid or parent pid, pid=90318.
+2026-12-31 03:13:03.562267+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] Setting st_dev/st_ino for app App:"Dolphin" asn:0x0-55055 pid:90318 refs=1 @ 0x7f90b5948490 path <private> to 16777225-12888274799
+2026-12-31 03:13:03.562315+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] Setting st_dev/st_ino for app App:"Dolphin" asn:0x0-55055 pid:90318 refs=1 @ 0x7f90b5948490 path <private> to 16777225-12888274693
+2026-12-31 03:13:03.563410+0000 0x300d7    Info        0x0                  124    0    launchservicesd: (RunningBoardServices) [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "foregroundApp:90318" ID:(null) target:90318>
+2026-12-31 03:13:03.563716+0000 0x2f6df    Default     0x0                  124    2    launchservicesd: [com.apple.launchservices:cas] CHECKIN:0x0-0x55055 90318 org.dolphin-emu.dolphin
+2026-12-31 03:13:03.564015+0000 0x30422    Default     0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.processmanager:front-35286506] CHECKEDIN: pid=90318 asn=0x0-0x55055 foreground=1
+2026-12-31 03:13:03.564114+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas] Setting processControlState to default PROC_SETPC_SUSPEND because application does not have LSProcessControlValue key
+2026-12-31 03:13:03.564119+0000 0x300ca    Default     0x739d0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:general] Launchd didn't have information for pid 90318, reason: Error Domain=NSPOSIXErrorDomain Code=113 "Unknown error: 113"
+2026-12-31 03:13:03.564140+0000 0x300ca    Default     0x739d0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] _resolveProcessWithIdentifier pid 90318 euid 501 auid 501
+2026-12-31 03:13:03.564141+0000 0x300ca    Default     0x739d0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] Unable to obtain process properties from launchd for pid=90318
+2026-12-31 03:13:03.564179+0000 0x300ca    Default     0x739d0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] Resolved pid 90318 to [anon<Dolphin>(501):90318]
+2026-12-31 03:13:03.564259+0000 0x300ca    Default     0x739d0              154    0    runningboardd: (RunningBoardServices) [com.apple.runningboard:general] Full encoding handle <private>, with data 55919897000160ce, and pid 90318
+2026-12-31 03:13:03.564400+0000 0x300ca    Default     0x739d0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] is not RunningBoard jetsam managed.
+2026-12-31 03:13:03.564408+0000 0x300ca    Default     0x739d0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] This process will not be managed.
+2026-12-31 03:13:03.564410+0000 0x300ca    Default     0x739d0              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Now tracking process: [anon<Dolphin>(501):90318]
+2026-12-31 03:13:03.564589+0000 0x300ca    Error       0x739d0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] Kernel call to get coalition roles for PID 90318, resource coalition id: 1824, jetsam coalition id: 1825, failed: ret -1, errno 2.
+2026-12-31 03:13:03.564782+0000 0x300ca    Default     0x739d0              154    0    runningboardd: (AppServerSupport) [com.apple.libxpc.OSLaunchdJob:all] copyJobWithPid:90318 failed with error 113: Could not find specified service
+2026-12-31 03:13:03.564877+0000 0x300ca    Default     0x739d0              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Acquiring assertion targeting [anon<Dolphin>(501):90318] from originator [osservice<com.apple.coreservices.launchservicesd>:124] with description <RBSAss
+	<RBSDomainAttribute| domain:"com.apple.launchservicesd" name:"RoleUserInteractiveNonFocal" sourceEnvironment:"(null)">
+	]>
+2026-12-31 03:13:03.564954+0000 0x300ca    Default     0x739d0              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Assertion 154-124-984 (target:[anon<Dolphin>(501):90318]) will be created as active
+2026-12-31 03:13:03.565217+0000 0x300d7    Info        0x0                  124    0    launchservicesd: (RunningBoardServices) [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "foregroundApp:90318" ID:(null) target:90318>
+2026-12-31 03:13:03.565495+0000 0x2ed37    Default     0x739d2              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Acquiring assertion targeting [anon<Dolphin>(501):90318] from originator [osservice<com.apple.coreservices.launchservicesd>:124] with description <RBSAss
+	<RBSDomainAttribute| domain:"com.apple.launchservicesd" name:"RoleUserInteractiveNonFocal" sourceEnvironment:"(null)">
+	]>
+2026-12-31 03:13:03.565561+0000 0x2ed37    Default     0x739d2              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Assertion 154-124-985 (target:[anon<Dolphin>(501):90318]) will be created as active
+2026-12-31 03:13:03.565622+0000 0x300c9    Info        0x739d0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:assertion] Finished acquiring assertion 154-124-984 (target:[anon<Dolphin>(501):90318])
+2026-12-31 03:13:03.565631+0000 0x300c9    Default     0x739d0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 03:13:03.565631+0000 0x300c9    Default     0x739d0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 03:13:03.565715+0000 0x300c9    Default     0x739d0              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] [anon<Dolphin>(501):90318] Set darwin role to: UserInteractiveNonFocal
+2026-12-31 03:13:03.565716+0000 0x300c9    Default     0x739d0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring GPU update because this process is not GPU managed
+2026-12-31 03:13:03.565717+0000 0x300c9    Info        0x739d0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring CPU limits because this process is not CPU limit managed
+2026-12-31 03:13:03.565717+0000 0x300c9    Default     0x739d0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 03:13:03.565936+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f9990110bf0] activating connection: mach=true listener=false peer=false name=com.apple.lsd.modifydb
+2026-12-31 03:13:03.566156+0000 0x302bd    Info        0x739d2              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:assertion] Finished acquiring assertion 154-124-985 (target:[anon<Dolphin>(501):90318])
+2026-12-31 03:13:03.566457+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f999010a2c0] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-12-31 03:13:03.566462+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f999010a2c0] Channel could not return listener port.
+2026-12-31 03:13:03.566755+0000 0x300e5    Default     0x0                  380    0    lsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fb8d9244f40] activating connection: mach=false listener=false peer=true name=com.apple.lsd.modifydb.peer[90318].0x7fb8d9244f40
+2026-12-31 03:13:03.566977+0000 0x300e5    Default     0x0                  380    2    lsd: (LaunchServices) [com.apple.launchservices:default] pid 90318 registering self
+2026-12-31 03:13:03.567706+0000 0x300ca    Default     0x739d4              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Invalidating assertion 154-124-984 (target:[anon<Dolphin>(501):90318]) from originator [osservice<com.apple.coreservices.launchservicesd>:124]
+2026-12-31 03:13:03.568015+0000 0x30422    Default     0x0                  90318  0    Dolphin: (HIServices) [com.apple.processmanager:front-35286506] FRONTLOGGING: version 1
+2026-12-31 03:13:03.568016+0000 0x30422    Default     0x0                  90318  0    Dolphin: (HIServices) [com.apple.processmanager:front-35286506] Registered, pid=90318 ASN=0x0,0x55055
+2026-12-31 03:13:03.568055+0000 0x30428    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f999020ac10] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0x7f999010a2c0.peer[124].0x7f999020ac10
+2026-12-31 03:13:03.568217+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreAnalytics) [com.apple.CoreAnalytics:client] Dropping "com.apple.security.LegacyAPICounts" as it isn't used in any transform (not in the config or budgeted?)
+2026-12-31 03:13:03.569090+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] Setting IsConnectedToWindowServer for app App:"Dolphin" asn:0x0-55055 pid:90318 refs=5 @ 0x7f90b5948490 to true
+2026-12-31 03:13:03.569475+0000 0x30422    Info        0x0                  90318  0    Dolphin: (HIServices) [com.apple.hiservices:processmgr] _RegisterApplication( pid 90318 => 0x0,0x55055) type=foreground
+2026-12-31 03:13:03.569501+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f999010a2c0] Channel could not return listener port.
+2026-12-31 03:13:03.570258+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas] CFArrayRef _LSCopyLaunchModifiers(LSSessionID, LSASNRef _Nonnull), result for psn [ kLSCurrentApp ASN, 0x0,0x2]  is 0 items.
+2026-12-31 03:13:03.570301+0000 0x30422    Default     0x0                  90318  0    Dolphin: (HIServices) [com.apple.processmanager:front-35286506] BringForward: pid=90318 asn=0x0-0x55055 bringForward=0 foreground=1 uiElement=0 launchedByLS=0 modifiersCount=0 allDisabled=0
+2026-12-31 03:13:03.570807+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleInterfaceMenuBarHidingChangedNotification object: kCFNotificationAnyObject token: 1f00000020 pid: 90318
+2026-12-31 03:13:03.571051+0000 0x30427    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas] information in shared memory for 0x0-0x55055 with seed 517 was still valid, so using cached info { "ApplicationType"="Foreground", , "BundleIdentifierLower
+2026-12-31 03:13:03.571807+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.universalaccess.VoiceOverSettingsDidChange object: kCFNotificationAnyObject token: 200000001f pid: 90318
+2026-12-31 03:13:03.571939+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: UniversalAccessDomainAssistiveControlSettingsDidChangeNotification object: kCFNotificationAnyObject token: 210000001e pid: 90318
+2026-12-31 03:13:03.572061+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: UADomainKeyboardAccessSettingsDidChangeNotification object: kCFNotificationAnyObject token: 220000001d pid: 90318
+2026-12-31 03:13:03.572186+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleNoRedisplayAppearancePreferenceChanged object: kCFNotificationAnyObject token: 230000001c pid: 90318
+2026-12-31 03:13:03.572286+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleNoRedisplayAppearancePreferenceChanged object: kCFNotificationAnyObject token: 240000001b pid: 90318
+2026-12-31 03:13:03.572365+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.AppleSpacesSwitchOnActivate object: kCFNotificationAnyObject token: 250000002c pid: 90318
+2026-12-31 03:13:03.572498+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleKeyboardPreferencesFnKeySettingChangedNotification object: kCFNotificationAnyObject token: 260000002b pid: 90318
+2026-12-31 03:13:03.575327+0000 0x30428    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:default] Unable to load Info.plist exceptions (eGPUOverrides)
+2026-12-31 03:13:03.575329+0000 0x30428    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:default] Unable to load Info.plist exceptions (gameModeOverrides)
+2026-12-31 03:13:03.575329+0000 0x30428    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:default] Unable to load Info.plist exceptions (identifiedGameOverrides)
+2026-12-31 03:13:03.575330+0000 0x30428    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:default] Unable to load Info.plist exceptions (SystemHiddenPreferred)
+2026-12-31 03:13:03.578641+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f999010a2c0] Channel could not return listener port.
+2026-12-31 03:13:03.579027+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas] Removing cached information for app [ 0x0-0x55055]  "Dolphin", as its seed is different from that in shared memory ( 517 vs 519)
+2026-12-31 03:13:03.579679+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: NSEventResetDefaults object: com.apple.AppKit.NSEventResetDefaults token: 270000002a pid: 90318
+2026-12-31 03:13:03.579798+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.AppleMultitouchTrackpadDomainDidChangeNotification object: kCFNotificationAnyObject token: 2800000029 pid: 90318
+2026-12-31 03:13:03.579922+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleEnableSwipeNavigateWithScrollsDidChangeNotification object: kCFNotificationAnyObject token: 2900000028 pid: 90318
+2026-12-31 03:13:03.580035+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleEnableMouseSwipeNavigateWithScrollsDidChangeNotification object: kCFNotificationAnyObject token: 2a00000027 pid: 90318
+2026-12-31 03:13:03.580107+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.xctest.FakeForceTouchDevice object: org.dolphin-emu.dolphin token: 2b00000026 pid: 90318
+2026-12-31 03:13:03.588156+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f999010a2c0] Channel could not return listener port.
+2026-12-31 03:13:03.591061+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.Siri.SiriDidAppear object: kCFNotificationAnyObject token: 2c00000025 pid: 90318
+2026-12-31 03:13:03.591195+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.Siri.SiriDidDisappear object: kCFNotificationAnyObject token: 2d00000024 pid: 90318
+2026-12-31 03:13:03.591267+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.enableHDR object: kCFNotificationAnyObject token: 2e00000035 pid: 90318
+2026-12-31 03:13:03.591400+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.disableHDR object: kCFNotificationAnyObject token: 2f00000034 pid: 90318
+2026-12-31 03:13:03.591518+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: UAPMenuFontSizeDidChangeNotification object: kCFNotificationAnyObject token: 3000000033 pid: 90318
+2026-12-31 03:13:03.591763+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleAquaAntiAliasingChanged object: kCFNotificationAnyObject token: 3100000032 pid: 90318
+2026-12-31 03:13:03.592093+0000 0x30422    Info        0x0                  90318  0    Dolphin: (HIServices) [com.apple.hiservices:processmgr] TransformProcessType(0x0,0x2 => 1 wasFront=0 pickNew=0)
+2026-12-31 03:13:03.598357+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.userkeyequivalentsdidchange object: kCFNotificationAnyObject token: 3200000031 pid: 90318
+2026-12-31 03:13:03.605763+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:nameddata] getCSNamedDataConnection_block_invoke NAMEDDATA: Creating connection object.
+2026-12-31 03:13:03.605854+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f9990127a60] activating connection: mach=false listener=false peer=false name=com.apple.carboncore.csnameddata
+2026-12-31 03:13:03.609683+0000 0x300f0    Info        0x0                  382    0    csnameddatad: [com.apple.CarbonCore:nameddata] -[ServiceDelegate listener:shouldAcceptNewConnection:] NAMEDDATA: Incoming read/write connection <NSXPCConnection: 0x7fd697105360> connection from pid 90318 on anony
+2026-12-31 03:13:03.609697+0000 0x300f0    Default     0x0                  382    0    csnameddatad: (libxpc.dylib) [com.apple.xpc:connection] [0x7fd6971059d0] activating connection: mach=false listener=false peer=true name=com.apple.carboncore.csnameddata.peer[90318].0x7fd6971059d0
+2026-12-31 03:13:03.610014+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:nameddata] _CSGetNamedData _CSGetNamedData(/System/Library/Colors/System.clr/System.clr, err=0 data=0x10eba5000/14131
+2026-12-31 03:13:03.613263+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:nameddata] _CSReleaseNamedData _CSReleaseNamedData(/System/Library/Colors/System.clr/System.clr, data=0x10eba5000/14131
+2026-12-31 03:13:03.614539+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000017fdb00] activating connection: mach=true listener=false peer=false name=com.apple.fonts
+2026-12-31 03:13:03.614982+0000 0x2addf    Default     0x0                  428    0    fontd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fbf3a84d700] activating connection: mach=false listener=false peer=true name=com.apple.fonts.peer[90318].0x7fbf3a84d700
+2026-12-31 03:13:03.674166+0000 0x300e5    Default     0x0                  380    2    lsd: (LaunchServices) [com.apple.launchservices:default] pid 90318 setting handler for scheme discord-455712169795780630 to <private> v (null): 0
+2026-12-31 03:13:03.674526+0000 0x30427    Default     0x0                  90318  2    Dolphin: (LaunchServices) [com.apple.launchservices:db] NotifyToken::RegisterDispatch(user.uid.501.com.apple.LaunchServices.database) fired for session key <private>
+2026-12-31 03:13:03.675711+0000 0x30422    Default     0x0                  90318  2    Dolphin: (LaunchServices) [com.apple.launchservices:needs-reg] bundle 0xb20 being forced to re-register
+2026-12-31 03:13:03.675809+0000 0x30422    Activity    0x73a15              90318  0    Dolphin: (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-31 03:13:03.676607+0000 0x30422    Default     0x0                  90318  2    Dolphin: (LaunchServices) [com.apple.launchservices:needs-reg] bundle 0xb20 being forced to re-register
+2026-12-31 03:13:03.676924+0000 0x30422    Activity    0x73a16              90318  0    Dolphin: (CoreServicesInternal) CFURLCreateBookmarkData
+2026-12-31 03:13:03.676940+0000 0x30422    Info        0x73a16              90318  0    Dolphin: (CoreServicesInternal) [com.apple.FileURL:bookmark] ShouldForceRevocable: false, not a Mac Catalyst app
+2026-12-31 03:13:03.682467+0000 0x30422    Activity    0x73a17              90318  0    Dolphin: (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-31 03:13:03.735912+0000 0x300e5    Default     0x0                  380    2    lsd: (LaunchServices) [com.apple.launchservices:default] registered <private> (status 0, old id 0xb20) as unit 0xb28 on behalf of pid 90318
+2026-12-31 03:13:03.736080+0000 0x30422    Error       0x0                  90318  2    Dolphin: (LaunchServices) [com.apple.launchservices:registration] Failed to get unit 2856 from store <private>
+2026-12-31 03:13:03.927308+0000 0x30422    Activity    0x73a18              90318  0    Dolphin: (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-31 03:13:03.927690+0000 0x30422    Activity    0x73a19              90318  0    Dolphin: (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-31 03:13:03.930903+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Appearance] NSApp cache appearance:
+-NSRequiresAquaSystemAppearance: 0
+-appearance: (null)
+-effectiveAppearance: <NSCompositeAppearance: 0x6000019e8240
+ (
+    "<NSAquaAppearance: 0x6000019e83f0>",
+    "<NSSystemAppearance: 0x6000019e8120>"
+)>
+2026-12-31 03:13:03.943046+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f998f78b550] activating connection: mach=true listener=false peer=false name=com.apple.windowmanager.server
+2026-12-31 03:13:03.944054+0000 0x300ce    Default     0x0                  367    0    WindowManager: [com.apple.windowmanagement:xpcconnection] Connection activated | (90318) Dolphin
+2026-12-31 03:13:03.944085+0000 0x300ce    Default     0x0                  367    0    WindowManager: (libxpc.dylib) [com.apple.xpc:connection] [0x7f80cd214df0] activating connection: mach=false listener=false peer=true name=com.apple.windowmanager.server.peer[90318].0x7f80cd214df0
+2026-12-31 03:13:03.953510+0000 0x30422    Info        0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] context (0 -> 328471b) for window 85
+2026-12-31 03:13:03.954622+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f999022c670] activating connection: mach=true listener=false peer=false name=com.apple.appkit.restoration_storage
+2026-12-31 03:13:03.955199+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: NSPersistentUIBitmapEncryptionKeyDidChange object: kCFNotificationAnyObject token: 3300000030 pid: 90318
+2026-12-31 03:13:03.955282+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.nsquiet_safe_quit_give_reason object: org.dolphin-emu.dolphin token: 340000002f pid: 90318
+2026-12-31 03:13:03.959713+0000 0x300dd    Default     0x0                  372    0    talagentd: (AppKit) [com.apple.AppKit:StateRestoration] -[_NSPersistentUIStorageServiceListener _addActiveConnection:forURL:] url=<private> connection=<NSXPCConnection: 0x7fe2d1712020> connection from pid 90318 o
+2026-12-31 03:13:03.959764+0000 0x300dd    Default     0x0                  372    0    talagentd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fe2d172b150] activating connection: mach=false listener=false peer=true name=com.apple.appkit.restoration_storage.peer[90318].0x7fe2d172b150
+2026-12-31 03:13:03.962142+0000 0x30430    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e1a40] activating connection: mach=true listener=false peer=false name=com.apple.dock.fullscreen
+2026-12-31 03:13:03.962480+0000 0x84b      Default     0x0                  373    0    Dock: (libxpc.dylib) [com.apple.xpc:connection] [0x7f7e7d227e60] activating connection: mach=false listener=false peer=true name=com.apple.dock.fullscreen.peer[90318].0x7f7e7d227e60
+2026-12-31 03:13:03.964827+0000 0x300dd    Default     0x0                  372    0    talagentd: (AppKit) [com.apple.AppKit:StateRestoration] -[NSPersistentUIStorageService preserveStateDirectoryWithCompletionHandler:] self=0x7fe2d171f110 connection=<NSXPCConnection: 0x7fe2d1712020> connection fro
+2026-12-31 03:13:03.982401+0000 0x30422    Activity    0x73a1a              90318  0    Dolphin: (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-31 03:13:03.983205+0000 0x30422    Activity    0x73a1b              90318  0    Dolphin: (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-31 03:13:03.984199+0000 0x30422    Activity    0x73a1c              90318  0    Dolphin: (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-31 03:13:03.985876+0000 0x30422    Activity    0x73a1d              90318  0    Dolphin: (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-31 03:13:03.986797+0000 0x30422    Activity    0x73a1e              90318  0    Dolphin: (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-31 03:13:03.987348+0000 0x30422    Activity    0x73a1f              90318  0    Dolphin: (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-31 03:13:04.018023+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleAquaScrollBarVariantChanged object: kCFNotificationAnyObject token: 350000002e pid: 90318
+2026-12-31 03:13:04.209529+0000 0x30422    Info        0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] context (0 -> 17964034) for window 86
+2026-12-31 03:13:04.216487+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.Carbon.TISNotifySelectedKeyboardInputSourceChanged object: kCFNotificationAnyObject token: 360000002d pid: 90318
+2026-12-31 03:13:04.216710+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] window <QNSWindow: 0x7f999009b700> windowNumber=86 finishing close
+2026-12-31 03:13:04.217022+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] order window: 86 op: 0 relative: 0 related: 0
+2026-12-31 03:13:04.361345+0000 0x30463    Default     0x0                  90318  1    Dolphin: (GameController) [com.apple.gamecontroller:Session] Creating global game controller session...
+2026-12-31 03:13:04.362141+0000 0x24767    Default     0x0                  155    0    WindowServer: (IOKit) [com.apple.iohid:default] Connection added: IOHIDEventSystemConnection uuid:5365F682-242B-472F-AC36-A97F9425A6FE pid:90318 process:Dolphin type:Monitor entitlements:0x0 caller:GameController
+2026-12-31 03:13:04.396234+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleShowScrollBarsSettingChanged object: kCFNotificationAnyObject token: 370000003f pid: 90318
+2026-12-31 03:13:04.396522+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleGestureScrollSettingChanged object: kCFNotificationAnyObject token: 380000003e pid: 90318
+2026-12-31 03:13:04.476549+0000 0x30422    Info        0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] context (0 -> ab5d5958) for window 87
+2026-12-31 03:13:04.495846+0000 0x30422    Info        0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] context (0 -> bbc059de) for window 88
+2026-12-31 03:13:04.501186+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.KeyboardUIModeDidChange object: kCFNotificationAnyObject token: 390000003d pid: 90318
+2026-12-31 03:13:04.501289+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: NSWindowForceInvalidateShadow object: kCFNotificationAnyObject token: 3a0000003c pid: 90318
+2026-12-31 03:13:04.501812+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] Window <QNSWindow: 0x7f99902a8500> windowNumber=88 ordered front from a non-active application and may order beneath the active application's windows.
+2026-12-31 03:13:04.501843+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] order window front conditionally: 88 related: 0
+2026-12-31 03:13:04.501860+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:AutomaticTermination] void _NSEnableAutomaticTerminationAndLog(NSString *) No windows open yet
+2026-12-31 03:13:04.502799+0000 0x30422    Info        0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Intelligence] starting collection observation
+2026-12-31 03:13:04.503130+0000 0x30430    Default     0x0                  90318  0    Dolphin: (UIIntelligenceSupport) [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-31 03:13:04.503194+0000 0x30430    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:session] [0x600000872670] Session created.
+2026-12-31 03:13:04.503213+0000 0x30430    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:session] [0x600000872670] Session created from connection [0x6000014e63a0]
+2026-12-31 03:13:04.503248+0000 0x30430    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e63a0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-31 03:13:04.503444+0000 0x30430    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:session] [0x600000872670] Session activated
+2026-12-31 03:13:04.511932+0000 0x30422    Default     0x0                  90318  0    Dolphin: (XCTTargetBootstrap) [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-31 03:13:04.512000+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.accessibility.api object: kCFNotificationAnyObject token: 3b0000003b pid: 90318
+2026-12-31 03:13:04.512288+0000 0x30422    Default     0x0                  90318  0    Dolphin: (XCTTargetBootstrap) [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-31 03:13:04.512656+0000 0x30422    Default     0x0                  90318  0    Dolphin: (XCTTargetBootstrap) [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-31 03:13:04.513025+0000 0x30422    Default     0x0                  90318  0    Dolphin: (XCTTargetBootstrap) [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-31 03:13:04.535790+0000 0x30422    Activity    0x73ac1              90318  0    Dolphin: (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-31 03:13:04.536947+0000 0x30422    Info        0x0                  90318  0    Dolphin: (GenerativeModels) [com.apple.GenerativeModels:availability] Current availability state: unavailable, use cases: com.apple.WritingTools, language: <any>, api: <private>
+2026-12-31 03:13:04.537029+0000 0x30422    Default     0x0                  90318  0    Dolphin: (GenerativeModels) [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.gms.availability.notification
+2026-12-31 03:13:04.537089+0000 0x30422    Default     0x0                  90318  0    Dolphin: (GenerativeModels) [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.os-eligibility-domain.change.greymatter
+2026-12-31 03:13:04.537122+0000 0x30422    Default     0x0                  90318  0    Dolphin: (GenerativeModels) [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.language.changed
+2026-12-31 03:13:04.537152+0000 0x30422    Default     0x0                  90318  0    Dolphin: (WritingToolsUI) [com.apple.WritingTools:Default] isAvailable value changed: featureEnabled = true, isMDMAllowed = true, gmAvailable (current) = false
+2026-12-31 03:13:04.539518+0000 0x2f6df    Default     0x0                  124    0    launchservicesd: [com.apple.processmanager:front-35286506] SETFRONT: pid=90318 asn=0x-0x55055 foreground=1 oldFrontPid=71604 oldFrontASN=0x-0x221238
+2026-12-31 03:13:04.539701+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] Moving App:"Dolphin" asn:0x0-55055 pid:90318 refs=7 @ 0x7f90b5948490 to front of visible list.
+2026-12-31 03:13:04.539756+0000 0x300d7    Info        0x0                  124    0    launchservicesd: (RunningBoardServices) [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "frontmost:90318" ID:(null) target:90318>
+2026-12-31 03:13:04.539874+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] Making App:"Dolphin" asn:0x0-55055 pid:90318 refs=8 @ 0x7f90b5948490 into menu bar owning process, oldOwner=App:"Omoio" asn:0x0-36036 pid:71604 refs=7 @ 0x7f90b4f31
+2026-12-31 03:13:04.540060+0000 0x302bd    Default     0x739d8              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Acquiring assertion targeting [anon<Dolphin>(501):90318] from originator [osservice<com.apple.coreservices.launchservicesd>:124] with description <RBSAss
+	<RBSDomainAttribute| domain:"com.apple.launchservicesd" name:"RoleUserInteractiveFocal" sourceEnvironment:"(null)">
+	]>
+2026-12-31 03:13:04.540150+0000 0x302bd    Default     0x739d8              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Assertion 154-124-986 (target:[anon<Dolphin>(501):90318]) will be created as active
+2026-12-31 03:13:04.540550+0000 0x300ca    Default     0x739d8              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 03:13:04.540551+0000 0x300ca    Default     0x739d8              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 03:13:04.540573+0000 0x300ca    Default     0x739d8              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] [anon<Dolphin>(501):90318] Set darwin role to: UserInteractiveFocal
+2026-12-31 03:13:04.540574+0000 0x300ca    Default     0x739d8              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring GPU update because this process is not GPU managed
+2026-12-31 03:13:04.540574+0000 0x300ca    Info        0x739d8              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring CPU limits because this process is not CPU limit managed
+2026-12-31 03:13:04.540575+0000 0x300ca    Default     0x739d8              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 03:13:04.540761+0000 0x300d7    Info        0x0                  124    0    launchservicesd: (RunningBoardServices) [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "notification:90318" ID:(null) target:90318>
+2026-12-31 03:13:04.541024+0000 0x2b6      Default     0x0                  155    0    WindowServer: (FuseBoardServices) [com.apple.FuseBoard:SkyBridge] Process now frontmost: (<private>:90318)
+2026-12-31 03:13:04.541059+0000 0x2ed37    Info        0x739d8              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:assertion] Finished acquiring assertion 154-124-986 (target:[anon<Dolphin>(501):90318])
+2026-12-31 03:13:04.541657+0000 0x302bd    Default     0x739dc              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Acquiring assertion targeting [anon<Dolphin>(501):90318] from originator [osservice<com.apple.coreservices.launchservicesd>:124] with description <RBSAss
+	<RBSDomainAttribute| domain:"com.apple.launchservicesd" name:"LSNotification" sourceEnvironment:"(null)">
+	]>
+2026-12-31 03:13:04.541766+0000 0x302bd    Default     0x739dc              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Assertion 154-124-987 (target:[anon<Dolphin>(501):90318]) will be created as active
+2026-12-31 03:13:04.544795+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreAnalytics) [com.apple.CoreAnalytics:client] Dropping "com.apple.appkit.app_config" as it isn't used in any transform (not in the config or budgeted?)
+2026-12-31 03:13:04.545528+0000 0x2ed37    Default     0x739dc              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 03:13:04.545529+0000 0x2ed37    Default     0x739dc              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 03:13:04.545530+0000 0x2ed37    Default     0x739dc              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring GPU update because this process is not GPU managed
+2026-12-31 03:13:04.545530+0000 0x2ed37    Info        0x739dc              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring CPU limits because this process is not CPU limit managed
+2026-12-31 03:13:04.545531+0000 0x2ed37    Default     0x739dc              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 03:13:04.546010+0000 0x30422    Debug       0x0                  90318  0    Dolphin: (AE) [com.apple.appleevents:connection] Creating an xpc connection, serviceName=com.apple.coreservices.appleevents
+2026-12-31 03:13:04.546013+0000 0x30422    Debug       0x0                  90318  0    Dolphin: (AE) [com.apple.appleevents:connection] Saving connection as the default connection, connectionID=0x0x6000014feb20
+2026-12-31 03:13:04.546014+0000 0x30422    Debug       0x0                  90318  0    Dolphin: (AE) [com.apple.appleevents:connection] Resuming xpc connection.
+2026-12-31 03:13:04.546015+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014feb20] activating connection: mach=true listener=false peer=false name=com.apple.coreservices.appleevents
+2026-12-31 03:13:04.546132+0000 0x300ca    Info        0x739dc              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:assertion] Finished acquiring assertion 154-124-987 (target:[anon<Dolphin>(501):90318])
+2026-12-31 03:13:04.546288+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleNoRedisplayAppearancePreferenceChanged object: kCFNotificationAnyObject token: 3c0000003a pid: 90318
+2026-12-31 03:13:04.546317+0000 0x302ae    Info        0x72e3b              319    0    appleeventsd: [com.apple.appleevents:connection] CONNECTION: peer=? peer-pid=90318 peer-session=186a2
+2026-12-31 03:13:04.546326+0000 0x302ae    Info        0x72e3b              319    0    appleeventsd: [com.apple.appleevents:connection] ADDING: conn:0x0x7fb29c210e30 - 90318 to sAllConnectionSetP
+2026-12-31 03:13:04.546332+0000 0x302ae    Default     0x0                  319    0    appleeventsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fb29c210e30] activating connection: mach=false listener=false peer=true name=com.apple.coreservices.appleevents.peer[90318].0x7fb29c210e30
+2026-12-31 03:13:04.546484+0000 0x3047d    Info        0x72e3c              319    0    appleeventsd: [com.apple.appleevents:connection] CONNECTION: peer=? peer-pid=90318 got event {appName="Dolphin", command=kAECheckinApp, execName="dolphin", needsProcessAssertions=false, bundleID="org.dolphin-emu.
+2026-12-31 03:13:04.546583+0000 0x3047d    Info        0x72e3c              319    0    appleeventsd: [com.apple.appleevents:main] CreateApplication: asn=0x0-0x55055 pid=90318 token=[sess=100002 pid=90318 uid:501,501,501 g:20,20 pV:159254] 'Dolphin' execName=dolphin bundleID=org.dolphin-emu.dolphin 
+2026-12-31 03:13:04.546615+0000 0x30422    Info        0x0                  90318  0    Dolphin: (AE) [com.apple.appleevents:main] _AEGetRegisteredMachPort() created default port (port:54,531/0xd,503 rcv:1 send:1 limit:5) and registered it with server
+2026-12-31 03:13:04.546685+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f999010a2c0] Channel could not return listener port.
+2026-12-31 03:13:04.546836+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: __NSFakeMemoryPressureNotification object: kCFNotificationAnyObject token: 3d00000039 pid: 90318
+2026-12-31 03:13:04.547050+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas] information in shared memory for 0x0-0x55055 with seed 523 was still valid, so using cached info { "ApplicationType"="Foreground", , "BundleIdentifierLower
+2026-12-31 03:13:04.547121+0000 0x302ae    Info        0x72e3c              319    0    appleeventsd: [com.apple.appleevents:main] Requesting designatedRequirements for [sess=100002 pid=90318 uid:501,501,501 g:20,20 pV:159254]
+2026-12-31 03:13:04.547236+0000 0x30422    Default     0x0                  90318  0    Dolphin: (HIServices) [com.apple.processmanager:front-35286506] SignalReady: pid=90318 asn=0x0-0x55055
+2026-12-31 03:13:04.547350+0000 0x302ae    Info        0x72e3d              319    0    appleeventsd: (TCC) [com.apple.TCC:access] SEND: 0/4 synchronous to com.apple.tccd.system: request: msgID=319.48, function=TCCCreateDesignatedRequirementIdentityFromAuditTokenForService, service=kTCCServiceAppleE
+2026-12-31 03:13:04.547604+0000 0x300fa    Info        0x72e3d              150    0    tccd: [com.apple.TCC:access] REQUEST_MSG: msgID=319.48, msg={
+	service="kTCCServiceAppleEvents"
+	function="TCCCreateDesignatedRequirementIdentityFromAuditTokenForService"
+	target_token={pid:90318, auid:501, euid:501}
+	TCCD_MSG_ID="319.48"
+	input_identifier=<xpc_null>
+}
+2026-12-31 03:13:04.547791+0000 0x300d7    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] bool LSApplication::SignalApplicationReady()(), Signalling ready for application App:"Dolphin" asn:0x0-55055 pid:90318 refs=8 @ 0x7f90b5948490 with CAS
+2026-12-31 03:13:04.547854+0000 0x30422    Default     0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.processmanager:front-35286506] SIGNAL: pid=90318 asn=0x0x-0x55055
+2026-12-31 03:13:04.547873+0000 0x30422    Info        0x0                  90318  0    Dolphin: (AE) [com.apple.appleevents:main] aeGenerateFakeFirstOAPPEventIfNecessary()
+2026-12-31 03:13:04.547874+0000 0x30422    Info        0x0                  90318  0    Dolphin: (AE) [com.apple.appleevents:main] aeGenerateFakeFirstOAPPEventIfNecessary(), needToCreateFakeOAPPEventIfFirstEvent == true
+2026-12-31 03:13:04.547899+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas] Removing cached information for app [ 0x0-0x55,055]  "Dolphin", as its seed is different from that in shared memory ( 523 vs 525)
+2026-12-31 03:13:04.548858+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: com.apple.Carbon.TISNotifyHandwritingInputSourceChanged object: kCFNotificationAnyObject token: 3e00000038 pid: 90318
+2026-12-31 03:13:04.548871+0000 0x300fa    Info        0x72e3d              150    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:04.549034+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AXInterfaceIncreaseContrastStatusDidChange object: kCFNotificationAnyObject token: 3f00000037 pid: 90318
+2026-12-31 03:13:04.549115+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleDatePreferencesChangedNotification object: kCFNotificationAnyObject token: 4000000036 pid: 90318
+2026-12-31 03:13:04.549232+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleTimePreferencesChangedNotification object: kCFNotificationAnyObject token: 4100000048 pid: 90318
+2026-12-31 03:13:04.549314+0000 0x300fa    Info        0x72e3d              150    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:04.549334+0000 0x300d5    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleNumberPreferencesChangedNotification object: kCFNotificationAnyObject token: 4200000047 pid: 90318
+2026-12-31 03:13:04.549438+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleTextBehaviorPreferencesChangedNotification object: kCFNotificationAnyObject token: 4300000046 pid: 90318
+2026-12-31 03:13:04.549511+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleKeyboardMenuPreferencesChangedNotification object: kCFNotificationAnyObject token: 4400000045 pid: 90318
+2026-12-31 03:13:04.549587+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleKeyboardPreferencesChangedNotification object: kCFNotificationAnyObject token: 4500000044 pid: 90318
+2026-12-31 03:13:04.549651+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: AppleSelectedInputMethodPasteboardInvalidNotification object: kCFNotificationAnyObject token: 4600000043 pid: 90318
+2026-12-31 03:13:04.556216+0000 0x300fa    Error       0x72e3d              150    0    tccd: [com.apple.TCC:access] Prompting policy for hardened runtime; service: kTCCServiceAppleEvents requires entitlement com.apple.security.automation.apple-events but it is missing for responsible={TCCDProcess: 
+2026-12-31 03:13:04.556518+0000 0x300fa    Info        0x72e3d              150    0    tccd: [com.apple.TCC:access] REPLY_MSG: msg={
+	target_token={pid:90318, auid:501, euid:501}
+	response_dict=<data: 0x7ff12900de00>: { length = 708 bytes, contents = 0x62706c6973743030dc0102030405060708090a0b0c0d0e0f... }
+}
+2026-12-31 03:13:04.566954+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:coreservicesdaemon] findOrCreateCacheable():findOrCreateCacheable(), factoryName=3 cacheableName=<private> fCacheables.size()=0
+2026-12-31 03:13:04.567104+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:coreservicesdaemon] findOrCreateCacheable():findOrCreateCacheable(), result = 0x600003e40ac0 (should be non-NULL)
+2026-12-31 03:13:04.567381+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:AutomaticTermination] void _NSDisableAutomaticTerminationAndLog(NSString *) Restoring windows
+2026-12-31 03:13:04.567707+0000 0x300dd    Default     0x0                  372    0    talagentd: (AppKit) [com.apple.AppKit:StateRestoration] -[NSPersistentUIStorageService readCrashDataWithCompletionHandler:] self=0x7fe2d171f110 connection=<NSXPCConnection: 0x7fe2d1712020> connection from pid 903
+2026-12-31 03:13:04.568396+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:StateRestoration] -[NSApplication _reopenWindowsAsNecessaryIncludingRestorableState:withFullFidelity:completionHandler:] shouldRestoreState=1 hasPersistentStateToRestore=1 shou
+2026-12-31 03:13:04.570327+0000 0x30422    Error       0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:StateRestoration] WARNING: Secure coding is automatically enabled for restorable state! However, not on all supported macOS versions of this application. Opt-in to secure codin
+2026-12-31 03:13:04.573201+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:AutomaticTermination] void _NSEnableAutomaticTerminationAndLog(NSString *) Restoring windows
+2026-12-31 03:13:04.576152+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas] information in shared memory for 0x0-0x55055 with seed 525 was still valid, so using cached info { "ApplicationType"="Foreground", , "BundleIdentifierLower
+2026-12-31 03:13:04.577111+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas] information in shared memory for 0x0-0x55055 with seed 525 was still valid, so using cached info { "ApplicationType"="Foreground", , "BundleIdentifierLower
+2026-12-31 03:13:04.577845+0000 0x30484    Info        0x0                  110    0    warmd: [com.apple.warmd:logging] <private> [90318] (<private>, <private>) launch finished
+2026-12-31 03:13:04.581598+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas] information in shared memory for 0x0-0x55055 with seed 525 was still valid, so using cached info { "ApplicationType"="Foreground", , "BundleIdentifierLower
+2026-12-31 03:13:04.581888+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e6580] activating connection: mach=false listener=false peer=false name=com.apple.ViewBridgeAuxiliary
+2026-12-31 03:13:04.582078+0000 0x30483    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas] information in shared memory for 0x0-0x55055 with seed 525 was still valid, so using cached info { "ApplicationType"="Foreground", , "BundleIdentifierLower
+2026-12-31 03:13:04.582206+0000 0x300da    Default     0x0                  413    0    ViewBridgeAuxiliary: (libxpc.dylib) [com.apple.xpc:connection] [0x7fa06ca187d0] activating connection: mach=false listener=false peer=true name=com.apple.ViewBridgeAuxiliary.peer[90318].0x7fa06ca187d0
+2026-12-31 03:13:04.582421+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f998f78ae80] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-31 03:13:04.582860+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f999396fca0] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-12-31 03:13:04.582868+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f999396fca0] Channel could not return listener port.
+2026-12-31 03:13:04.583443+0000 0x300da    Default     0x0                  413    0    ViewBridgeAuxiliary: (libxpc.dylib) [com.apple.xpc:connection] [0x7fa06c807fe0] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0x7fa06bf0d550.peer[90318].0x7fa06c807fe0
+2026-12-31 03:13:04.583883+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e6580] invalidated after the last release of the connection object
+2026-12-31 03:13:04.584652+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:cas] information in shared memory for 0x0-0x55055 with seed 525 was still valid, so using cached info { "ApplicationType"="Foreground", , "BundleIdentifierLower
+2026-12-31 03:13:04.584931+0000 0x30422    Activity    0x73ac3              90318  0    Dolphin: (GameController) [GCDeviceSession] Activate
+2026-12-31 03:13:04.585647+0000 0x300da    Default     0x0                  413    0    ViewBridgeAuxiliary: (libxpc.dylib) [com.apple.xpc:connection] [0x7fa06ca187d0] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:04.590106+0000 0x30422    Activity    0x73ac4              90318  0    Dolphin: (GameControllerFoundation) [HID Event System Client] Notify HID Service Matched
+2026-12-31 03:13:04.590135+0000 0x30422    Info        0x73ac4              90318  0    Dolphin: (GameControllerFoundation) [com.apple.gamecontroller.hid:Common] HID Service Matched: serviceID='0x100000308'
+2026-12-31 03:13:04.590196+0000 0x30422    Activity    0x73ac5              90318  0    Dolphin: (GameControllerFoundation) [HID Event System Client] Notify HID Service Matched
+2026-12-31 03:13:04.590198+0000 0x30422    Info        0x73ac5              90318  0    Dolphin: (GameControllerFoundation) [com.apple.gamecontroller.hid:Common] HID Service Matched: serviceID='0x100000312'
+2026-12-31 03:13:04.590230+0000 0x30422    Activity    0x73ac6              90318  0    Dolphin: (GameControllerFoundation) [HID Event System Client] Notify HID Service Matched
+2026-12-31 03:13:04.590231+0000 0x30422    Info        0x73ac6              90318  0    Dolphin: (GameControllerFoundation) [com.apple.gamecontroller.hid:Common] HID Service Matched: serviceID='0x10000030a'
+2026-12-31 03:13:04.590881+0000 0x30422    Info        0x73ac3              90318  0    Dolphin: (KeyboardAndMouseSupport) [com.apple.gamecontroller:Keyboard+Mouse] Now tracking <GCHIDServiceInfo registryID='0x100000308'>. Is Keyboard(YES), Mouse(NO)
+2026-12-31 03:13:04.591571+0000 0x30422    Info        0x73ac3              90318  0    Dolphin: (KeyboardAndMouseSupport) [com.apple.gamecontroller:Keyboard+Mouse] Now tracking <GCHIDServiceInfo registryID='0x100000312'>. Is Keyboard(NO), Mouse(YES)
+2026-12-31 03:13:04.594919+0000 0x30422    Info        0x73ac3              90318  0    Dolphin: (KeyboardAndMouseSupport) [com.apple.gamecontroller:Keyboard+Mouse] Now tracking <GCHIDServiceInfo registryID='0x10000030a'>. Is Keyboard(NO), Mouse(YES)
+2026-12-31 03:13:04.595720+0000 0x30422    Activity    0x73ac7              90318  0    Dolphin: (GameController) Connect To Game Controller Daemon
+2026-12-31 03:13:04.597928+0000 0x24767    Info        0x0                  155    0    WindowServer: (RunningBoardServices) [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "AppDrawing" ID:(null) target:90318>
+2026-12-31 03:13:04.597938+0000 0x30422    Default     0x73ac7              90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f99900e2e50] activating connection: mach=true listener=false peer=false name=com.apple.GameController.gamecontrollerd.app
+2026-12-31 03:13:04.598165+0000 0x30422    Activity    0x73ac8              90318  0    Dolphin: (GameController) Connect To 'Controller Service'
+2026-12-31 03:13:04.598268+0000 0x302bd    Default     0x739de              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Acquiring assertion targeting [anon<Dolphin>(501):90318] from originator [osservice<com.apple.WindowServer(88)>:155] with description <RBSAssertionDescri
+	<RBSDomainAttribute| domain:"com.apple.appnap" name:"AppDrawing" sourceEnvironment:"(null)">,
+	<RBSAcquisitionCompletionAttribute| policy:AfterApplication>
+	]>
+2026-12-31 03:13:04.598305+0000 0x30422    Activity    0x73ac9              90318  0    Dolphin: (GameController) Connect To 'Player Indicator XPC Proxy Service'
+2026-12-31 03:13:04.598334+0000 0x302bd    Default     0x739de              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Assertion 154-155-988 (target:[anon<Dolphin>(501):90318]) will be created as active
+2026-12-31 03:13:04.598338+0000 0x30422    Activity    0x73aca              90318  0    Dolphin: (GameController) Connect To 'Light XPC Proxy Service'
+2026-12-31 03:13:04.598380+0000 0x30422    Activity    0x73acb              90318  0    Dolphin: (GameController) Connect To 'Adaptive Triggers XPC Proxy Service'
+2026-12-31 03:13:04.598417+0000 0x30422    Activity    0x73acc              90318  0    Dolphin: (GameController) Connect To 'Motion XPC Proxy Service'
+2026-12-31 03:13:04.598448+0000 0x30422    Activity    0x73acd              90318  0    Dolphin: (GameController) Connect To 'Battery XPC Proxy Service
+2026-12-31 03:13:04.598484+0000 0x30422    Activity    0x73ace              90318  0    Dolphin: (GameController) Connect To 'Settings XPC Proxy Service'
+2026-12-31 03:13:04.598553+0000 0x30422    Activity    0x73acf              90318  0    Dolphin: (GameController) Connect To 'PhotoVideo XPC Proxy Service'
+2026-12-31 03:13:04.598631+0000 0x30422    Activity    0x73bb0              90318  0    Dolphin: (GameController) Connect To 'Game Intent XPC Proxy Service'
+2026-12-31 03:13:04.598654+0000 0x30422    Activity    0x73bb1              90318  0    Dolphin: (GameController) Connect To 'System Gesture XPC Proxy Service'
+2026-12-31 03:13:04.598831+0000 0x300ca    Default     0x739de              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 03:13:04.598831+0000 0x300ca    Default     0x739de              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 03:13:04.598832+0000 0x300ca    Default     0x739de              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring GPU update because this process is not GPU managed
+2026-12-31 03:13:04.598833+0000 0x300ca    Info        0x739de              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring CPU limits because this process is not CPU limit managed
+2026-12-31 03:13:04.598833+0000 0x300ca    Default     0x739de              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 03:13:04.601465+0000 0x302bd    Info        0x739de              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:assertion] Finished acquiring assertion 154-155-988 (target:[anon<Dolphin>(501):90318])
+2026-12-31 03:13:04.601503+0000 0x30422    Activity    0x73bb2              90318  0    Dolphin: (GameControllerFoundation) [HID Event System Client] Activate
+2026-12-31 03:13:04.602014+0000 0x24767    Info        0x0                  155    0    WindowServer: (RunningBoardServices) [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "AppVisible" ID:(null) target:90318>
+2026-12-31 03:13:04.603408+0000 0x300c9    Default     0x73ba0              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Acquiring assertion targeting [anon<Dolphin>(501):90318] from originator [osservice<com.apple.WindowServer(88)>:155] with description <RBSAssertionDescri
+	<RBSDomainAttribute| domain:"com.apple.appnap" name:"AppVisible" sourceEnvironment:"(null)">,
+	<RBSAcquisitionCompletionAttribute| policy:AfterApplication>
+	]>
+2026-12-31 03:13:04.603543+0000 0x300c9    Default     0x73ba0              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Assertion 154-155-989 (target:[anon<Dolphin>(501):90318]) will be created as active
+2026-12-31 03:13:04.603759+0000 0x2fcf6    Default     0x73ac8              364    0    gamecontrollerd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fe8fe713d80] activating connection: mach=false listener=false peer=true name=com.apple.GameController.gamecontrollerd.app.peer[90318].0x7fe8fe713d80
+2026-12-31 03:13:04.605553+0000 0x30430    Activity    0x73bb4              90318  0    Dolphin: (GameController) (Controller Service Client) Refresh Controllers
+2026-12-31 03:13:04.612838+0000 0x300b1    Default     0x73ba0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 03:13:04.612864+0000 0x300b1    Default     0x73ba0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 03:13:04.612866+0000 0x300b1    Default     0x73ba0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring GPU update because this process is not GPU managed
+2026-12-31 03:13:04.612866+0000 0x300b1    Info        0x73ba0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring CPU limits because this process is not CPU limit managed
+2026-12-31 03:13:04.612873+0000 0x300b1    Default     0x73ba0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 03:13:04.613576+0000 0x300c9    Info        0x73ba0              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:assertion] Finished acquiring assertion 154-155-989 (target:[anon<Dolphin>(501):90318])
+2026-12-31 03:13:04.623978+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] order window front conditionally: 88 related: 0
+2026-12-31 03:13:04.625653+0000 0x30479    Default     0x0                  90318  0    Dolphin: (caulk) [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.rtdump (0)
+2026-12-31 03:13:04.626568+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f99900e8840] activating connection: mach=true listener=false peer=false name=com.apple.iconservices
+2026-12-31 03:13:04.627629+0000 0x300f5    Default     0x0                  401    0    iconservicesagent: (libxpc.dylib) [com.apple.xpc:connection] [0x7fde592430f0] activating connection: mach=false listener=false peer=true name=com.apple.iconservices.peer[90318].0x7fde592430f0
+2026-12-31 03:13:04.628371+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f99900eb860] activating connection: mach=true listener=false peer=false name=com.apple.iconservices.store
+2026-12-31 03:13:04.628688+0000 0x30479    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e6760] activating connection: mach=true listener=false peer=false name=com.apple.cmio.registerassistantservice.system-extensions
+2026-12-31 03:13:04.628884+0000 0x300f4    Default     0x0                  112    0    iconservicesd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fc5c7207240] activating connection: mach=false listener=false peer=true name=com.apple.iconservices.store.peer[90318].0x7fc5c7207240
+2026-12-31 03:13:04.629155+0000 0x2ee2a    Default     0x72f63              148    7    com.apple.cmio.registerassistantservice: (libsystem_containermanager.dylib) [com.apple.containermanager:query] Query; personaid = -1, type = NOPERSONA, name = <unknown>, origin [pid = 90318, personaid = -1], prox
+2026-12-31 03:13:04.630214+0000 0x30422    Info        0x0                  90318  0    Dolphin: (LaunchServices) [com.apple.launchservices:datasep] application record search init. Node: <FSNode 0x600002b974a0> { isDir = ?, path = <private> } bundleID: (null) itemID: 0
+2026-12-31 03:13:04.630415+0000 0x2ee2a    Default     0x0                  148    0    com.apple.cmio.registerassistantservice: (libxpc.dylib) [com.apple.xpc:connection] [0x7fd09c0120b0] activating connection: mach=false listener=false peer=true name=com.apple.cmio.registerassistantservice.system-e
+2026-12-31 03:13:04.631067+0000 0x2ed37    Fault       0x73ba5              154    14   runningboardd: (RunningBoardServices) [com.apple.runningboard:process] Two equal instances have unequal identities. <anon<Dolphin>(501) pid=90318 AUID=501> and <anon<Dolphin>(501)(0) pid=90318>
+2026-12-31 03:13:04.631670+0000 0x30422    Info        0x0                  90318  0    Dolphin: (IconServices) [com.apple.iconservices:default] STORE_LOOKUP: <private> - <private>
+2026-12-31 03:13:04.631897+0000 0x30422    Info        0x0                  90318  0    Dolphin: (IconServices) [com.apple.iconservices:default] STORE_LOOKUP_RESULT: found
+2026-12-31 03:13:04.632104+0000 0x30422    Info        0x0                  90318  0    Dolphin: (IconServices) [com.apple.iconservices:default] SATISFIED_PERSISTENT_CACHE: <private>
+2026-12-31 03:13:04.632521+0000 0x30422    Info        0x0                  90318  0    Dolphin: (IconServices) [com.apple.iconservices:default] STORE_LOOKUP: <private> - <private>
+2026-12-31 03:13:04.632621+0000 0x30422    Info        0x0                  90318  0    Dolphin: (IconServices) [com.apple.iconservices:default] STORE_LOOKUP_RESULT: found
+2026-12-31 03:13:04.632794+0000 0x30422    Info        0x0                  90318  0    Dolphin: (IconServices) [com.apple.iconservices:default] SATISFIED_PERSISTENT_CACHE: <private>
+2026-12-31 03:13:04.635396+0000 0x30422    Activity    0x73bb5              90318  0    Dolphin: (GameController) Notify ApplicationDidBecomeActive
+2026-12-31 03:13:04.635688+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AVFCapture) [com.apple.cameracapture:] <<<< AVAUVoiceIOChatFlavor >>>> AVAUVoiceIOInitializeListenersForBundleID: for <private> -> <private>
+2026-12-31 03:13:04.635998+0000 0x30422    Info        0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] context (0 -> 93d4ae26) for window 8c
+2026-12-31 03:13:04.636063+0000 0x30422    Info        0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] context (0 -> 13712c7d) for window 8b
+2026-12-31 03:13:04.636099+0000 0x30422    Info        0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] context (0 -> c8a390d8) for window 8a
+2026-12-31 03:13:04.636117+0000 0x303be    Default     0x72f65              148    7    com.apple.cmio.registerassistantservice: (libsystem_containermanager.dylib) [com.apple.containermanager:query] Query; personaid = -1, type = NOPERSONA, name = <unknown>, origin [pid = 90318, personaid = -1], prox
+2026-12-31 03:13:04.636127+0000 0x30422    Info        0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] context (0 -> 6e7e37f2) for window 89
+2026-12-31 03:13:04.638059+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AVFCapture) [com.apple.cameracapture:] <<<< AVAUVoiceIOChatFlavor >>>> vpio_preferenceChangedListener: new value ((null)) for key AUVoiceIOClients/com-omoio-desktop/AUVoiceIOChatFlavor, translatedBundle
+    "org.dolphin-emu.dolphin"
+)}
+2026-12-31 03:13:04.638404+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AVFCapture) [com.apple.cameracapture:] <<<< AVAUVoiceIOChatFlavor >>>> vpio_preferenceChangedListener: new value ((null)) for key AUVoiceIOClients/com-omoio-desktop/AUVoiceIOIsAutoChatFlavorEnabled, tra
+    "org.dolphin-emu.dolphin"
+)}
+2026-12-31 03:13:04.638772+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AVFCapture) [com.apple.cameracapture:] <<<< AVAUVoiceIOChatFlavor >>>> AVAUVoiceIOGetSupportedChatFlavorsForBundleID: <private>-><private> get supported chat flavors: <private>
+2026-12-31 03:13:04.638777+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio)             HALSystem.cpp:133    Enabling HAL Voice Isolation support
+2026-12-31 03:13:04.638806+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AVFCapture) [com.apple.cameracapture:] <<<< AVAUVoiceIOChatFlavor >>>> AVAUVoiceIOSetHiddenChatFlavorsForBundleID: <private>-><private> setting to: <private>
+2026-12-31 03:13:04.639137+0000 0x30479    Activity    0x73bb6              90318  0    Dolphin: (TCC) TCCAccessRequest() IPC
+2026-12-31 03:13:04.639153+0000 0x30479    Default     0x73bb6              90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e6850] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2026-12-31 03:13:04.639405+0000 0x30479    Info        0x73bb6              90318  0    Dolphin: (TCC) [com.apple.TCC:access] SEND: 0/7 synchronous to com.apple.tccd: request: msgID=90318.2, function=TCCAccessRequest, service=kTCCServiceMicrophone,
+2026-12-31 03:13:04.639514+0000 0x300f9    Default     0x73bb6              381    0    tccd: (libxpc.dylib) [com.apple.xpc:connection] [0x7f8a61a20790] activating connection: mach=false listener=false peer=true name=com.apple.tccd.peer[90318].0x7f8a61a20790
+2026-12-31 03:13:04.639570+0000 0x300f9    Default     0x73bb6              381    0    tccd: [com.apple.TCC:access] REQUEST: tccd_uid=501, sender_pid=90318, sender_uid=501, sender_auid=501, function=TCCAccessRequest, msgID=90318.2
+2026-12-31 03:13:04.639623+0000 0x300f9    Info        0x73bb6              381    0    tccd: [com.apple.TCC:access] REQUEST_MSG: msgID=90318.2, msg={
+	require_purpose=<xpc_null>
+	service="kTCCServiceMicrophone"
+	function="TCCAccessRequest"
+	preflight=true
+	target_token={NULL}
+	TCCD_MSG_ID="90318.2"
+	background_session=false
+}
+2026-12-31 03:13:04.640090+0000 0x300f9    Info        0x73bb6              381    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:04.640110+0000 0x300f9    Default     0x73bb6              381    0    tccd: [com.apple.TCC:access] AUTHREQ_CTX: msgID=90318.2, function=<private>, service=kTCCServiceMicrophone, preflight=yes, query=1, client_dict=(null), daemon_dict=<private>
+2026-12-31 03:13:04.640137+0000 0x300f9    Default     0x73bb6              381    0    tccd: [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=90318.2, attribution={responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Conten
+2026-12-31 03:13:04.645708+0000 0x300f9    Default     0x73bb6              381    0    tccd: [com.apple.TCC:access] AUTHREQ_SUBJECT: msgID=90318.2, subject=com.omoio.desktop,
+2026-12-31 03:13:04.648021+0000 0x300f9    Error       0x73bb6              381    0    tccd: [com.apple.TCC:access] Prompting policy for hardened runtime; service: kTCCServiceMicrophone requires entitlement com.apple.security.device.audio-input but it is missing for responsible={TCCDProcess: identi
+2026-12-31 03:13:04.648123+0000 0x300f9    Default     0x73bb6              381    0    tccd: [com.apple.TCC:access] AUTHREQ_RESULT: msgID=90318.2, authValue=1, authReason=0, authVersion=1, desired_auth=0, error=(null),
+2026-12-31 03:13:04.648868+0000 0x300f9    Default     0x73bb6              381    0    tccd: [com.apple.TCC:access] REPLY: (501) function=TCCAccessRequest, msgID=90318.2
+2026-12-31 03:13:04.649448+0000 0x30479    Info        0x73bb6              90318  0    Dolphin: (TCC) [com.apple.TCC:access] RECV: synchronous reply <dictionary: 0x6000014e6940> { count = 6, transaction: 0, voucher = 0x0, contents =
+	"prompt_type" => <uint64: 0x48bd28bde1edf7e9>: 1
+	"do_not_cache" => <bool: 0x7ff8493c1990>: true
+	"auth_value" => <uint64: 0x48bd28bde1edf7e9>: 1
+	"preflight_unknown" => <bool: 0x7ff8493c1990>: true
+	"auth_version" => <uint64: 0x48bd28bde1edf7e9>: 1
+	"auth_reason" => <uint64: 0x48bd28bde1ede7e9>: 0
+}
+2026-12-31 03:13:04.649475+0000 0x30479    Default     0x73bb6              90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e6850] invalidated after the last release of the connection object
+2026-12-31 03:13:04.649535+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValuesBulk SetGestaltValuesBulk( count=22 tuples=0x7ff80e990290
+2026-12-31 03:13:04.649536+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(alis 1C9) => 0
+2026-12-31 03:13:04.649545+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(os   FE) => 0
+2026-12-31 03:13:04.649549+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(addr 7) => 0
+2026-12-31 03:13:04.649550+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(fs   3D332) => 0
+2026-12-31 03:13:04.649550+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(fold 11) => 0
+2026-12-31 03:13:04.649551+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(lram 7FFFF000) => 0
+2026-12-31 03:13:04.649551+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(mmap 1) => 0
+2026-12-31 03:13:04.649552+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(cfrg 1) => 0
+2026-12-31 03:13:04.649552+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(thds 7) => 0
+2026-12-31 03:13:04.649552+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(tmgr E) => 0
+2026-12-31 03:13:04.649553+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(vers 7) => 0
+2026-12-31 03:13:04.649553+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(cbon 160) => 0
+2026-12-31 03:13:04.649554+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(cltn 1108000) => 0
+2026-12-31 03:13:04.649554+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(cpnt 8) => 0
+2026-12-31 03:13:04.649554+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(rsrc 3) => 0
+2026-12-31 03:13:04.649555+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(rmbg 11F) => 0
+2026-12-31 03:13:04.649555+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(vm   11) => 0
+2026-12-31 03:13:04.649556+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(srad 4170706C) => 0
+2026-12-31 03:13:04.649556+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(sysa A) => 0
+2026-12-31 03:13:04.649556+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(copl 8) => 0
+2026-12-31 03:13:04.649557+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(xlat 0) => 0
+2026-12-31 03:13:04.649557+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(stdf 0) => 0
+2026-12-31 03:13:04.649558+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(ram  0x7ff80e913e7c) => 0
+2026-12-31 03:13:04.649559+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(ramm 0x7ff80e913e7c) => 0
+2026-12-31 03:13:04.649559+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(cput 0x7ff80e913f41) => 0
+2026-12-31 03:13:04.649560+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(cpuf 0x7ff80e913f66) => 0
+2026-12-31 03:13:04.649560+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(bclk 0x7ff80e913fd0) => 0
+2026-12-31 03:13:04.649560+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(bclm 0x7ff80e913fd0) => 0
+2026-12-31 03:13:04.649561+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(pclk 0x7ff80e914057) => 0
+2026-12-31 03:13:04.649561+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(mclk 0x7ff80e914057) => 0
+2026-12-31 03:13:04.649562+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(a/ux 0x7ff80e914138) => 0
+2026-12-31 03:13:04.649562+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(pgsz 0x7ff80e914143) => 0
+2026-12-31 03:13:04.649562+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(csiz 0x7ff80e914178) => 0
+2026-12-31 03:13:04.649563+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(sysv 0x7ff80e8c5cad) => 0
+2026-12-31 03:13:04.649563+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(sys1 0x7ff80e8c5cad) => 0
+2026-12-31 03:13:04.649564+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(sys2 0x7ff80e8c5cad) => 0
+2026-12-31 03:13:04.649564+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(sys3 0x7ff80e8c5cad) => 0
+2026-12-31 03:13:04.649565+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(cdfl 0x7ff80e9141ad) => 0
+2026-12-31 03:13:04.649565+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(cdrm 0x7ff80e914419) => 0
+2026-12-31 03:13:04.649566+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(x86f 0x7ff80e914451) => 0
+2026-12-31 03:13:04.649566+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(x86a 0x7ff80e914451) => 0
+2026-12-31 03:13:04.649566+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] _NewGestalt _NewGestalt(cpus 0x7ff80e9144d9) => 0
+2026-12-31 03:13:04.649567+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CarbonCore) [com.apple.CarbonCore:gestalt] SetGestaltValue SetGestaltValue(swex 1) => 0
+2026-12-31 03:13:04.649582+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AVFCapture) [com.apple.cameracapture:] <<<< AVAUVoiceIOChatFlavor >>>> AVAUVoiceIOSetSupportedChatFlavorsForBundleID: <private>-><private> setting to: <private>
+2026-12-31 03:13:04.649745+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014eda40] activating connection: mach=false listener=false peer=false name=com.apple.hiservices-xpcservice
+2026-12-31 03:13:04.649963+0000 0x300f9    Default     0x0                  381    0    tccd: (libxpc.dylib) [com.apple.xpc:connection] [0x7f8a61a20790] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:04.650276+0000 0x300f3    Default     0x0                  383    0    com.apple.hiservices-xpcservice: (libxpc.dylib) [com.apple.xpc:connection] [0x7fd3d480c7c0] activating connection: mach=false listener=false peer=true name=com.apple.hiservices-xpcservice.peer[90318].0x7fd3d480c7
+2026-12-31 03:13:04.650739+0000 0x2f104    Info        0x72f83              177    0    coreaudiod: (TCC) [com.apple.TCC:access] SEND: 0/7 synchronous to com.apple.tccd.system: request: msgID=177.67, function=TCCAccessRequest, service=kTCCServiceMicrophone, target_token={pid:90318, auid:501, euid:50
+2026-12-31 03:13:04.651013+0000 0x2f94c    Info        0x72f83              150    0    tccd: [com.apple.TCC:access] REQUEST_MSG: msgID=177.67, msg={
+	require_purpose=<xpc_null>
+	service="kTCCServiceMicrophone"
+	function="TCCAccessRequest"
+	preflight=true
+	target_token={pid:90318, auid:501, euid:501}
+	TCCD_MSG_ID="177.67"
+	background_session=false
+}
+2026-12-31 03:13:04.651383+0000 0x2f94c    Info        0x72f83              150    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:04.651733+0000 0x2f94c    Default     0x72f83              150    0    tccd: [com.apple.TCC:access] FORWARD: to=com.apple.tccd/501, request: {
+	TCCD_MSG_MESSAGE_OPTION_USAGE_STRING_POLICY_AUTHORIZED_BY_FORWARDER_KEY=false
+	require_purpose=<xpc_null>
+	service="kTCCServiceMicrophone"
+	function="TCCAccessRequest"
+	preflight=true
+	target_token={pid:90318, auid:501, euid:501}
+	TCCD_MSG_ID="177.67"
+	background_session=false
+}
+2026-12-31 03:13:04.652120+0000 0x2fffa    Info        0x72f83              381    0    tccd: [com.apple.TCC:access] REQUEST_MSG: msgID=177.67, msg={
+	TCCD_MSG_MESSAGE_OPTION_USAGE_STRING_POLICY_AUTHORIZED_BY_FORWARDER_KEY=false
+	require_purpose=<xpc_null>
+	service="kTCCServiceMicrophone"
+	function="TCCAccessRequest"
+	preflight=true
+	target_token={pid:90318, auid:501, euid:501}
+	TCCD_MSG_ID="177.67"
+	background_session=false
+}
+2026-12-31 03:13:04.652417+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:entry] CopyData('ApplePerContextInputPasteboard' (<CFUUID 0x600002b4dd20> FA215CDF-52D4-45A3-B94A-F9E321056A93) gen: -1 item: 1264739405 flavor: 'ApplePerContextI
+2026-12-31 03:13:04.652434+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:cache] Rebuilding cache for 'ApplePerContextInputPasteboard' (<CFUUID 0x600002b4dd20> FA215CDF-52D4-45A3-B94A-F9E321056A93)
+2026-12-31 03:13:04.652559+0000 0x2fffa    Info        0x72f83              381    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:04.652601+0000 0x2fffa    Default     0x72f83              381    0    tccd: [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=177.67, attribution={responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Content
+2026-12-31 03:13:04.652747+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:general] Will request data from daemon
+2026-12-31 03:13:04.653076+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:exit] (not-in-cache) - result: 0 generation: 1 data (182 bytes) flags: 0
+2026-12-31 03:13:04.653157+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:entry] CopyData('DefaultAsciiKeyboardLayoutPasteboard' (<CFUUID 0x600002befbc0> 5D77417A-D116-4084-ADEE-236BC2EE9AC1) gen: -1 item: 1264739405 flavor: 'DefaultAsc
+2026-12-31 03:13:04.653160+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:exit] (not-in-cache) - result: -8 generation: 0 null data flags: 0
+2026-12-31 03:13:04.656653+0000 0x2fffa    Error       0x72f83              381    0    tccd: [com.apple.TCC:access] Prompting policy for hardened runtime; service: kTCCServiceMicrophone requires entitlement com.apple.security.device.audio-input but it is missing for responsible={TCCDProcess: identi
+2026-12-31 03:13:04.657385+0000 0x2f104    Info        0x72f84              177    0    coreaudiod: (TCC) [com.apple.TCC:access] SEND: 0/7 synchronous to com.apple.tccd.system: request: msgID=177.68, function=TCCAccessRequest, service=kTCCServiceScreenCapture, target_token={pid:90318, auid:501, euid
+2026-12-31 03:13:04.657644+0000 0x302a9    Info        0x72f84              150    0    tccd: [com.apple.TCC:access] REQUEST_MSG: msgID=177.68, msg={
+	require_purpose=<xpc_null>
+	service="kTCCServiceScreenCapture"
+	function="TCCAccessRequest"
+	preflight=true
+	target_token={pid:90318, auid:501, euid:501}
+	TCCD_MSG_ID="177.68"
+	background_session=false
+}
+2026-12-31 03:13:04.657987+0000 0x302a9    Info        0x72f84              150    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:04.658032+0000 0x302a9    Error       0x72f84              150    0    tccd: [com.apple.TCC:access] Request message contains a target_token to accessing_process (TCCDProcess: identifier=org.dolphin-emu.dolphin, pid=90318, auid=501, euid=501, binary_path=/Users/runner/Library/Applica
+2026-12-31 03:13:04.658407+0000 0x2f104    Info        0x72f85              177    0    coreaudiod: (TCC) [com.apple.TCC:access] SEND: 0/7 synchronous to com.apple.tccd.system: request: msgID=177.69, function=TCCAccessRequest, service=kTCCServiceAudioCapture, target_token={pid:90318, auid:501, euid:
+2026-12-31 03:13:04.658550+0000 0x30422    Info        0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] context (0 -> bbc6cd7) for window 8d
+2026-12-31 03:13:04.658623+0000 0x2f94c    Info        0x72f85              150    0    tccd: [com.apple.TCC:access] REQUEST_MSG: msgID=177.69, msg={
+	require_purpose=<xpc_null>
+	service="kTCCServiceAudioCapture"
+	function="TCCAccessRequest"
+	preflight=true
+	target_token={pid:90318, auid:501, euid:501}
+	TCCD_MSG_ID="177.69"
+	background_session=false
+}
+2026-12-31 03:13:04.659042+0000 0x2f94c    Info        0x72f85              150    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:04.659324+0000 0x2f94c    Default     0x72f85              150    0    tccd: [com.apple.TCC:access] FORWARD: to=com.apple.tccd/501, request: {
+	TCCD_MSG_MESSAGE_OPTION_USAGE_STRING_POLICY_AUTHORIZED_BY_FORWARDER_KEY=false
+	require_purpose=<xpc_null>
+	service="kTCCServiceAudioCapture"
+	function="TCCAccessRequest"
+	preflight=true
+	target_token={pid:90318, auid:501, euid:501}
+	TCCD_MSG_ID="177.69"
+	background_session=false
+}
+2026-12-31 03:13:04.659620+0000 0x300f9    Info        0x72f85              381    0    tccd: [com.apple.TCC:access] REQUEST_MSG: msgID=177.69, msg={
+	TCCD_MSG_MESSAGE_OPTION_USAGE_STRING_POLICY_AUTHORIZED_BY_FORWARDER_KEY=false
+	require_purpose=<xpc_null>
+	service="kTCCServiceAudioCapture"
+	function="TCCAccessRequest"
+	preflight=true
+	target_token={pid:90318, auid:501, euid:501}
+	TCCD_MSG_ID="177.69"
+	background_session=false
+}
+2026-12-31 03:13:04.659962+0000 0x300f9    Info        0x72f85              381    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:04.660002+0000 0x300f9    Default     0x72f85              381    0    tccd: [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=177.69, attribution={responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Content
+2026-12-31 03:13:04.660248+0000 0x30422    Default     0x0                  90318  0    Dolphin: (HIToolbox) [com.apple.inputmethodkitClient:Client] +[IMKClient subclass]: chose IMKClient_Modern
+2026-12-31 03:13:04.661076+0000 0x30430    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e8c30] activating connection: mach=false listener=false peer=false name=com.apple.TextInputUI.xpc.CursorUIViewService
+2026-12-31 03:13:04.661382+0000 0x2f113    Default     0x0                  475    0    CursorUIViewService: (libxpc.dylib) [com.apple.xpc:connection] [0x7f925aa097d0] activating connection: mach=false listener=false peer=true name=com.apple.TextInputUI.xpc.CursorUIViewService.peer[90318].0x7f925aa0
+2026-12-31 03:13:04.661676+0000 0x30428    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e8c30] invalidated after the last release of the connection object
+2026-12-31 03:13:04.662000+0000 0x2f113    Default     0x0                  475    0    CursorUIViewService: (libxpc.dylib) [com.apple.xpc:connection] [0x7f925aa097d0] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:04.662489+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e8c30] activating connection: mach=true listener=false peer=false name=com.apple.window_proxies
+2026-12-31 03:13:04.662726+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014e8c30] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 03:13:04.662847+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:entry] CopyData('DefaultAsciiKeyboardLayoutPasteboard' (<CFUUID 0x600002befbc0> 5D77417A-D116-4084-ADEE-236BC2EE9AC1) gen: -1 item: 1264739405 flavor: 'DefaultAsc
+2026-12-31 03:13:04.662852+0000 0x30422    Info        0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFPasteboard:exit] (not-in-cache) - result: -8 generation: 0 null data flags: 0
+2026-12-31 03:13:04.663896+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f99902b8eb0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-31 03:13:04.663990+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014ee1c0] activating connection: mach=false listener=false peer=false name=com.apple.ViewBridgeAuxiliary
+2026-12-31 03:13:04.664427+0000 0x300da    Default     0x0                  413    0    ViewBridgeAuxiliary: (libxpc.dylib) [com.apple.xpc:connection] [0x7fa06c806130] activating connection: mach=false listener=false peer=true name=com.apple.ViewBridgeAuxiliary.peer[90318].0x7fa06c806130
+2026-12-31 03:13:04.664722+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f998f7843a0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-31 03:13:04.665875+0000 0x30422    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014ee1c0] invalidated after the last release of the connection object
+2026-12-31 03:13:04.669538+0000 0x30487    Default     0x0                  413    0    ViewBridgeAuxiliary: (libxpc.dylib) [com.apple.xpc:connection] [0x7fa06c806130] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:04.669698+0000 0x300da    Default     0x0                  413    0    ViewBridgeAuxiliary: (libxpc.dylib) [com.apple.xpc:connection] [0x7fa06bf12b10] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0x7fa06bf0c6f0.peer[90318].0x7fa06bf12b10
+2026-12-31 03:13:04.671740+0000 0x2f113    Default     0x0                  475    0    CursorUIViewService: (libxpc.dylib) [com.apple.xpc:connection] [0x7f925a809150] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0x7f9259f089f0.peer[90318].0x7f925a809150
+2026-12-31 03:13:04.674150+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio)   HALPlugInManagement.cpp:439    HALPlugInManagement::RegisterPlugIns: skipping in-process plug-ins
+2026-12-31 03:13:04.674181+0000 0x30479    Error       0x0                  90318  0    Dolphin: (CoreFoundation) [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x600002b49300> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-31 03:13:04.685330+0000 0x30422    Default     0x0                  90318  0    Dolphin: (TextInputUIMacHelper) [com.apple.TextInputUI:CursorUI] -[TUINSCursorUIController activate:]_block_invoke: Create CursorUIViewService: TUINSRemoteViewController
+2026-12-31 03:13:04.686740+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] window <TUINSWindow: 0x7f99900f0fa0> windowNumber=8d finishing close
+2026-12-31 03:13:04.686830+0000 0x30422    Default     0x0                  90318  0    Dolphin: (AppKit) [com.apple.AppKit:Window] order window: 8d op: 0 relative: 0 related: 0
+2026-12-31 03:13:04.699547+0000 0x30479    Info        0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AMCP]  51715                Configuration.cpp:565   Allow Client IO Timeout on macOS
+2026-12-31 03:13:04.740995+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AVFCapture) [com.apple.cameracapture:] <<<< AVAUVoiceIOChatFlavor >>>> AVAUVoiceIOGetPreferredChatFlavorForBundleID: <private>-><private> get value: 0
+2026-12-31 03:13:04.741673+0000 0x300dd    Default     0x0                  372    0    talagentd: (AppKit) [com.apple.AppKit:StateRestoration] -[NSPersistentUIStorageService writeCrashData:] self=0x7fe2d171f110 connection=<NSXPCConnection: 0x7fe2d1712020> connection from pid 90318 on mach service n
+2026-12-31 03:13:04.744045+0000 0x300dd    Default     0x0                  372    0    talagentd: (AppKit) [com.apple.AppKit:StateRestoration] -[NSPersistentUIStorageService writeCrashData:] self=0x7fe2d171f110 connection=<NSXPCConnection: 0x7fe2d1712020> connection from pid 90318 on mach service n
+2026-12-31 03:13:04.746964+0000 0x30479    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f9993885450] activating connection: mach=true listener=false peer=false name=com.apple.audio.AudioComponentRegistrar
+2026-12-31 03:13:04.747411+0000 0x9a9      Default     0x0                  424    0    AudioComponentRegistrar: (AudioToolboxCore) [com.apple.coreaudio:AudioCompReg] AudioComponentRegistrar.mm:195   (main 1  pid 90318)
+2026-12-31 03:13:04.748111+0000 0x9a9      Default     0x0                  424    0    AudioComponentRegistrar: (libxpc.dylib) [com.apple.xpc:connection] [0x7fb0c3d09dd0] activating connection: mach=false listener=false peer=true name=com.apple.audio.AudioComponentRegistrar.peer[90318].0x7fb0c3d09d
+2026-12-31 03:13:04.762207+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:398   AUHAL: (0x7f999107ee40) Listening to HAL system property 1682929012
+2026-12-31 03:13:04.762364+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:413   AUHAL: (0x7f999107ee40) Selecting device 57 from constructor
+2026-12-31 03:13:04.762366+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:610   SelectDevice: -> (0x7f999107ee40)
+2026-12-31 03:13:04.762374+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:662   SelectDevice: (0x7f999107ee40) not already running
+2026-12-31 03:13:04.762375+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:738   SelectDevice: (0x7f999107ee40) nothing to teardown
+2026-12-31 03:13:04.762375+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:743   SelectDevice: (0x7f999107ee40) connecting device 57
+2026-12-31 03:13:04.763536+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:3331  IsDeviceUsable: (0x7f999107ee40) Device ID: 57 (Input:No | Output:Yes): true
+2026-12-31 03:13:04.764115+0000 0x3048e    Info        0x72f86              177    0    coreaudiod: (TCC) [com.apple.TCC:access] SEND: 0/7 synchronous to com.apple.tccd.system: request: msgID=177.70, function=TCCAccessRequest, service=kTCCServiceMicrophone, target_token={pid:90318, auid:501, euid:50
+2026-12-31 03:13:04.764596+0000 0x302a9    Info        0x72f86              150    0    tccd: [com.apple.TCC:access] REQUEST_MSG: msgID=177.70, msg={
+	require_purpose=<xpc_null>
+	service="kTCCServiceMicrophone"
+	function="TCCAccessRequest"
+	preflight=false
+	target_token={pid:90318, auid:501, euid:501}
+	TCCD_MSG_ID="177.70"
+	background_session=false
+}
+2026-12-31 03:13:04.765209+0000 0x302a9    Info        0x72f86              150    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:04.765528+0000 0x302a9    Default     0x72f86              150    0    tccd: [com.apple.TCC:access] FORWARD: to=com.apple.tccd/501, request: {
+	TCCD_MSG_MESSAGE_OPTION_USAGE_STRING_POLICY_AUTHORIZED_BY_FORWARDER_KEY=false
+	require_purpose=<xpc_null>
+	service="kTCCServiceMicrophone"
+	function="TCCAccessRequest"
+	preflight=false
+	target_token={pid:90318, auid:501, euid:501}
+	TCCD_MSG_ID="177.70"
+	background_session=false
+}
+2026-12-31 03:13:04.768878+0000 0x2fffa    Info        0x72f86              381    0    tccd: [com.apple.TCC:access] REQUEST_MSG: msgID=177.70, msg={
+	TCCD_MSG_MESSAGE_OPTION_USAGE_STRING_POLICY_AUTHORIZED_BY_FORWARDER_KEY=false
+	require_purpose=<xpc_null>
+	service="kTCCServiceMicrophone"
+	function="TCCAccessRequest"
+	preflight=false
+	target_token={pid:90318, auid:501, euid:501}
+	TCCD_MSG_ID="177.70"
+	background_session=false
+}
+2026-12-31 03:13:04.769389+0000 0x2fffa    Info        0x72f86              381    0    tccd: [com.apple.TCC:access] AttributionChain: responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Contents/MacOS/omoio, binary_path=/Ap
+2026-12-31 03:13:04.769456+0000 0x2fffa    Default     0x72f86              381    0    tccd: [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=177.70, attribution={responsible={TCCDProcess: identifier=com.omoio.desktop, pid=71604, auid=501, euid=501, responsible_path=/Applications/Omoio.app/Content
+2026-12-31 03:13:04.773706+0000 0x2fffa    Error       0x72f86              381    0    tccd: [com.apple.TCC:access] Prompting policy for hardened runtime; service: kTCCServiceMicrophone requires entitlement com.apple.security.device.audio-input but it is missing for responsible={TCCDProcess: identi
+2026-12-31 03:13:04.774942+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio)      HALC_ProxyObject.cpp:1068   HALC_ProxyObject::SetPropertyData ('<private>', '<private>', 0, DI32): got an error from the server, 0x21686F67
+2026-12-31 03:13:04.775129+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:755   SelectDevice: (0x7f999107ee40) created ioproc 0xa for device 57
+2026-12-31 03:13:04.775775+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:844   SelectDevice: (0x7f999107ee40) adding 6 device listeners to device 57
+2026-12-31 03:13:04.778285+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:844   SelectDevice: (0x7f999107ee40) adding 0 device delegate listeners to device 57
+2026-12-31 03:13:04.778287+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:1514  UpdateStreamFormats: -> (0x7f999107ee40)
+2026-12-31 03:13:04.778980+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:1610  UpdateStreamFormats: 
+  output stream 0 [0x3a]:  2 ch,  44100 Hz, Float32, interleaved
+2026-12-31 03:13:04.778983+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:1622  UpdateStreamFormats: 1 output streams; not all mono
+2026-12-31 03:13:04.778987+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:1634  UpdateStreamFormats: 
+  Output render format:  2 ch,  44100 Hz, Float32, interleaved
+2026-12-31 03:13:04.780052+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:1610  UpdateStreamFormats: 
+  input stream 0 [0x3b]:  2 ch,  44100 Hz, Float32, interleaved
+2026-12-31 03:13:04.780075+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:1622  UpdateStreamFormats: 1 input streams; not all mono
+2026-12-31 03:13:04.780624+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:1704  UpdateStreamFormats: AUHAL(0x7f999107ee40) Calling PropertyChanged() for kAudioUnitProperty_StreamFormat, Scope:Output, Bus:Output
+2026-12-31 03:13:04.780630+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:1826  SetStreamUsage: Input stream enables: Stream 0 is DISABLED
+2026-12-31 03:13:04.781001+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:1720  UpdateStreamFormats: <-
+2026-12-31 03:13:04.781004+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:881   SelectDevice: (0x7f999107ee40) removing 0 device listeners from device 0
+2026-12-31 03:13:04.781005+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:881   SelectDevice: (0x7f999107ee40) removing 0 device delegate listeners from device 0
+2026-12-31 03:13:04.781005+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:897   SelectDevice: <- (0x7f999107ee40)
+2026-12-31 03:13:04.789748+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:1826  SetStreamUsage: Output stream enables: Stream 0 is ENABLED
+2026-12-31 03:13:04.794640+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:1826  SetStreamUsage: Output stream enables: Stream 0 is ENABLED
+2026-12-31 03:13:04.798810+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AudioToolboxCore) [com.apple.coreaudio:AudioConverter]        ACv2Workarounds.mm:51    org.dolphin-emu.dolphin: fix84702776_86723525_86479548_89800354_SinglePacketDesc: false
+2026-12-31 03:13:04.799020+0000 0x30479    Default     0x0                  90318  0    Dolphin: (caulk) [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.audiodump (0)
+2026-12-31 03:13:04.799571+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AudioToolboxCore) [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1007  Created a new in process converter -> 0x6000024ea730, from  2 ch,  48000 Hz, Int16, interleaved to  2 ch,  44100 Hz
+2026-12-31 03:13:04.799657+0000 0x30479    Default     0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AUHAL]                 AUHAL.cpp:1826  SetStreamUsage: Output stream enables: Stream 0 is ENABLED
+2026-12-31 03:13:04.801434+0000 0x30479    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f9993b42ed0] activating connection: mach=true listener=false peer=false name=com.apple.audioanalyticsd
+2026-12-31 03:13:04.802410+0000 0x30053    Default     0x0                  1587   0    audioanalyticsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fd82300cc80] activating connection: mach=false listener=false peer=true name=com.apple.audioanalyticsd.peer[90318].0x7fd82300cc80
+2026-12-31 03:13:04.988645+0000 0x30422    Info        0x0                  90318  0    Dolphin: (HIToolbox) [com.apple.HIToolbox:MBDisplays] <private>
+2026-12-31 03:13:04.988647+0000 0x30422    Info        0x0                  90318  0    Dolphin: (HIToolbox) [com.apple.HIToolbox:MBDisplays] <private>
+2026-12-31 03:13:04.990624+0000 0x2ed02    Default     0x0                  360    0    distnoted: [com.apple.distnoted:diagnostic] register name: NSSecondaryDisplayVisChanged object: kCFNotificationAnyObject token: 4700000042 pid: 90318
+2026-12-31 03:13:05.124294+0000 0x30479    Info        0x0                  90318  0    Dolphin: (QuartzCore) [com.apple.coreanimation:Utilities] IOSurface Compression Enabled: NO
+2026-12-31 03:13:05.144799+0000 0x3048f    Default     0x0                  177    0    coreaudiod: (CoreAudio)   HALB_PowerAssertion.cpp:115    HALB_PowerAssertion::Take: taking power assertion ID 33371 of type 'PreventUserIdleSystemSleep' with name: 'com.apple.audio.NullAudioDevice_UID.context.pre
+2026-12-31 03:13:05.145570+0000 0x30422    Default     0x0                  90318  0    Dolphin: (RunningBoardServices) [com.apple.runningboard:connection] Initializing connection
+2026-12-31 03:13:05.145641+0000 0x30422    Default     0x0                  90318  0    Dolphin: (RunningBoardServices) [com.apple.runningboard:process] Removing all cached process handles
+2026-12-31 03:13:05.145710+0000 0x30430    Default     0x0                  90318  0    Dolphin: (RunningBoardServices) [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-31 03:13:05.145712+0000 0x30430    Default     0x0                  90318  0    Dolphin: (RunningBoardServices) [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-31 03:13:05.145719+0000 0x30430    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x6000014f5e00] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-31 03:13:05.145752+0000 0x30422    Info        0x0                  90318  0    Dolphin: (RunningBoardServices) [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "AudioHAL" ID:(null) target:90318>
+2026-12-31 03:13:05.146111+0000 0x2ed37    Default     0x73c11              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:connection] Incoming connection from 90318, user 501/501
+2026-12-31 03:13:05.146223+0000 0x2ed37    Default     0x73c11              154    0    runningboardd: (libxpc.dylib) [com.apple.xpc:connection] [0x7f9bc497aa30] activating connection: mach=false listener=false peer=true name=com.apple.runningboard.peer[90318].0x7f9bc497aa30
+2026-12-31 03:13:05.146430+0000 0x300c9    Info        0x0                  154    0    runningboardd: (RunningBoard) [com.apple.runningboard:message] PERF: Received request from [anon<Dolphin>(501):90318] (euid 501, auid 501) (persona (null)): handshakeWithRequest:
+2026-12-31 03:13:05.146446+0000 0x300c9    Default     0x73c12              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:connection] Setting client for [anon<Dolphin>(501):90318] as ready
+2026-12-31 03:13:05.147813+0000 0x300c9    Default     0x73c12              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:connection] Received handshake request from 90318 with 0 assertion descriptors
+2026-12-31 03:13:05.147906+0000 0x30428    Activity    0x73bbb              90318  0    Dolphin: (RunningBoardServices) didChangeInheritances
+2026-12-31 03:13:05.148140+0000 0x300c9    Default     0x73c12              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:connection] Handshake successful with 90318; sending response
+2026-12-31 03:13:05.148555+0000 0x30430    Default     0x0                  90318  0    Dolphin: (RunningBoardServices) [com.apple.runningboard:connection] Handshake succeeded
+2026-12-31 03:13:05.148571+0000 0x30430    Default     0x0                  90318  0    Dolphin: (RunningBoardServices) [com.apple.runningboard:connection] Identity resolved as anon<Dolphin>(501)
+2026-12-31 03:13:05.148789+0000 0x302bd    Info        0x0                  154    0    runningboardd: (RunningBoard) [com.apple.runningboard:message] PERF: Received request from [anon<Dolphin>(501):90318] (euid 501, auid 501) (persona (null)): acquireAssertionWithDescriptor:error:
+2026-12-31 03:13:05.148899+0000 0x302bd    Default     0x73c13              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Acquiring assertion targeting [anon<Dolphin>(501):90318] from originator [anon<Dolphin>(501):90318] with description <RBSAssertionDescriptor| "AudioHAL" 
+	<RBSDomainAttribute| domain:"com.apple.CoreAudio.HAL" name:"AudioHAL" sourceEnvironment:"(null)">
+	]>
+2026-12-31 03:13:05.148967+0000 0x302bd    Default     0x73c13              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Assertion 154-90318-991 (target:[anon<Dolphin>(501):90318]) will be created as active
+2026-12-31 03:13:05.149511+0000 0x300ca    Info        0x73c13              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:state] Process: [anon<Dolphin>(501):90318] has changes in inheritances: {(
+    <RBSInheritance| environment:(none) name:com.apple.launchservices.userfacing origID:154-124-986 0>,
+    <RBSInheritance| environment:(none) name:com.apple.launchservices.userfacing origID:154-124-986 0>,
+    <RBSInheritance| environment:(none) name:com.apple.launchservices.userfacing origID:154-124-985 0>
+)}
+2026-12-31 03:13:05.149521+0000 0x300ca    Info        0x73c13              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:assertion] Finished acquiring assertion 154-90318-991 (target:[anon<Dolphin>(501):90318])
+2026-12-31 03:13:05.149543+0000 0x302bd    Default     0x73c13              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 03:13:05.149544+0000 0x302bd    Default     0x73c13              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 03:13:05.149545+0000 0x302bd    Default     0x73c13              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring GPU update because this process is not GPU managed
+2026-12-31 03:13:05.149545+0000 0x302bd    Info        0x73c13              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring CPU limits because this process is not CPU limit managed
+2026-12-31 03:13:05.149545+0000 0x302bd    Default     0x73c13              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 03:13:05.152890+0000 0x30479    Info        0x0                  90318  0    Dolphin: (CoreAudio) [com.apple.coreaudio:AMCP]  51715                Configuration.cpp:532   Allow Smart Routing on macOS
+2026-12-31 03:13:05.153038+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:1250  initForMacOS
+2026-12-31 03:13:05.153765+0000 0x30479    Default     0x0                  90318  0    Dolphin: (libxpc.dylib) [com.apple.xpc:connection] [0x7f9993b45e10] activating connection: mach=true listener=false peer=false name=com.apple.audio.AudioSession
+2026-12-31 03:13:05.154502+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (AudioSessionServer) [com.apple.coreaudio:as_server] AVAudioSessionXPCServer.mm:754   New connection: <NSXPCConnection: 0x7ff22500ebf0> connection from pid 90318 on mach service named com.apple.audio.Au
+2026-12-31 03:13:05.154519+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (libxpc.dylib) [com.apple.xpc:connection] [0x7ff225010450] activating connection: mach=false listener=false peer=true name=com.apple.audio.AudioSession.peer[90318].0x7ff225010450
+2026-12-31 03:13:05.154849+0000 0x2f14b    Info        0x0                  80027  0    audiomxd: (AudioSessionServer) [com.apple.coreaudio:as_server]       AudioSessionInfo.mm:279   Attempting to create a new MXSession for client with PID 90318
+2026-12-31 03:13:05.154864+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXCoreSession- -[MXCoreSession initWithMXSession:clientPID:remoteDeviceID:auditToken:mxCoreSessionID:]: Created MXCoreSession with ID = 6 for clientWithPID = 90
+2026-12-31 03:13:05.154872+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSession- -[MXSession(InterfaceImpl) _init:clientType:mxCoreSessionID:remoteDeviceID:]: Created a new MXSession(ID = 1006), CoreSessionID = (6), clientPID = 90
+2026-12-31 03:13:05.154922+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (AudioSessionServer) [com.apple.coreaudio:as_server]   ServerSessionManager.mm:296   { "action":"create_session", "session":{"ID":"0x1389b005","name":"Dolphin(90318)"}, "details":{"PID":90318,"session_t
+2026-12-31 03:13:05.154928+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (AudioSessionServer) [com.apple.coreaudio:as_server]   ServerSessionManager.mm:895   Creating implicit audio app instance for 90318
+2026-12-31 03:13:05.155624+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (AudioSessionServer) [com.apple.coreaudio:as_server]   ServerSessionManager.mm:1063  Start process monitoring, pid = 90318, name = Dolphin
+2026-12-31 03:13:05.155639+0000 0x2f14b    Info        0x0                  80027  0    audiomxd: (RunningBoardServices) [com.apple.runningboard:process] Subscribing to death of process 90318
+2026-12-31 03:13:05.155949+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:1057  Created session with ID: 0x1389b005
+2026-12-31 03:13:05.156260+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:2837  --> setPlayState Started  Output {NullAudioDevice_UID, 0xa}
+2026-12-31 03:13:05.156299+0000 0x30479    Info        0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:2857  Devices are same: =0. Previous: {(
+)}. Current: {(
+    "NullAudioDevice_UID"
+)}
+2026-12-31 03:13:05.159530+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (AudioSessionServer) [com.apple.coreaudio:as_server] AVAudioSessionXPCServer.mm:2667  { "action":"update_running_state", "session":{"ID":"0x1389b005","name":"Dolphin(90318)"}, "details":{"deviceUIDs":[]
+2026-12-31 03:13:05.159564+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager requestForSharedOwnership:didNowPlayingInfoChange:didCategoryOrModeChange:]: Session <ID: 6, PID = 90318, Name = sid:0x1389
+2026-12-31 03:13:05.159585+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager requestForSharedOwnership:didNowPlayingInfoChange:didCategoryOrModeChange:]: Setting score as 201 for session <ID: 6, PID =
+2026-12-31 03:13:05.159636+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXCoreSession- -[MXCoreSession beginInterruption]: Session <ID: 6, PID = 90318, Name = sid:0x1389b005, Dolphin(90318), 'prim', BundleID = org.dolphin-emu.dolphi
+2026-12-31 03:13:05.159737+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager requestForSharedOwnership:didNowPlayingInfoChange:didCategoryOrModeChange:]: Session <ID: 6, PID = 90318, Name = sid:0x1389
+2026-12-31 03:13:05.159757+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager requestForSharedOwnership:didNowPlayingInfoChange:didCategoryOrModeChange:]: Setting score as 201 for session <ID: 6, PID =
+2026-12-31 03:13:05.159775+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager shouldRequestForForceHijack]: Found only 1 session={clientName:'sid:0x1389b005, Dolphin(90318), 'prim'', displayID:'org.dol
+2026-12-31 03:13:05.159996+0000 0x30428    Default     0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:3067  Could not find session ID 0x1389b005
+2026-12-31 03:13:05.160096+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:1245  Sent updated IOState to server: [0, 1]. BT device UIDS: {(
+)}
+2026-12-31 03:13:05.160098+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:2873  <-- setPlayState Server update was required.
+2026-12-31 03:13:05.164570+0000 0x304be    Default     0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:2837  --> setPlayState Stopped  Output {NullAudioDevice_UID, 0xa}
+2026-12-31 03:13:05.164604+0000 0x304be    Info        0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:2857  Devices are same: =0. Previous: {(
+    "NullAudioDevice_UID"
+)}. Current: {(
+)}
+2026-12-31 03:13:05.164907+0000 0x304c5    Default     0x0                  80027  0    audiomxd: (AudioSessionServer) [com.apple.coreaudio:as_server] AVAudioSessionXPCServer.mm:2667  { "action":"update_running_state", "session":{"ID":"0x1389b005","name":"Dolphin(90318)"}, "details":{"deviceUIDs":[]
+2026-12-31 03:13:05.164970+0000 0x304c5    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXCoreSession- -[MXCoreSession endInterruption:]: Session <ID: 6, PID = 90318, Name = sid:0x1389b005, Dolphin(90318), 'prim', BundleID = org.dolphin-emu.dolphin
+2026-12-31 03:13:05.164985+0000 0x304c5    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager requestForSharedOwnership:didNowPlayingInfoChange:didCategoryOrModeChange:]: Session <ID: 6, PID = 90318, Name = sid:0x1389
+2026-12-31 03:13:05.165006+0000 0x304c5    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager requestForSharedOwnership:didNowPlayingInfoChange:didCategoryOrModeChange:]: Setting score as 201 for session <ID: 6, PID =
+2026-12-31 03:13:05.165203+0000 0x304be    Default     0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:1245  Sent updated IOState to server: [0, 0]. BT device UIDS: {(
+)}
+2026-12-31 03:13:05.165205+0000 0x304be    Default     0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:2873  <-- setPlayState Server update was required.
+2026-12-31 03:13:05.168783+0000 0x2f104    Default     0x0                  177    0    coreaudiod: (CoreAudio)   HALB_PowerAssertion.cpp:153    HALB_PowerAssertion::Release: releasing power assertion ID 33371 of type 'PreventUserIdleSystemSleep' with name: 'com.apple.audio.NullAudioDevice_UID.conte
+2026-12-31 03:13:05.169993+0000 0x2ed37    Info        0x0                  154    0    runningboardd: (RunningBoard) [com.apple.runningboard:message] PERF: Received request from [anon<Dolphin>(501):90318] (euid 501, auid 501) (persona (null)): async_invalidateAssertionWithIdentifier:
+2026-12-31 03:13:05.170017+0000 0x2ed37    Default     0x73c18              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Invalidating assertion 154-90318-991 (target:[anon<Dolphin>(501):90318]) from originator [anon<Dolphin>(501):90318]
+2026-12-31 03:13:05.200315+0000 0x30479    Default     0x0                  90318  7    Dolphin: (SkyLight) [com.apple.SkyLight:default] server port 0x0001c70b, session port 0x00002517
+2026-12-31 03:13:05.274594+0000 0x2ed37    Default     0x73c1b              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 03:13:05.274595+0000 0x2ed37    Default     0x73c1b              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 03:13:05.274596+0000 0x2ed37    Default     0x73c1b              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring GPU update because this process is not GPU managed
+2026-12-31 03:13:05.274597+0000 0x2ed37    Info        0x73c1b              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring CPU limits because this process is not CPU limit managed
+2026-12-31 03:13:05.274597+0000 0x2ed37    Default     0x73c1b              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 03:13:05.274687+0000 0x302bd    Info        0x73c1b              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:state] Process: [anon<Dolphin>(501):90318] has changes in inheritances: {(
+    <RBSInheritance| environment:(none) name:com.apple.launchservices.userfacing origID:154-124-986 0>,
+    <RBSInheritance| environment:(none) name:com.apple.launchservices.userfacing origID:154-124-986 0>,
+    <RBSInheritance| environment:(none) name:com.apple.launchservices.userfacing origID:154-124-985 0>
+)}
+2026-12-31 03:13:05.402319+0000 0x30422    Info        0x0                  90318  0    Dolphin: (RunningBoardServices) [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "AudioHAL" ID:(null) target:90318>
+2026-12-31 03:13:05.403798+0000 0x304c0    Default     0x0                  177    0    coreaudiod: (CoreAudio)   HALB_PowerAssertion.cpp:115    HALB_PowerAssertion::Take: taking power assertion ID 33371 of type 'PreventUserIdleSystemSleep' with name: 'com.apple.audio.NullAudioDevice_UID.context.pre
+2026-12-31 03:13:05.405988+0000 0x302bd    Info        0x0                  154    0    runningboardd: (RunningBoard) [com.apple.runningboard:message] PERF: Received request from [anon<Dolphin>(501):90318] (euid 501, auid 501) (persona (null)): acquireAssertionWithDescriptor:error:
+2026-12-31 03:13:05.406114+0000 0x302bd    Default     0x73c1c              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Acquiring assertion targeting [anon<Dolphin>(501):90318] from originator [anon<Dolphin>(501):90318] with description <RBSAssertionDescriptor| "AudioHAL" 
+	<RBSDomainAttribute| domain:"com.apple.CoreAudio.HAL" name:"AudioHAL" sourceEnvironment:"(null)">
+	]>
+2026-12-31 03:13:05.406185+0000 0x302bd    Default     0x73c1c              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Assertion 154-90318-992 (target:[anon<Dolphin>(501):90318]) will be created as active
+2026-12-31 03:13:05.408326+0000 0x300ca    Default     0x73c1c              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 03:13:05.408327+0000 0x300ca    Default     0x73c1c              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 03:13:05.408328+0000 0x300ca    Default     0x73c1c              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring GPU update because this process is not GPU managed
+2026-12-31 03:13:05.408328+0000 0x300ca    Info        0x73c1c              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring CPU limits because this process is not CPU limit managed
+2026-12-31 03:13:05.408328+0000 0x300ca    Default     0x73c1c              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 03:13:05.408353+0000 0x2ed37    Info        0x73c1c              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:state] Process: [anon<Dolphin>(501):90318] has changes in inheritances: {(
+    <RBSInheritance| environment:(none) name:com.apple.launchservices.userfacing origID:154-124-986 0>,
+    <RBSInheritance| environment:(none) name:com.apple.launchservices.userfacing origID:154-124-986 0>,
+    <RBSInheritance| environment:(none) name:com.apple.launchservices.userfacing origID:154-124-985 0>
+)}
+2026-12-31 03:13:05.408373+0000 0x2ed37    Info        0x73c1c              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:assertion] Finished acquiring assertion 154-90318-992 (target:[anon<Dolphin>(501):90318])
+2026-12-31 03:13:05.410409+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:2837  --> setPlayState Started  Output {NullAudioDevice_UID, 0xa}
+2026-12-31 03:13:05.410426+0000 0x30479    Info        0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:2857  Devices are same: =0. Previous: {(
+)}. Current: {(
+    "NullAudioDevice_UID"
+)}
+2026-12-31 03:13:05.414477+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (AudioSessionServer) [com.apple.coreaudio:as_server] AVAudioSessionXPCServer.mm:2667  { "action":"update_running_state", "session":{"ID":"0x1389b005","name":"Dolphin(90318)"}, "details":{"deviceUIDs":[]
+2026-12-31 03:13:05.414538+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager requestForSharedOwnership:didNowPlayingInfoChange:didCategoryOrModeChange:]: Session <ID: 6, PID = 90318, Name = sid:0x1389
+2026-12-31 03:13:05.414546+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager requestForSharedOwnership:didNowPlayingInfoChange:didCategoryOrModeChange:]: Category/Mode changed -- The score for sid:0x1
+2026-12-31 03:13:05.414560+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager requestForSharedOwnership:didNowPlayingInfoChange:didCategoryOrModeChange:]: Setting score as 201 for session <ID: 6, PID =
+2026-12-31 03:13:05.414615+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXCoreSession- -[MXCoreSession beginInterruption]: Session <ID: 6, PID = 90318, Name = sid:0x1389b005, Dolphin(90318), 'prim', BundleID = org.dolphin-emu.dolphi
+2026-12-31 03:13:05.414650+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager requestForSharedOwnership:didNowPlayingInfoChange:didCategoryOrModeChange:]: Session <ID: 6, PID = 90318, Name = sid:0x1389
+2026-12-31 03:13:05.414696+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager requestForSharedOwnership:didNowPlayingInfoChange:didCategoryOrModeChange:]: Setting score as 201 for session <ID: 6, PID =
+2026-12-31 03:13:05.414702+0000 0x2f14b    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager shouldRequestForForceHijack]: Found only 1 session={clientName:'sid:0x1389b005, Dolphin(90318), 'prim'', displayID:'org.dol
+2026-12-31 03:13:05.414900+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:1245  Sent updated IOState to server: [0, 1]. BT device UIDS: {(
+)}
+2026-12-31 03:13:05.414902+0000 0x30479    Default     0x0                  90318  0    Dolphin: (AudioSession) [com.apple.coreaudio:as_client]   AVAudioSession_MacOS.mm:2873  <-- setPlayState Server update was required.
+2026-12-31 03:13:05.416570+0000 0x300b0    Default     0x0                  96     8    powerd: [com.apple.powerd:assertions] Process Dolphin.90318 Created PreventUserIdleDisplaySleep "Emulation Running" age:00:00:00  id:21474869857 [System: PrevIdle PrevDisp DeclUser BGTask IntPrevDisp NetAcc kCPU 
+2026-12-31 03:13:05.416708+0000 0x2f960    Info        0x0                  96     0    powerd: (RunningBoardServices) [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "App is holding power assertion" ID:(null) target:90318>
+2026-12-31 03:13:05.416998+0000 0x302bd    Default     0x73c20              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Acquiring assertion targeting [anon<Dolphin>(501):90318] from originator [osservice<com.apple.powerd>:96] with description <RBSAssertionDescriptor| "App 
+	<RBSDomainAttribute| domain:"com.apple.appnap" name:"PowerAssertion" sourceEnvironment:"(null)">,
+	<RBSAcquisitionCompletionAttribute| policy:AfterApplication>
+	]>
+2026-12-31 03:13:05.417108+0000 0x302bd    Default     0x73c20              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Assertion 154-96-994 (target:[anon<Dolphin>(501):90318]) will be created as active
+2026-12-31 03:13:05.417434+0000 0x302bd    Default     0x73c20              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 03:13:05.417434+0000 0x302bd    Default     0x73c20              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 03:13:05.417435+0000 0x302bd    Default     0x73c20              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring GPU update because this process is not GPU managed
+2026-12-31 03:13:05.417436+0000 0x302bd    Info        0x73c20              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring CPU limits because this process is not CPU limit managed
+2026-12-31 03:13:05.417436+0000 0x302bd    Default     0x73c20              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 03:13:05.417734+0000 0x300ca    Info        0x73c20              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:state] Process: [anon<Dolphin>(501):90318] has changes in inheritances: {(
+    <RBSInheritance| environment:(none) name:com.apple.launchservices.userfacing origID:154-124-986 0>,
+    <RBSInheritance| environment:(none) name:com.apple.launchservices.userfacing origID:154-124-986 0>,
+    <RBSInheritance| environment:(none) name:com.apple.launchservices.userfacing origID:154-124-985 0>
+)}
+2026-12-31 03:13:05.417747+0000 0x300ca    Info        0x73c20              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:assertion] Finished acquiring assertion 154-96-994 (target:[anon<Dolphin>(501):90318])
+2026-12-31 03:13:05.566586+0000 0x2b6      Default     0x0                  155    7    WindowServer: (SkyLight) [com.apple.SkyLight:default] [ ConnectionDebug ] Closing conn 0x3ac8b, PID 90318 in session 257 on console
+2026-12-31 03:13:05.567263+0000 0x2f951    Default     0x0                  374    0    pboard: (libxpc.dylib) [com.apple.xpc:connection] [0x7f816510df50] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.567378+0000 0x300d5    Default     0x0                  360    0    distnoted: (libxpc.dylib) [com.apple.xpc:connection] [0x7fa6bef7ec50] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.567384+0000 0x2f6df    Default     0x0                  124    0    launchservicesd: (libxpc.dylib) [com.apple.xpc:connection] [0x7f90b5a31420] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.567391+0000 0x3048c    Default     0x0                  190    0    analyticsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fa11e757c80] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.567396+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] CLIENT: 0x7f90b5a4ade0/90318 Received XPC_ERROR on connection from our client, so invalidating it and our connection.
+2026-12-31 03:13:05.567498+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] Destroying notification in event handler, notification=LSNotification: id=419 session=0x186a2  fPid=90318
+2026-12-31 03:13:05.567515+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] Destroying notification in event handler, notification=LSNotification: id=418 session=0x186a2  fPid=90318
+2026-12-31 03:13:05.567566+0000 0x3046f    Default     0x0                  367    0    WindowManager: (libxpc.dylib) [com.apple.xpc:connection] [0x7f80cd214df0] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.567574+0000 0x30446    Default     0x0                  380    0    lsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fb8d9244f40] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.567604+0000 0x3046f    Default     0x0                  367    0    WindowManager: [com.apple.windowmanagement:xpcconnection] Connection invalidated | (90318) Dolphin
+2026-12-31 03:13:05.567634+0000 0x30446    Default     0x0                  380    0    lsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fb8d905da90] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.567706+0000 0x841      Info        0x0                  367    0    WindowManager: [com.apple.windowmanagement:persistence] Beginning termination for 90318
+2026-12-31 03:13:05.567728+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] Destroying notification in event handler, notification=LSNotification: id=421 session=0x186a2  fPid=90318
+2026-12-31 03:13:05.567744+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] Destroying notification in event handler, notification=LSNotification: id=417 session=0x186a2  fPid=90318
+2026-12-31 03:13:05.567913+0000 0x2f6df    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] Destroying notification in event handler, notification=LSNotification: id=420 session=0x186a2  fPid=90318
+2026-12-31 03:13:05.568003+0000 0x300dd    Default     0x0                  372    0    talagentd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fe2d172b150] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.568078+0000 0x300dd    Default     0x0                  372    0    talagentd: (AppKit) [com.apple.AppKit:StateRestoration] -[_NSPersistentUIStorageServiceListener _removeConnectionIfActive:forURL:] url=<private> connection=<NSXPCConnection: 0x7fe2d1712020> connection from pid 90
+2026-12-31 03:13:05.568171+0000 0x2f955    Default     0x0                  373    0    Dock: (libxpc.dylib) [com.apple.xpc:connection] [0x7f7e7d227e60] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.568364+0000 0x300d8    Default     0x0                  124    0    launchservicesd: [com.apple.processmanager:front-35286506] SETFRONT: pid=377 asn=0x-0xe00e foreground=1 oldFrontPid=90318 oldFrontASN=0x-0x348245
+2026-12-31 03:13:05.568478+0000 0x302bd    Default     0x73c22              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Invalidating assertion 154-124-987 (target:[anon<Dolphin>(501):90318]) from originator [osservice<com.apple.coreservices.launchservicesd>:124]
+2026-12-31 03:13:05.568588+0000 0x300d8    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] Making App:"Finder" asn:0x0-e00e pid:377 refs=9 @ 0x7f90b580e960 into menu bar owning process, oldOwner=App:"Dolphin" asn:0x0-55055 pid:90318 refs=7 @ 0x7f90b594849
+2026-12-31 03:13:05.568741+0000 0x2ed06    Default     0x0                  155    0    WindowServer: (IOKit) [com.apple.iohid:default] Connection removed: IOHIDEventSystemConnection uuid:5365F682-242B-472F-AC36-A97F9425A6FE pid:90318 process:Dolphin type:Monitor entitlements:0x0 caller:GameControll
+2026-12-31 03:13:05.568935+0000 0x3002c    Default     0x0                  1      0    launchd: [gui/501 [100002]:] service inactive: com.apple.xpc.launchd.unmanaged.Dolphin.90318
+2026-12-31 03:13:05.568956+0000 0x3002c    Default     0x0                  1      0    launchd: [gui/501 [100002]:] removing inactive unmanaged service: com.apple.xpc.launchd.unmanaged.Dolphin.90318
+2026-12-31 03:13:05.572978+0000 0x300ba    Default     0x0                  80027  0    audiomxd: (libxpc.dylib) [com.apple.xpc:connection] [0x7ff225010450] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.573039+0000 0x300ba    Default     0x0                  80027  0    audiomxd: (AudioSessionServer) [com.apple.coreaudio:as_server] AVAudioSessionXPCServer.mm:782   Invalidated connection: <NSXPCConnection: 0x7ff22500ebf0> connection from pid 90318 on mach service named com.apple.
+2026-12-31 03:13:05.573046+0000 0x300ba    Default     0x0                  80027  0    audiomxd: (AudioSessionServer) [com.apple.coreaudio:as_server]   ServerSessionManager.mm:427   { "action":"destroy_session", "session":{"ID":"0x1389b005","name":"Dolphin(90318)"}, "details":null }
+2026-12-31 03:13:05.573049+0000 0x300ba    Default     0x0                  80027  0    audiomxd: (AudioSessionServer) [com.apple.coreaudio:as_server]   ServerSessionManager.mm:877   destroy audio app instance since was created implicitly by session creation and all sessions now gone (audio app: {"n
+2026-12-31 03:13:05.573121+0000 0x300ba    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXCoreSession- -[MXCoreSession endInterruption:]: Session <ID: 6, PID = 90318, Name = sid:0x1389b005, Dolphin(90318), 'prim', BundleID = org.dolphin-emu.dolphin
+2026-12-31 03:13:05.573142+0000 0x300ba    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager requestForSharedOwnership:didNowPlayingInfoChange:didCategoryOrModeChange:]: Session <ID: 6, PID = 90318, Name = sid:0x1389
+2026-12-31 03:13:05.573162+0000 0x300ba    Default     0x0                  80027  0    audiomxd: (MediaExperience) [com.apple.coremedia:] -MXSessionManager- -[MXSessionManager requestForSharedOwnership:didNowPlayingInfoChange:didCategoryOrModeChange:]: Setting score as 201 for session <ID: 6, PID =
+2026-12-31 03:13:05.573339+0000 0x300da    Default     0x0                  413    0    ViewBridgeAuxiliary: (libxpc.dylib) [com.apple.xpc:connection] [0x7fa06c807fe0] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.573402+0000 0x300da    Default     0x0                  413    0    ViewBridgeAuxiliary: (libxpc.dylib) [com.apple.xpc:connection] [0x7fa06bf12b10] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.579069+0000 0x303be    Default     0x0                  148    0    com.apple.cmio.registerassistantservice: (libxpc.dylib) [com.apple.xpc:connection] [0x7fd09c0120b0] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.580190+0000 0x2f113    Default     0x0                  475    0    CursorUIViewService: (libxpc.dylib) [com.apple.xpc:connection] [0x7f925a809150] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.584403+0000 0x300c9    Default     0x73c24              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Invalidating assertion 154-155-989 (target:[anon<Dolphin>(501):90318]) from originator [osservice<com.apple.WindowServer(88)>:155]
+2026-12-31 03:13:05.586072+0000 0x300c9    Default     0x0                  154    0    runningboardd: (libxpc.dylib) [com.apple.xpc:connection] [0x7f9bc497aa30] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.586104+0000 0x300c9    Default     0x0                  154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] XPC connection invalidated: [anon<Dolphin>(501):90318]
+2026-12-31 03:13:05.586175+0000 0x300c9    Default     0x73c26              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Invalidating assertion 154-124-986 (target:[anon<Dolphin>(501):90318]) from originator [osservice<com.apple.coreservices.launchservicesd>:124]
+2026-12-31 03:13:05.590960+0000 0x2f104    Default     0x0                  177    0    coreaudiod: (CoreAudio)   HALB_PowerAssertion.cpp:153    HALB_PowerAssertion::Release: releasing power assertion ID 33371 of type 'PreventUserIdleSystemSleep' with name: 'com.apple.audio.NullAudioDevice_UID.conte
+2026-12-31 03:13:05.594660+0000 0x2ed01    Default     0x0                  151    0    cfprefsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7f9f06027080] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.594858+0000 0x2ffd8    Default     0x0                  362    0    cfprefsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fc32ff2ee60] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.595430+0000 0x2addf    Default     0x0                  428    0    fontd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fbf3a84d700] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.595790+0000 0x300f0    Default     0x0                  382    0    csnameddatad: (libxpc.dylib) [com.apple.xpc:connection] [0x7fd6971059d0] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.595906+0000 0x3047d    Default     0x0                  319    0    appleeventsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fb29c210e30] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.595928+0000 0x3047d    Info        0x72e3e              319    0    appleeventsd: [com.apple.appleevents:connection] Recevied XPC_ERROR_CONNECTION_INVALID for peer=? peer-pid=90318, so unregistering any application with that pid.
+2026-12-31 03:13:05.595959+0000 0x3047d    Info        0x72e3e              319    0    appleeventsd: [com.apple.appleevents:connection] CONNECTION: releasing app App:"Dolphin"/"dolphin"/"org.dolphin-emu.dolphin" 90318/0x0:0x55055 ???? sess=100002 because we received error on its connection.
+2026-12-31 03:13:05.595965+0000 0x3047d    Info        0x72e3e              319    0    appleeventsd: [com.apple.appleevents:connection] REMOVING: conn:0x0x7fb29c210e30 - 90318 from sAllConnectionSetP
+2026-12-31 03:13:05.595965+0000 0x300f4    Default     0x0                  112    0    iconservicesd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fc5c7207240] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.597146+0000 0x300f3    Default     0x0                  383    0    com.apple.hiservices-xpcservice: (libxpc.dylib) [com.apple.xpc:connection] [0x7fd3d480c7c0] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.597212+0000 0x300f5    Default     0x0                  401    0    iconservicesagent: (libxpc.dylib) [com.apple.xpc:connection] [0x7fde592430f0] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.597277+0000 0x2fcf6    Default     0x0                  364    0    gamecontrollerd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fe8fe713d80] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.597349+0000 0x2fcf6    Info        0x73bc3              364    0    gamecontrollerd: (GameControllerFoundation) [com.apple.gamecontroller.hid:Common] Connection invalidated: <_GCAppClientConnection remote.pid: 90318>
+2026-12-31 03:13:05.597359+0000 0x3049b    Default     0x0                  1587   0    audioanalyticsd: (libxpc.dylib) [com.apple.xpc:connection] [0x7fd82300cc80] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.601655+0000 0x9a9      Default     0x0                  424    0    AudioComponentRegistrar: (libxpc.dylib) [com.apple.xpc:connection] [0x7fb0c3d09dd0] invalidated because the client process (pid 90318) either cancelled the connection or exited
+2026-12-31 03:13:05.623308+0000 0x300c9    Default     0x73c2a              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] [anon<Dolphin>(501):90318] termination reported by proc_exit
+2026-12-31 03:13:05.623382+0000 0x2dd83    Info        0x0                  122    0    opendirectoryd: [com.apple.opendirectoryd:session] PID: 90318, Client: 'Dolphin', exited with 0 session(s), 0 node(s) and 0 active request(s)
+2026-12-31 03:13:05.623486+0000 0x3002c    Default     0x0                  1      0    launchd: [system:] removing child: pid/90318
+2026-12-31 03:13:05.623510+0000 0x263fa    Info        0x0                  158    0    coreservicesd: (CarbonCore) [com.apple.CarbonCore:coreservicesdaemon] noteTaskGone():noteTaskGone(), sessionID=100 clientPID=90318 clientUID=501 fServices.count() = 1 fCacheables.count() = 1
+2026-12-31 03:13:05.623513+0000 0x263fa    Info        0x0                  158    0    coreservicesd: (CarbonCore) [com.apple.CarbonCore:sharedcache] clientDetached (<private>) Note client death for 90318 [501]
+2026-12-31 03:13:05.623550+0000 0x263fa    Info        0x0                  158    0    coreservicesd: (CarbonCore) [com.apple.CarbonCore:coreservicesdaemon] noteTaskGone():noteTaskGone(), sessionID=110 clientPID=90318 clientUID=501 fServices.count() = 0 fCacheables.count() = 1
+2026-12-31 03:13:05.623550+0000 0x263fa    Info        0x0                  158    0    coreservicesd: (CarbonCore) [com.apple.CarbonCore:sharedcache] clientDetached (<private>) Note client death for 90318 [501]
+2026-12-31 03:13:05.623571+0000 0x263fa    Info        0x0                  158    0    coreservicesd: (CarbonCore) [com.apple.CarbonCore:coreservicesdaemon] noteTaskGone():noteTaskGone(), sessionID=100 clientPID=90318 clientUID=501 fServices.count() = 1 fCacheables.count() = 1
+2026-12-31 03:13:05.623572+0000 0x263fa    Info        0x0                  158    0    coreservicesd: (CarbonCore) [com.apple.CarbonCore:sharedcache] clientDetached (<private>) Note client death for 90318 [501]
+2026-12-31 03:13:05.623631+0000 0x300d7    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] DEATH: Received pid death for 90318, found application App:"Dolphin" asn:0x0-55055 pid:90318 refs=6 @ 0x7f90b5948490 in session "LSSession:id=100002 @ 0x7f90b580bac
+2026-12-31 03:13:05.623636+0000 0x300d7    Default     0x0                  124    0    launchservicesd: [com.apple.processmanager:front-35286506] QUITTING: pid=90318 asn=0x-0x55055 foreground=1 wasFront=0
+2026-12-31 03:13:05.623646+0000 0x300b0    Default     0x0                  96     8    powerd: [com.apple.powerd:assertions] Process Dolphin.90318 ClientDied PreventUserIdleDisplaySleep "Emulation Running" age:00:00:00  id:21474869857 [System: PrevIdle PrevDisp DeclUser BGTask IntPrevDisp NetAcc kC
+2026-12-31 03:13:05.623663+0000 0x300d7    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] ADDING: App:"Dolphin" asn:0x0-55055 pid:90318 refs=6 @ 0x7f90b5948490 exitStatus=0
+2026-12-31 03:13:05.623711+0000 0x300d7    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] ADDING { "ApplicationType"="Foreground", , "CFBundleExecutablePath"="/Users/runner/Library/Application Support/Omoio/dolphin/app/Dolphin.app/Contents/MacOS/Dolphin"
+2026-12-31 03:13:05.624006+0000 0x300c9    Default     0x73c2b              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Invalidating assertion 154-96-994 (target:[anon<Dolphin>(501):90318]) from originator [osservice<com.apple.powerd>:96]
+2026-12-31 03:13:05.625097+0000 0x300d7    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] DEATH: Removing app App:"Dolphin" asn:0x0-55055 pid:90318 refs=5 @ 0x7f90b5948490 from sRunningBoardDeathNotificationsSetRef.
+2026-12-31 03:13:05.625104+0000 0x300d7    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] Sending exit status and unregister application, app=App:"Dolphin" asn:0x0-55055 pid:90318 refs=4 @ 0x7f90b5948490, exitStatus=0
+2026-12-31 03:13:05.625128+0000 0x300d7    Info        0x0                  124    0    launchservicesd: [com.apple.launchservices:cas] virtual LSApplication::~LSApplication(), application [ 0x0-0x55055]  pid=90318 "Dolphin" @ 0x7f90b59484a0 being deleted, refs=1
+2026-12-31 03:13:05.625413+0000 0x2f966    Info        0x0                  110    0    warmd: [com.apple.warmd:logging] <private> [90318] (<private>, <private>) quit
+2026-12-31 03:13:05.625759+0000 0x300c9    Default     0x73c2c              154    7    runningboardd: (RunningBoard) [com.apple.runningboard:ttl] Invalidating assertion 154-124-985 (target:[anon<Dolphin>(501):90318]) from originator [osservice<com.apple.coreservices.launchservicesd>:124]
+2026-12-31 03:13:05.723487+0000 0x302bd    Default     0x73c2a              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] Removing process: [anon<Dolphin>(501):90318]
+2026-12-31 03:13:05.723571+0000 0x302bd    Info        0x73c2a              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:job] Cleaning out [anon<Dolphin>(501):90318] from job manager
+2026-12-31 03:13:05.723579+0000 0x302bd    Default     0x73c2a              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:general] removeJobWithInstance called for identity without existing job [anon<Dolphin>(501):90318]
+2026-12-31 03:13:05.723583+0000 0x302bd    Default     0x73c2a              154    0    runningboardd: (RunningBoard) [com.apple.runningboard:process] Removing assertions for terminated process: [anon<Dolphin>(501):90318]
+2026-12-31 03:13:05.724621+0000 0x300ba    Default     0x70249              80027  0    audiomxd: (RunningBoardServices) [com.apple.runningboard:process] Firing exit handlers for 90318 with context <RBSProcessExitContext| unknown>
+2026-12-31 03:13:05.724667+0000 0x300ba    Default     0x70249              80027  0    audiomxd: (AudioSessionServer) [com.apple.coreaudio:as_server]   ServerSessionManager.mm:1068  Monitored process died, pid = 90318, name = Dolphin
+2026-12-31 03:13:07.903990+0000 0x3053a    Default     0x0                  90375  0    log: [com.apple.log:] log run noninteractively, parent: 89954 (bash), args: 'log' 'show' '--last' '15s' '--info' '--debug' '--predicate' 'eventMessage CONTAINS "90318" OR processID == 90318'
