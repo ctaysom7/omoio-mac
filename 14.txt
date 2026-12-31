@@ -1,0 +1,20 @@
+total 49080
+drwxr-xr-x  3 runner  staff        96 Dec 31 03:01 .
+drwxr-xr-x  6 runner  staff       192 Dec 31 03:01 ..
+-rwxr-xr-x  1 runner  staff  25127616 Dec 31 03:01 omoio
+run 1 pid 22926 running after 16s
+run 2 pid 23853 running after 15s
+run 3 pid 24441 running after 16s
+run 4 pid 25291 running after 17s
+run 5 pid 26237 GONE after 6s
+now.sh: line 10: kill: (26237) - No such process
+run 6 pid 26657 running after 16s
+Omoio, as it ended without a game window: Dolphin had started the disc. The devices it had added, in order: Quartz/0/Keyboard & Mouse, Quartz/0/Keyboard & Mouse
+Omoio's note: Dolphin ended with exit code 0, the code a program gives when it ends on its own.
+32:28:268 Common/FileUtil.cpp:175 W[COMMON]: Delete: /Users/runner/Library/Application Support/Omoio/dolphin/User/Backup/SYSCONF does not exist
+Omoio, as it ended without a game window: Dolphin had started the disc. The devices it had added, in order: Quartz/0/Keyboard & Mouse, Quartz/0/Keyboard & Mouse
+Omoio's note: Dolphin ended with exit code 0, the code a program gives when it ends on its own.
+Omoio, 0:04 into the game: stopped the emulator, which said it won't start the game: Dolphin stopped before the game started. The disc image may be damaged or incomplete. Copy the disc again, then import it.
+Omoio, 0:04 into the game: stopped: the emulator was ended after 0.0 seconds, as it couldn't be asked to close or didn't
+Omoio, as it ended without a game window: Dolphin had started the disc. The devices it had added, in order: Quartz/0/Keyboard & Mouse, Quartz/0/Keyboard & Mouse
+exit 0
