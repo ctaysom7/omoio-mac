@@ -62,6 +62,13 @@
 //! lines 731 to 740). On a DualShock 4 SDL keeps a report with a wrong CRC
 //! until it has had three right ones (`HIDAPI_DriverPS4_IsPacketValid`,
 //! `SDL_hidapi_ps4.c` lines 1224 to 1236), and so does this.
+//!
+//! On Linux the kernel's own drivers (hid-playstation, hid-sony and
+//! hid-nintendo) read these pads and gilrs hears them through them, so no
+//! report is read here and most of this is not used. On a Mac nothing does,
+//! and hid_mac.rs passes the pads' reports on to here.
+
+#![cfg_attr(unix, allow(dead_code))]
 
 use crate::core::pad_state::Pushed;
 use std::time::Instant;
@@ -470,7 +477,89 @@ mod imp {
     }
 }
 
-#[cfg(not(windows))]
+#[cfg(target_os = "macos")]
+pub use imp::{arrived, left, report};
+
+#[cfg(target_os = "macos")]
+mod imp {
+    use super::{Decoder, Found, Heard};
+    use std::sync::{Mutex, MutexGuard, PoisonError};
+    use std::time::Instant;
+
+    /// One pad being read, by the number hid_mac.rs has for it.
+    struct Reading {
+        id: usize,
+        pad: Found,
+        decoder: Decoder,
+        last: Option<Heard>,
+    }
+
+    /// In the order found.
+    #[derive(Default)]
+    pub(super) struct Readings(Vec<Reading>);
+
+    impl Readings {
+        pub(super) fn arrived(&mut self, id: usize, product: u16, bluetooth: bool) {
+            if let Some(model) = super::model(product) {
+                let pad = Found { product, bluetooth };
+                self.0.push(Reading { id, pad, decoder: Decoder::new(model), last: None });
+            }
+        }
+
+        pub(super) fn left(&mut self, id: usize) {
+            self.0.retain(|reading| reading.id != id);
+        }
+
+        pub(super) fn report(&mut self, id: usize, report: &[u8]) {
+            let Some(reading) = self.0.iter_mut().find(|reading| reading.id == id) else { return };
+            if let Some(found) = reading.decoder.read(report) {
+                reading.last = Some(Heard::after(reading.last.as_ref(), found, Instant::now()));
+            }
+        }
+
+        pub(super) fn heard(&self, product: u16, nth: usize) -> Option<Heard> {
+            self.0.iter().filter(|reading| reading.pad.product == product).nth(nth)?.last.clone()
+        }
+
+        pub(super) fn found(&self) -> Vec<Found> {
+            self.0.iter().map(|reading| reading.pad).collect()
+        }
+    }
+
+    static READINGS: Mutex<Readings> = Mutex::new(Readings(Vec::new()));
+
+    fn readings() -> MutexGuard<'static, Readings> {
+        READINGS.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    pub fn arrived(id: usize, product: u16, bluetooth: bool) {
+        readings().arrived(id, product, bluetooth);
+    }
+
+    pub fn left(id: usize) {
+        readings().left(id);
+    }
+
+    pub fn report(id: usize, report: &[u8]) {
+        readings().report(id, report);
+    }
+
+    pub fn heard(product: u16, nth: usize) -> Option<Heard> {
+        watch();
+        readings().heard(product, nth)
+    }
+
+    pub fn found() -> Vec<Found> {
+        watch();
+        readings().found()
+    }
+
+    pub fn watch() {
+        crate::hid_mac::watch();
+    }
+}
+
+#[cfg(target_os = "linux")]
 mod imp {
     use super::Heard;
 
@@ -555,6 +644,22 @@ mod tests {
         report.extend(triggers);
         report.extend([0x33u8; 30]);
         sealed(report)
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn two_pads_on_a_mac_are_heard_apart_until_they_leave() {
+        let mut readings = imp::Readings::default();
+        readings.arrived(1, 0x0CE6, false);
+        readings.arrived(2, 0x0CE6, true);
+        readings.arrived(3, 0x1234, true);
+        assert_eq!(readings.found().len(), 2, "only pads this reads");
+        readings.report(2, &dualsense_full([128; 4], [0x28, 0, 0x01], [0; 2]));
+        assert_eq!(readings.heard(0x0CE6, 0), None);
+        let heard = readings.heard(0x0CE6, 1).unwrap();
+        assert!(heard.full && heard.held.contains(&"South") && heard.held.contains(&"Guide"), "{heard:?}");
+        readings.left(1);
+        assert!(readings.heard(0x0CE6, 0).is_some(), "the second is the first now");
     }
 
     fn read(model: Model, report: &[u8]) -> Option<Report> {

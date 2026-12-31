@@ -41,11 +41,20 @@ use crate::backends::Listed;
 use crate::core::infinity::PLACES;
 use crate::core::toys::ToyFigure;
 use std::path::Path;
+#[cfg(windows)]
 use windows::Win32::Foundation::HWND;
+#[cfg(windows)]
 use windows::Win32::UI::Accessibility::{
     IUIAutomationElement, UIA_ButtonControlTypeId, UIA_ComboBoxControlTypeId, UIA_EditControlTypeId,
 };
+#[cfg(windows)]
 use windows::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
+#[cfg(unix)]
+use crate::win_types::{HWND};
+#[cfg(unix)]
+use crate::backends::qt::{IUIAutomationElement, UIA_ButtonControlTypeId, UIA_ComboBoxControlTypeId, UIA_EditControlTypeId};
+#[cfg(unix)]
+use crate::keys::{VK_ESCAPE};
 
 /// Dolphin's windows, as InfinityBaseWindow.cpp titles them (lines 41, 199,
 /// 147 and 295).

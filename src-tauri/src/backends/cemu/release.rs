@@ -48,7 +48,7 @@ use serde::Deserialize;
 
 pub struct Release {
     pub tag: &'static str,
-    /// The Windows build, from the project's GitHub releases.
+    /// The build for this system, from the project's GitHub releases.
     pub download: &'static str,
     /// The file's name, which is what it is saved as while it downloads.
     pub file: &'static str,
@@ -57,6 +57,7 @@ pub struct Release {
 }
 
 /// What everyone gets.
+#[cfg(windows)]
 pub const OMOIO: Release = Release {
     tag: "v2.6-4",
     download: "https://github.com/Bertrram/Cemu/releases/download/v2.6-4/cemu-2.6-4-windows-x64.zip",
@@ -67,6 +68,7 @@ pub const OMOIO: Release = Release {
 /// The official Cemu, which a player can switch to on the Emulators screen.
 /// It is what Omoio installed until 0.3.3, and the portal menu goes through
 /// its windows as it did then (portal.rs).
+#[cfg(windows)]
 pub const OFFICIAL: Release = Release {
     tag: "v2.6",
     download: "https://github.com/cemu-project/Cemu/releases/download/v2.6/cemu-2.6-windows-x64.zip",
@@ -74,14 +76,53 @@ pub const OFFICIAL: Release = Release {
     sha256: "a6bcc2bc42a362d10213819948f3152fae7d47f70067f25939b51d3ddcfb0896",
 };
 
+/// What everyone gets. On Linux it comes inside Omoio's package instead of
+/// being downloaded: `file` is its name among Omoio's resources, and its
+/// SHA-256 lies beside it there (unpack_linux.rs).
+#[cfg(target_os = "linux")]
+pub const OMOIO: Release = Release {
+    tag: "v2.6-4",
+    download: "",
+    file: "cemu-2.6-4-linux-x64.tar.zst",
+    sha256: "",
+};
+
+/// The official Cemu, which a player can switch to on the Emulators screen,
+/// as its AppImage (SHA-256 checked on 27 December 2026).
+#[cfg(target_os = "linux")]
+pub const OFFICIAL: Release = Release {
+    tag: "v2.6",
+    download: "https://github.com/cemu-project/Cemu/releases/download/v2.6/Cemu-2.6-x86_64.AppImage",
+    file: "Cemu-2.6-x86_64.AppImage",
+    sha256: "0c20c4aeb800bb13d9bab9474ef45a6f8fcde6402cad9b32ac2a1bbd03186313",
+};
+
+/// The official Cemu, built for Intel Macs, which Apple Silicon runs through
+/// Rosetta (SHA-256 checked on 29 December 2026). Omoio's own additions aren't
+/// built for the Mac yet, so this is what everyone gets there.
+#[cfg(target_os = "macos")]
+pub const OFFICIAL: Release = Release {
+    tag: "v2.6",
+    download: "https://github.com/cemu-project/Cemu/releases/download/v2.6/cemu-2.6-macos-12-x64.dmg",
+    file: "cemu-2.6-macos-12-x64.dmg",
+    sha256: "698c4b298f94983e4d6c30e9687ba8ff05094dd3930837c5104cddc0b0a49e4e",
+};
+#[cfg(target_os = "macos")]
+pub const OMOIO: Release = OFFICIAL;
+
 /// The faster Cemu, which a player can switch to on the Emulators screen.
 /// Without a `download` and a `sha256` no screen offers it.
+#[cfg(windows)]
 pub const FASTER: Release = Release {
     tag: "v2.6-6",
     download: "https://github.com/Bertrram/Cemu/releases/download/v2.6-6/cemu-2.6-6-windows-x64.zip",
     file: "cemu-2.6-6-windows-x64.zip",
     sha256: "dd718e6f7ff7704d7a0641319749ce7c6ab013b34514c74eea3a2fa4755d2c7b",
 };
+
+/// No faster build is made for Linux or the Mac yet, so no screen offers one.
+#[cfg(unix)]
+pub const FASTER: Release = Release { tag: "v2.6-6", download: "", file: "", sha256: "" };
 
 /// The first of Omoio's builds made from Cemu's main branch rather than from
 /// v2.6, by the number after the dash. It has SDL 3 and wxWidgets 3.3 in it;
@@ -116,6 +157,7 @@ impl Build {
     /// gives Omoio's usual one, which is then the one chosen.
     pub fn to_install(self) -> (Build, &'static Release) {
         match (self, faster()) {
+            _ if cfg!(target_os = "macos") => (Build::Official, &OFFICIAL),
             (Build::Official, _) => (self, &OFFICIAL),
             (Build::Faster, Some(faster)) => (self, faster),
             _ => (Build::Omoio, &OMOIO),
@@ -246,6 +288,20 @@ mod tests {
     use super::*;
     use crate::core::versions::is_newer_release;
 
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_linux_downloads_are_the_tagged_releases() {
+        assert_eq!(version(), "2.6-4");
+        assert_eq!(OFFICIAL.version(), "2.6");
+        assert!(OFFICIAL.download.starts_with("https://github.com/cemu-project/Cemu/"), "Cemu's own");
+        assert!(OFFICIAL.download.ends_with(&format!("/releases/download/{}/{}", OFFICIAL.tag, OFFICIAL.file)));
+        assert_eq!(OFFICIAL.sha256.len(), 64);
+        assert!(OFFICIAL.sha256.bytes().all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase()));
+        assert_eq!(OMOIO.file, format!("cemu-{}-linux-x64.tar.zst", version()));
+        assert!(OMOIO.download.is_empty(), "packaged, not downloaded");
+    }
+
+    #[cfg(windows)]
     #[test]
     fn the_downloads_are_the_tagged_releases() {
         assert_eq!(version(), "2.6-4");
@@ -278,7 +334,8 @@ mod tests {
         }
         assert_eq!(on_faster(Some(FASTER.version())), Some(true), "whoever has it is shown the way back");
         let (build, release) = Build::Faster.to_install();
-        assert_eq!(build, if out { Build::Faster } else { Build::Omoio });
+        let usual = if cfg!(target_os = "macos") { Build::Official } else { Build::Omoio };
+        assert_eq!(build, if out { Build::Faster } else { usual });
         assert_eq!(release.tag, if out { FASTER.tag } else { OMOIO.tag });
     }
 
@@ -321,6 +378,28 @@ mod tests {
         assert!(!chosen_official(true, None), "gone");
     }
 
+    /// Omoio's own isn't built for it yet.
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn a_mac_gets_the_official_cemu_whatever_is_chosen() {
+        for build in [Build::Omoio, Build::Official, Build::Faster] {
+            let (build, release) = build.to_install();
+            assert_eq!((build, release.tag), (Build::Official, "v2.6"));
+        }
+        assert!(release_is_whole(&OFFICIAL));
+        assert_eq!(version(), "2.6");
+        assert!(is_newer_release(version(), "2.5") && !is_newer_release(version(), "2.6"));
+        assert!(!is_newer_release(version(), "2.7"), "a newer Cemu is never taken back");
+        assert!(lacks_toys(Some(version())), "it has no way to fill the Toy Pad");
+    }
+
+    #[cfg(target_os = "macos")]
+    fn release_is_whole(release: &Release) -> bool {
+        release.download.ends_with(&format!("/releases/download/{}/{}", release.tag, release.file))
+            && release.sha256.len() == 64
+    }
+
+    #[cfg(not(target_os = "macos"))]
     #[test]
     fn an_older_cemu_is_updated_to_the_checked_release_and_no_further() {
         // What the update check does with `newest_version`, which is this
@@ -338,12 +417,14 @@ mod tests {
     fn omoios_builds_are_told_from_cemus_own() {
         assert_eq!(omoios_build("2.6-2"), Some(2));
         assert_eq!(omoios_build("v2.6-10"), Some(10));
+        #[cfg(not(target_os = "macos"))]
         assert_eq!(omoios_build(version()), Some(4), "what everyone gets is one of them");
         for other in ["2.6", "2.7", "2.6.1", "2.0-94", "2.6-", "2.6-3-dirty", ""] {
             assert_eq!(omoios_build(other), None, "{other}");
         }
     }
 
+    #[cfg(not(target_os = "macos"))]
     #[test]
     fn the_figures_are_read_again_only_from_a_cemu_that_lists_others() {
         assert_eq!(figures_as_of("2.6-3"), figures_as_of(version()));
@@ -357,6 +438,7 @@ mod tests {
     fn only_a_cemu_known_to_lack_the_toys_is_told_so() {
         assert!(lacks_toys(Some(OFFICIAL.version())));
         assert!(lacks_toys(Some("2.6-1")) && lacks_toys(Some("2.6-2")));
+        #[cfg(not(target_os = "macos"))]
         assert!(!lacks_toys(Some(version())), "what everyone gets has them");
         assert!(!lacks_toys(Some("2.6-4")) && !lacks_toys(Some(FASTER.version())));
         assert!(!lacks_toys(None), "not known, so not said");

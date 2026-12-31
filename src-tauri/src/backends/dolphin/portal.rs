@@ -19,35 +19,59 @@
 //! same way (backends/qt.rs).
 
 use crate::backends::qt::{
-    self, all_windows, arrives, class, gone, hide, key, name, open_menus, out_of_sight, owned_by, process_of,
+    self, all_windows, arrives, class, gone, hide, key, name, open_menus, out_of_sight, owned_by,
     showing, soon, title, value, visible, Automation as Qt, WAIT,
 };
+use crate::backends::qt::process_of;
 use super::figure_list;
 use crate::backends::Listed;
 use crate::core::figures::{self, Character};
 use std::path::Path;
 use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
+#[cfg(windows)]
 use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
+#[cfg(windows)]
 use windows::Win32::UI::Accessibility::{
     IUIAutomationElement, UIA_ButtonControlTypeId, UIA_CheckBoxControlTypeId, UIA_CustomControlTypeId, UIA_EditControlTypeId,
     UIA_GroupControlTypeId, UIA_ListControlTypeId, UIA_ListItemControlTypeId, UIA_RadioButtonControlTypeId,
 };
+#[cfg(windows)]
 use windows::Win32::UI::Input::KeyboardAndMouse::{
     SendInput, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYBD_EVENT_FLAGS, KEYEVENTF_KEYUP, VK_ESCAPE, VK_HOME,
     VK_LMENU, VK_NEXT, VK_RETURN, VK_TAB,
 };
+#[cfg(windows)]
 use windows::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, PostMessageW, SetForegroundWindow, WM_CLOSE};
+#[cfg(unix)]
+use crate::win_types::{HWND, LPARAM, WPARAM, GetForegroundWindow, PostMessageW, WM_CLOSE};
+#[cfg(unix)]
+use crate::backends::qt::{
+    IUIAutomationElement, UIA_ButtonControlTypeId, UIA_CheckBoxControlTypeId, UIA_CustomControlTypeId,
+    UIA_EditControlTypeId, UIA_GroupControlTypeId, UIA_ListControlTypeId, UIA_ListItemControlTypeId,
+    UIA_RadioButtonControlTypeId,
+};
+#[cfg(unix)]
+use crate::keys::{VK_ESCAPE, VK_HOME, VK_NEXT, VK_RETURN, VK_TAB};
 
 /// How many figures Dolphin's portal holds (`MAX_SKYLANDERS` in
 /// Core/IOS/USB/Emulated/Skylanders/Skylander.h).
 pub const SLOTS: usize = 16;
 
+#[cfg(windows)]
 /// What Qt's Windows platform is told, so Dolphin opens Qt's own file
 /// windows, which answer UI Automation like the rest of it, rather than
 /// Windows' own. Dolphin asks for its files through Qt's plain
 /// `QFileDialog` calls (`QtUtils/DolphinFileDialog.cpp`).
 pub const QT_PLATFORM: &str = "windows:dialogs=none";
+/// Qt's X11 platform. Its file windows are Qt's own as long as no platform
+/// theme asks the desktop for one, which Omoio sees to as it starts (lib.rs).
+#[cfg(target_os = "linux")]
+pub const QT_PLATFORM: &str = "xcb";
+/// Qt's platform on a Mac, the only one an emulator for it comes with: told of
+/// another, it ends as it starts.
+#[cfg(target_os = "macos")]
+pub const QT_PLATFORM: &str = "cocoa";
 
 /// Dolphin's windows, as `SkylanderPortalWindow.cpp` titles them.
 const MANAGER: &str = "Skylanders Manager";
@@ -189,17 +213,23 @@ pub fn give_back_to_game(pid: u32) {
     let Some(game) = game.filter(|&game| game != front) else {
         return;
     };
+    #[cfg(unix)]
+    crate::x11::request_activation(game.id(), front.id());
+    #[cfg(windows)]
     if unsafe { SetForegroundWindow(game) }.as_bool() {
         return;
     }
-    let alt = |flags| INPUT {
-        r#type: INPUT_KEYBOARD,
-        Anonymous: INPUT_0 { ki: KEYBDINPUT { wVk: VK_LMENU, dwFlags: flags, ..Default::default() } },
-    };
-    let presses = [alt(KEYBD_EVENT_FLAGS(0)), alt(KEYEVENTF_KEYUP)];
-    unsafe {
-        SendInput(&presses, std::mem::size_of::<INPUT>() as i32);
-        let _ = SetForegroundWindow(game);
+    #[cfg(windows)]
+    {
+        let alt = |flags| INPUT {
+            r#type: INPUT_KEYBOARD,
+            Anonymous: INPUT_0 { ki: KEYBDINPUT { wVk: VK_LMENU, dwFlags: flags, ..Default::default() } },
+        };
+        let presses = [alt(KEYBD_EVENT_FLAGS(0)), alt(KEYEVENTF_KEYUP)];
+        unsafe {
+            SendInput(&presses, std::mem::size_of::<INPUT>() as i32);
+            let _ = SetForegroundWindow(game);
+        }
     }
 }
 
@@ -356,7 +386,26 @@ pub fn ask_to_close(pid: u32) -> bool {
             .into_iter()
             .find(|&window| !owned_by(pid, window) && is_game_title(&title(window)))
     });
-    window.is_some_and(|window| unsafe { PostMessageW(Some(window), WM_CLOSE, WPARAM(0), LPARAM(0)) }.is_ok())
+    let asked = window.is_some_and(|window| unsafe { PostMessageW(Some(window), WM_CLOSE, WPARAM(0), LPARAM(0)) }.is_ok());
+    #[cfg(target_os = "macos")]
+    let asked = asked || ask_by_signal(pid);
+    asked
+}
+
+/// Asks Dolphin to close without its windows, which Omoio may not work on a
+/// Mac until the player allows it. Dolphin closes its main window on a SIGTERM
+/// (`MainWindow::OnSignal`, DolphinQt/MainWindow.cpp) and writes everything
+/// out. A second one ends it on the spot (`SignalDaemon::HandleInterrupt`), so
+/// each Dolphin gets one.
+#[cfg(target_os = "macos")]
+fn ask_by_signal(pid: u32) -> bool {
+    static ASKED: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+    if pid <= 1 {
+        return false;
+    }
+    // SAFETY: a signal to the emulator Omoio started.
+    ASKED.swap(pid, std::sync::atomic::Ordering::Relaxed) == pid
+        || unsafe { libc::kill(pid as libc::pid_t, libc::SIGTERM) } == 0
 }
 
 fn check(slot: usize) -> Result<(), String> {

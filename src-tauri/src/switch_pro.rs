@@ -21,6 +21,13 @@
 //! A pad gilrs doesn't list at all is read from its simple reports here too
 //! (`reported`), so pads.rs can list it. On a cable a Pro Controller may send
 //! nothing until Steam or an emulator has started it.
+//!
+//! On Linux the kernel's own drivers (hid-playstation, hid-sony and
+//! hid-nintendo) read these pads and gilrs hears them through them, so no
+//! report is read here and most of this is not used. On a Mac nothing does,
+//! and hid_mac.rs passes the pads' reports on to here.
+
+#![cfg_attr(unix, allow(dead_code))]
 
 use crate::core::pad_state::Pushed;
 
@@ -453,7 +460,87 @@ mod imp {
 #[cfg(windows)]
 pub(crate) use imp::{hid_paths, open_shared};
 
-#[cfg(not(windows))]
+/// Whether these are the ids of a pad this reads.
+#[cfg(target_os = "macos")]
+pub fn reads(vendor: u16, product: u16) -> bool {
+    (vendor, product) == (0x057E, 0x2009)
+}
+
+#[cfg(target_os = "macos")]
+pub use imp::{arrived, left, report};
+
+#[cfg(target_os = "macos")]
+mod imp {
+    use super::Pushed;
+    use std::sync::{Mutex, MutexGuard, PoisonError};
+    use std::time::{Duration, Instant};
+
+    /// As on Windows: a pad that has sent no full report for this long sends
+    /// simple ones again.
+    const FRESH: Duration = Duration::from_millis(500);
+
+    /// One Pro Controller, by the number hid_mac.rs has for it, with what its
+    /// last full report said and when, and what its last simple one said if
+    /// that came after it.
+    struct Reading {
+        id: usize,
+        last: Option<(Instant, (Vec<&'static str>, Pushed))>,
+        simple: Option<Vec<&'static str>>,
+    }
+
+    /// In the order found.
+    static READINGS: Mutex<Vec<Reading>> = Mutex::new(Vec::new());
+
+    fn readings() -> MutexGuard<'static, Vec<Reading>> {
+        READINGS.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    pub fn arrived(id: usize) {
+        readings().push(Reading { id, last: None, simple: None });
+    }
+
+    pub fn left(id: usize) {
+        readings().retain(|reading| reading.id != id);
+    }
+
+    pub fn report(id: usize, report: &[u8]) {
+        let mut readings = readings();
+        let Some(reading) = readings.iter_mut().find(|reading| reading.id == id) else { return };
+        if let Some(state) = super::decode(report) {
+            reading.last = Some((Instant::now(), state));
+            reading.simple = None;
+        } else if let Some(simple) = super::decode_simple(report) {
+            reading.simple = Some(simple);
+        }
+    }
+
+    pub fn state(nth: usize) -> Option<(Vec<&'static str>, Pushed)> {
+        watch();
+        let readings = readings();
+        let (at, state) = readings.get(nth)?.last.as_ref()?;
+        (at.elapsed() < FRESH).then(|| state.clone())
+    }
+
+    pub fn found() -> usize {
+        watch();
+        readings().len()
+    }
+
+    pub fn reported(nth: usize) -> Vec<&'static str> {
+        let simple = readings().get(nth).and_then(|reading| reading.simple.clone());
+        simple.or_else(|| state(nth).map(|(held, _)| held)).unwrap_or_default()
+    }
+
+    pub fn game_controllers() -> Vec<(u16, u16)> {
+        crate::hid_mac::devices().iter().map(|device| (device.vendor, device.product)).collect()
+    }
+
+    pub fn watch() {
+        crate::hid_mac::watch();
+    }
+}
+
+#[cfg(target_os = "linux")]
 mod imp {
     pub fn state(_nth: usize) -> Option<(Vec<&'static str>, super::Pushed)> {
         None

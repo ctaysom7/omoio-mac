@@ -12,7 +12,9 @@ struct Windows(tauri::Context);
 
 impl Windows {
     fn new() -> Windows {
-        Windows(tauri::generate_context!())
+        // As a test: otherwise a Mac's build holds the app's Info.plist twice,
+        // from here and from lib.rs, and isn't made.
+        Windows(tauri::generate_context!(test = true))
     }
 
     fn reaches(&mut self, window: &str, command: &str) -> bool {
@@ -23,7 +25,7 @@ impl Windows {
 
 /// The commands lib.rs gives Tauri.
 fn every_command() -> Vec<&'static str> {
-    let handler = include_str!("lib.rs").split_once("generate_handler![").unwrap().1.split_once(']').unwrap().0;
+    let handler = include_str!("lib.rs").split_once("generate_handler![").unwrap().1.split_once("])").unwrap().0;
     handler.split(',').filter_map(|path| path.trim().rsplit_once("::")).map(|(_, name)| name).collect()
 }
 
