@@ -1,0 +1,10 @@
+Thu Dec 31 03:12:23 UTC 2026
+88103 /Users/runner/Library/Application Support/Omoio/dolphi
+total 8
+-rw-r--r--  1 runner  staff  723 Dec 31 03:11 omoio.log
+11:56:364 InputCommon/ControllerInterface/ControllerInterface.cpp:273 N[CI]: Added device: Quartz/0/Keyboard & Mouse
+11:57:175 Core/Boot/Boot.cpp:529 N[BOOT]: Booting from disc: /Users/runner/Documents/SuDokuL.iso
+11:58:182 Core/HW/DSPHLE/UCodes/UCodes.cpp:234 W[MASTER]: Warning: This title might be incompatible with DSP HLE emulation. Try using LLE if this is homebrew.
+
+DSPHLE: Unknown ucode (CRC = 8d527c50) - forcing AX.
+exit 0
