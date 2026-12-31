@@ -16,8 +16,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Built on an Intel Mac, which GitHub has free more often, for Apple Silicon.
   app:
-    runs-on: macos-26
+    runs-on: macos-15-intel
     timeout-minutes: 90
     permissions:
       contents: read
@@ -30,25 +31,42 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
-      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: rustup toolchain install stable --profile minimal --target aarch64-apple-darwin && rustup default stable
       - run: npm ci
       - run: npx tauri icon Images/Icon/omoio-icon-1024.png
       - run: npx tauri build --bundles app --target aarch64-apple-darwin
         env:
           # Signed on the spot, with no name: Apple Silicon runs nothing unsigned.
           APPLE_SIGNING_IDENTITY: "-"
-      - name: See that it opens
-        run: packaging/mac/opens.sh src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Omoio.app "$RUNNER_TEMP/seen"
       - name: Pack
-        if: always()
         # ditto keeps what a plain zip loses of an app.
         run: ditto -c -k --keepParent src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Omoio.app "$RUNNER_TEMP/Omoio-mac.zip"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        if: always()
         with:
           name: omoio-mac
           path: ${{ runner.temp }}/Omoio-mac.zip
           if-no-files-found: error
+
+  # The same app on the kind of Mac it is for, which can be a long wait.
+  opens:
+    needs: app
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get the app
+        run: |
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n omoio-mac -D "$RUNNER_TEMP/app"
+          ditto -x -k "$RUNNER_TEMP/app/Omoio-mac.zip" "$RUNNER_TEMP/app"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: See that it opens
+        run: packaging/mac/opens.sh "$RUNNER_TEMP/app/Omoio.app" "$RUNNER_TEMP/seen"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
@@ -61,7 +79,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-  # On an Intel Mac, which GitHub has free more often. Omoio itself is only
+  # On an Intel Mac too. Omoio itself is only
   # made for Apple Silicon, but nothing tried here depends on that.
   test:
     runs-on: macos-15-intel
