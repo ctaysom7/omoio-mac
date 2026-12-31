@@ -1463,6 +1463,7 @@ fn covers_screen(session: &Session) -> bool {
 /// player tests in December 2026 will say whether they are right.
 #[cfg(windows)]
 const KEEP_WATCH: std::time::Duration = std::time::Duration::from_millis(3000);
+#[cfg(not(target_os = "macos"))]
 const LOOK_EVERY: std::time::Duration = std::time::Duration::from_millis(50);
 #[cfg(windows)]
 const TAKES: u32 = 5;
@@ -1643,7 +1644,7 @@ pub fn omoio_activated(app: &AppHandle) {
 /// Omoio's window and not the game's inside it: without this the game stays
 /// deaf to the pad and keys until clicked. A click in Omoio's bar is let
 /// finish first, so its button still works.
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 pub fn omoio_activated(app: &AppHandle) {
     let session = app.state::<Session>();
     if session.shown().is_none() || crate::portal_menu::showing(app) {
@@ -1666,6 +1667,14 @@ pub fn omoio_activated(app: &AppHandle) {
     });
 }
 
+/// On a Mac the game has a window of its own beside Omoio's, so whoever comes
+/// to Omoio's came for it. Handing the front back took it away before a second
+/// click could press Stop, and the first only brings the window up (a playtest
+/// on a Mac, 31 December 2026).
+#[cfg(target_os = "macos")]
+pub fn omoio_activated(_app: &AppHandle) {}
+
+#[cfg(not(target_os = "macos"))]
 const AFTER_PRESS: std::time::Duration = std::time::Duration::from_millis(250);
 
 /// Fills in a game's version from the emulator's log when the game's own
