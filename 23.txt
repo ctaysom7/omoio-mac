@@ -1,0 +1,11 @@
+Thu Dec 31 04:00:17 UTC 2026
+   06:57 npm exec tauri build --bundles app     
+   06:56 node /Users/runner/work/omoio-mac/omoio-mac/omoio/node_modules/.bin/tauri build -
+   06:51 /Users/runner/.rustup/toolchains/stable-x86_64-apple-darwin/bin/cargo build --bin
+   06:47 /Users/runner/.rustup/toolchains/stable-x86_64-apple-darwin/bin/rustc --crate-nam
+53 |     SaidNo,
+   |     ^^^^^^
+   |
+   = note: `NotStarted` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+exit 0
